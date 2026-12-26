@@ -112,5 +112,23 @@ namespace Presentation.Pages
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblThongBao;
+
+        protected global::System.Web.UI.WebControls.Label lblTongDanhGia;
+
+        protected global::System.Web.UI.WebControls.Label lblThongBaoDanhGia;
+
+        protected global::System.Web.UI.WebControls.Panel pnlGuiDanhGia;
+
+        protected global::System.Web.UI.WebControls.RadioButtonList rblSoSao;
+
+        protected global::System.Web.UI.WebControls.TextBox txtBinhLuan;
+
+        protected global::System.Web.UI.WebControls.Button btnGuiDanhGia;
+
+        protected global::System.Web.UI.WebControls.Panel pnlChuaDuocDanhGia;
+
+        protected global::System.Web.UI.WebControls.Repeater rptDanhGia;
+
+        protected global::System.Web.UI.WebControls.Literal litPhanTrang;
     }
 }

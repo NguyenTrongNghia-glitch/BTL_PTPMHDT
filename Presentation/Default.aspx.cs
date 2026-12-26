@@ -2,6 +2,8 @@
 using System;
 using System.Globalization;
 using System.Web.UI;
+using Application.DTOs;
+using Application.DTOs.Homestays;
 using Application.Interfaces.Services;
 using Presentation.App_Start;
 
@@ -28,10 +30,18 @@ namespace Presentation
         {
             var danhSach = _service.GetAll();
 
-            rptHomestay.DataSource =
-                danhSach;
+            var trang = PhanTrang<HomestayListDto>.Tao(
+                danhSach,
+                PhanTrangHelper.LayTrang(Request),
+                6);
 
+            rptHomestay.DataSource = trang.DuLieu;
             rptHomestay.DataBind();
+
+            litPhanTrang.Text = PhanTrangHelper.TaoHtml(
+                Request,
+                trang.TrangHienTai,
+                trang.TongSoTrang);
 
             pnlKhongCoHomestay.Visible =
                 danhSach.Count == 0;
@@ -59,7 +69,7 @@ namespace Presentation
                 out ngayTra))
             {
                 Response.Redirect(
-                    ResolveUrl("~/Pages/Homestay/DanhSach.aspx")
+                    ResolveUrl("~/Pages/DanhSach.aspx")
                 );
                 return;
             }
@@ -68,7 +78,7 @@ namespace Presentation
                 ngayTra.Date <= ngayNhan.Date)
             {
                 Response.Redirect(
-                    ResolveUrl("~/Pages/Homestay/DanhSach.aspx")
+                    ResolveUrl("~/Pages/DanhSach.aspx")
                 );
                 return;
             }
@@ -80,8 +90,8 @@ namespace Presentation
                 Server.UrlEncode(ddlSoKhach.SelectedValue);
 
             Response.Redirect(
-                ResolveUrl("~/Pages/Homestay/DanhSach.aspx")
-                + "?diaDiem=" + diaDiem
+                ResolveUrl("~/Pages/DanhSach.aspx")
+                + "?tuKhoa=" + diaDiem
                 + "&ngayNhan=" + ngayNhan.ToString("yyyy-MM-dd")
                 + "&ngayTra=" + ngayTra.ToString("yyyy-MM-dd")
                 + "&soKhach=" + soKhach

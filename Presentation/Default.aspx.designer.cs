@@ -76,5 +76,7 @@ namespace Presentation
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlKhongCoHomestay;
+
+        protected global::System.Web.UI.WebControls.Literal litPhanTrang;
     }
 }

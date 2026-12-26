@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Web;
 using System.Web.UI;
+using Application.DTOs;
 using Application.DTOs.Homestays;
 using Application.Interfaces.Services;
 using Presentation.App_Start;
@@ -42,8 +43,18 @@ namespace Presentation.Pages
             List<HomestayListDto> danhSach =
                 _service.Search(tuKhoa, null, giaTu, giaDen);
 
-            rptHomestay.DataSource = danhSach;
+            var trang = PhanTrang<HomestayListDto>.Tao(
+                danhSach,
+                PhanTrangHelper.LayTrang(Request),
+                9);
+
+            rptHomestay.DataSource = trang.DuLieu;
             rptHomestay.DataBind();
+
+            litPhanTrang.Text = PhanTrangHelper.TaoHtml(
+                Request,
+                trang.TrangHienTai,
+                trang.TongSoTrang);
 
             lblSoLuong.Text = "Tìm thấy " + danhSach.Count + " Homestay";
 

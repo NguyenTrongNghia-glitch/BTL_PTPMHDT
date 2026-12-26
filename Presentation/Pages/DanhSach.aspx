@@ -335,6 +335,8 @@
 
         </div>
 
+        <asp:Literal ID="litPhanTrang" runat="server" />
+
     </div>
 
 </asp:Content>

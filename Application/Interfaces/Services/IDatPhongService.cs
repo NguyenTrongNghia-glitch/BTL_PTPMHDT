@@ -5,8 +5,19 @@ using Domain.Entities;
 
 namespace Application.Interfaces.Services
 {
+    public enum KieuHuy
+    {
+        KhongDuocHuy,
+        HuyNgay,
+        GuiYeuCau
+    }
+
     public interface IDatPhongService
     {
+        KieuHuy XacDinhKieuHuy(DonDatPhong don);
+
+        string HuyDon(int maNguoiDung, int maDonDatPhong, string lyDo);
+
         string DatPhong(
             int maNguoiDung,
             int maHomestay,

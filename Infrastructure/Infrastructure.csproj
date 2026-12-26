@@ -54,6 +54,7 @@
     <Compile Include="Class1.cs" />
     <Compile Include="Data\DbContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\DanhGiaRepository.cs" />
     <Compile Include="Repositories\DonDatPhongRepository.cs" />
     <Compile Include="Repositories\HomestayRepository.cs" />
     <Compile Include="Repositories\NguoiDungRepository.cs" />

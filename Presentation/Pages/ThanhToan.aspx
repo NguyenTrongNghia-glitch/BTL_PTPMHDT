@@ -88,16 +88,38 @@
         }
 
         .payment-method {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .payment-method li {
+            display: flex;
+            align-items: center;
             width: 100%;
-            border: 1px solid #e1e8ed;
-            border-radius: 9px;
-            padding: 14px;
+            min-height: 58px;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+            padding: 0 16px;
+            border: 1px solid #d5dfe6;
+            border-radius: 10px;
             color: #34495e;
-            line-height: 2.3;
+        }
+
+        .payment-method li:focus-within {
+            border-color: #087eaf;
         }
 
         .payment-method input {
-            margin-right: 9px;
+            flex: 0 0 auto;
+            margin: 0 12px 0 0;
+        }
+
+        .payment-method label {
+            flex: 1;
+            margin: 0;
+            padding: 16px 0;
+            cursor: pointer;
         }
 
         .payment-field {
@@ -281,7 +303,7 @@
                     runat="server"
                     AutoPostBack="true"
                     CssClass="payment-method"
-                    RepeatLayout="Flow"
+                    RepeatLayout="UnorderedList"
                     OnSelectedIndexChanged="RblPhuongThuc_SelectedIndexChanged">
 
                     <asp:ListItem
@@ -346,7 +368,7 @@
                         </p>
 
                         <img
-                            src="<%= ResolveUrl("~/Images/qr-mockup.png") %>"
+                            src="<%= ResolveUrl("~/Images/qr-booknest-demo.png") %>"
                             alt="QR thanh toán mô phỏng"
                             class="qr-image" />
 

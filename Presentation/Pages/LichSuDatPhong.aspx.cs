@@ -1,5 +1,9 @@
 ﻿
 using System;
+using System.Linq;
+using System.Web.UI.WebControls;
+using Application.DTOs;
+using Domain.Entities;
 using Application.Interfaces.Services;
 using Presentation.App_Start;
 using Presentation.Security;
@@ -31,11 +35,66 @@ namespace Presentation.Pages
             var danhSach =
                 _datPhongService.LayLichSuDatPhong(maNguoiDung);
 
-            rptLichSu.DataSource = danhSach;
+            var trang = PhanTrang<DonDatPhong>.Tao(
+                danhSach,
+                PhanTrangHelper.LayTrang(Request),
+                5);
+
+            rptLichSu.DataSource = trang.DuLieu;
             rptLichSu.DataBind();
+
+            litPhanTrang.Text = PhanTrangHelper.TaoHtml(
+                Request,
+                trang.TrangHienTai,
+                trang.TongSoTrang);
 
             pnlKhongCoDon.Visible =
                 danhSach == null || danhSach.Count == 0;
+        }
+
+        protected bool CoTheHuy(object don)
+        {
+            return _datPhongService.XacDinhKieuHuy((DonDatPhong)don)
+                != KieuHuy.KhongDuocHuy;
+        }
+
+        protected string ChuNutHuy(object don)
+        {
+            return _datPhongService.XacDinhKieuHuy((DonDatPhong)don)
+                == KieuHuy.HuyNgay
+                    ? "Hủy đơn hàng"
+                    : "Gửi yêu cầu hủy";
+        }
+
+        protected bool DangChoDuyet(object don)
+        {
+            return ((DonDatPhong)don).YeuCauHuys
+                .Any(x => x.TrangThai == "Chờ duyệt");
+        }
+
+        protected void RptLichSu_ItemCommand(
+            object source,
+            RepeaterCommandEventArgs e)
+        {
+            int maDon;
+
+            if (e.CommandName != "Huy"
+                || !int.TryParse(Convert.ToString(e.CommandArgument), out maDon))
+            {
+                return;
+            }
+
+            var txtLyDo = (TextBox)e.Item.FindControl("txtLyDo");
+
+            lblThongBao.Text = Server.HtmlEncode(
+                _datPhongService.HuyDon(
+                    Convert.ToInt32(Session["MaNguoiDung"]),
+                    maDon,
+                    txtLyDo.Text));
+
+            lblThongBao.Visible = true;
+
+            HienThiLichSu();
         }
 
         protected override void OnUnload(EventArgs e)

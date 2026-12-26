@@ -90,6 +90,53 @@
             font-weight: 700;
         }
 
+        .history-cancel {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #edf1f4;
+        }
+
+        .history-reason {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 13px;
+            border: 1px solid #d5dfe6;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .history-cancel-button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            border: 1px solid #d9534f;
+            border-radius: 8px;
+            background: #fff;
+            color: #d9534f;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .history-cancel-button:hover {
+            background: #d9534f;
+            color: #fff;
+        }
+
+        .history-pending {
+            margin-top: 14px;
+            color: #b7791f;
+            font-weight: 600;
+        }
+
+        .history-message {
+            display: block;
+            padding: 13px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background: #f1f8fc;
+            border: 1px solid #d8eaf4;
+            color: #36576b;
+        }
+
         .history-empty {
             background: white;
             padding: 50px 20px;
@@ -131,7 +178,14 @@
             Theo dõi các chuyến nghỉ dưỡng và đơn đặt phòng của bạn.
         </p>
 
-        <asp:Repeater ID="rptLichSu" runat="server">
+        <asp:Label ID="lblThongBao"
+            runat="server"
+            CssClass="history-message"
+            Visible="false" />
+
+        <asp:Repeater ID="rptLichSu"
+            runat="server"
+            OnItemCommand="RptLichSu_ItemCommand">
 
             <ItemTemplate>
 
@@ -194,14 +248,43 @@
 
                     <div style="margin-top:15px;color:#82909d;">
                         Phương thức thanh toán:
-                        <%# Eval("ThanhToan.PhuongThuc") ?? "Chưa thanh toán" %>
+                        <%#: Eval("ThanhToan.PhuongThuc") ?? "Chưa thanh toán" %>
                     </div>
+
+                    <asp:PlaceHolder runat="server"
+                        Visible='<%# DangChoDuyet(Container.DataItem) %>'>
+                        <div class="history-pending">
+                            Yêu cầu hủy đang chờ Admin duyệt.
+                        </div>
+                    </asp:PlaceHolder>
+
+                    <asp:PlaceHolder runat="server"
+                        Visible='<%# CoTheHuy(Container.DataItem) %>'>
+                        <div class="history-cancel">
+                            <asp:TextBox ID="txtLyDo"
+                                runat="server"
+                                CssClass="history-reason"
+                                TextMode="MultiLine"
+                                Rows="2"
+                                MaxLength="1000"
+                                placeholder="Nhập lý do hủy" />
+
+                            <asp:Button runat="server"
+                                CommandName="Huy"
+                                CommandArgument='<%# Eval("MaDonDatPhong") %>'
+                                Text='<%# ChuNutHuy(Container.DataItem) %>'
+                                CssClass="history-cancel-button"
+                                OnClientClick="return confirm('Bạn chắc chắn muốn hủy đơn này?');" />
+                        </div>
+                    </asp:PlaceHolder>
 
                 </div>
 
             </ItemTemplate>
 
         </asp:Repeater>
+
+        <asp:Literal ID="litPhanTrang" runat="server" />
 
         <asp:Panel ID="pnlKhongCoDon"
             runat="server"

@@ -43,10 +43,28 @@ namespace Infrastructure.Repositories
             return _context.DonDatPhongs
                 .Include(x => x.Homestay)
                 .Include(x => x.ThanhToan)
+                .Include(x => x.YeuCauHuys)
                 .Where(x => x.MaNguoiDung == maNguoiDung)
                 .OrderByDescending(x => x.NgayDat)
                 .AsNoTracking()
                 .ToList();
+        }
+
+        public DonDatPhong LayCuaNguoiDung(
+            int maDonDatPhong,
+            int maNguoiDung)
+        {
+            return _context.DonDatPhongs
+                .Include(x => x.ThanhToan)
+                .Include(x => x.YeuCauHuys)
+                .FirstOrDefault(x =>
+                    x.MaDonDatPhong == maDonDatPhong
+                    && x.MaNguoiDung == maNguoiDung);
+        }
+
+        public void LuuThayDoi()
+        {
+            _context.SaveChanges();
         }
     }
 }

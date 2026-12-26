@@ -243,6 +243,7 @@
       <DependentUpon>About.aspx</DependentUpon>
     </Compile>
     <Compile Include="App_Start\HomestayServiceFactory.cs" />
+    <Compile Include="App_Start\PhanTrangHelper.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Pages\ChiTiet.aspx.cs">
       <DependentUpon>ChiTiet.aspx</DependentUpon>

@@ -3,6 +3,7 @@ using Application.Interfaces.Services;
 using Domain.Entities;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Application.Services
 {
@@ -81,6 +82,72 @@ namespace Application.Services
 
             return "Đặt phòng thành công!";
         }
+        // Đơn chưa xác nhận và chưa chuyển tiền thì khách tự hủy được,
+        // các trường hợp còn lại phải gửi yêu cầu cho Admin duyệt
+        public KieuHuy XacDinhKieuHuy(DonDatPhong don)
+        {
+            if (don == null
+                || don.TrangThai == "Đã hủy"
+                || don.TrangThai == "Đã từ chối"
+                || don.TrangThai == "Đã hoàn thành"
+                || don.NgayNhanPhong.Date <= DateTime.Today
+                || don.YeuCauHuys.Any(x => x.TrangThai == "Chờ duyệt"))
+            {
+                return KieuHuy.KhongDuocHuy;
+            }
+
+            bool chuaChuyenTien =
+                don.ThanhToan == null
+                || (don.ThanhToan.PhuongThuc == "COD"
+                    && don.ThanhToan.TrangThai != "Đã thanh toán");
+
+            return don.TrangThai == "Chờ xác nhận" && chuaChuyenTien
+                ? KieuHuy.HuyNgay
+                : KieuHuy.GuiYeuCau;
+        }
+
+        public string HuyDon(int maNguoiDung, int maDonDatPhong, string lyDo)
+        {
+            lyDo = (lyDo ?? "").Trim();
+
+            if (lyDo.Length == 0)
+                return "Vui lòng nhập lý do hủy.";
+
+            if (lyDo.Length > 1000)
+                return "Lý do hủy tối đa 1000 ký tự.";
+
+            DonDatPhong don = _donDatPhongRepository.LayCuaNguoiDung(
+                maDonDatPhong,
+                maNguoiDung);
+
+            if (don == null)
+                return "Không tìm thấy đơn đặt phòng.";
+
+            KieuHuy kieu = XacDinhKieuHuy(don);
+
+            if (kieu == KieuHuy.KhongDuocHuy)
+                return "Đơn này không thể hủy.";
+
+            bool huyNgay = kieu == KieuHuy.HuyNgay;
+
+            don.YeuCauHuys.Add(new YeuCauHuy
+            {
+                LyDoHuy = lyDo,
+                NgayYeuCau = DateTime.Now,
+                TrangThai = huyNgay ? "Đã duyệt" : "Chờ duyệt",
+                NgayXuLy = huyNgay ? DateTime.Now : (DateTime?)null
+            });
+
+            if (huyNgay)
+                don.TrangThai = "Đã hủy";
+
+            _donDatPhongRepository.LuuThayDoi();
+
+            return huyNgay
+                ? "Đã hủy đơn hàng thành công."
+                : "Đã gửi yêu cầu hủy. Vui lòng chờ Admin duyệt.";
+        }
+
         public List<DonDatPhong> LayLichSuDatPhong(int maNguoiDung)
         {
             if (maNguoiDung <= 0)

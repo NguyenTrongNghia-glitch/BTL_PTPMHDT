@@ -259,6 +259,8 @@
 
         </asp:Repeater>
 
+        <asp:Literal ID="litPhanTrang" runat="server" />
+
         <asp:Panel ID="pnlKhongCoHomestay"
             runat="server"
             Visible="false"

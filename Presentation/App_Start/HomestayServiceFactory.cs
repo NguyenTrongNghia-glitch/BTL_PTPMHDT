@@ -7,6 +7,12 @@ namespace Presentation.App_Start
 {
     public static class HomestayServiceFactory
     {
+        public static IDanhGiaService CreateDanhGiaService(
+            Infrastructure.Data.DbContext context)
+        {
+            return new DanhGiaService(new DanhGiaRepository(context));
+        }
+
         public static IHomestayService Create(
             out Infrastructure.Data.DbContext context)
         {

@@ -15,5 +15,9 @@ namespace Application.Interfaces.Repositories
         void Them(DonDatPhong donDatPhong);
 
         List<DonDatPhong> LayTheoNguoiDung(int maNguoiDung);
+
+        DonDatPhong LayCuaNguoiDung(int maDonDatPhong, int maNguoiDung);
+
+        void LuuThayDoi();
     }
 }

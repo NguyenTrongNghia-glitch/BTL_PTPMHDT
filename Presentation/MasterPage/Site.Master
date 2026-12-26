@@ -16,7 +16,7 @@
             runat="server">HOMESTAY BOOKING</asp:ContentPlaceHolder>
     </title>
 
-    <link href="<%= ResolveUrl("~/Css/style.css?v=4") %>"
+    <link href="<%= ResolveUrl("~/Css/style.css?v=5") %>"
           rel="stylesheet" />
 
     <asp:ContentPlaceHolder ID="HeadContent"

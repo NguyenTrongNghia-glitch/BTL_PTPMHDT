@@ -250,3 +250,30 @@ a {
         gap: 25px;
     }
 }
+
+/* ===== PHÂN TRANG ===== */
+.pager-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 30px 0 10px;
+}
+
+    .pager-bar a {
+        min-width: 40px;
+        padding: 9px 13px;
+        box-sizing: border-box;
+        text-align: center;
+        border: 1px solid #d5dfe6;
+        border-radius: 8px;
+        background: #fff;
+        color: #087eaf;
+        text-decoration: none;
+    }
+
+        .pager-bar a.active {
+            background: #087eaf;
+            border-color: #087eaf;
+            color: #fff;
+        }
