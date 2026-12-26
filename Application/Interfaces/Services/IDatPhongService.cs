@@ -1,4 +1,7 @@
-﻿using System;
+﻿
+using System;
+using System.Collections.Generic;
+using Domain.Entities;
 
 namespace Application.Interfaces.Services
 {
@@ -11,5 +14,7 @@ namespace Application.Interfaces.Services
             DateTime ngayTra,
             int soKhach,
             string ghiChu);
+
+        List<DonDatPhong> LayLichSuDatPhong(int maNguoiDung);
     }
 }

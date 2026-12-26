@@ -1,4 +1,6 @@
-﻿using System;
+﻿
+using System;
+using System.Collections.Generic;
 using Domain.Entities;
 
 namespace Application.Interfaces.Repositories
@@ -11,5 +13,7 @@ namespace Application.Interfaces.Repositories
             DateTime ngayTra);
 
         void Them(DonDatPhong donDatPhong);
+
+        List<DonDatPhong> LayTheoNguoiDung(int maNguoiDung);
     }
 }

@@ -1,9 +1,9 @@
-﻿using System;
+﻿
+using System;
 using System.Web.UI;
 
 namespace Presentation.Security
 {
-    // Lớp nền kiểm tra quyền truy cập
     public abstract class RoleRequiredPage : Page
     {
         protected abstract string RequiredRole { get; }
@@ -12,13 +12,16 @@ namespace Presentation.Security
         {
             base.OnInit(e);
 
-            // Chưa đăng nhập
+            // Kiểm tra đăng nhập
             if (Session["MaNguoiDung"] == null)
             {
                 Session["ReturnUrl"] = Request.RawUrl;
 
                 Response.Redirect(
-                    ResolveUrl("~/Pages/TaiKhoan/DangNhap.aspx"));
+                    ResolveUrl("~/Pages/TaiKhoan/DangNhap.aspx"),
+                    false);
+
+                Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
@@ -33,13 +36,15 @@ namespace Presentation.Security
                 Session["ThongBaoQuyen"] =
                     "Bạn không có quyền truy cập chức năng này.";
 
-                Response.Redirect(ResolveUrl("~/Default.aspx"));
-                return;
+                Response.Redirect(
+                    ResolveUrl("~/Default.aspx"),
+                    false);
+
+                Context.ApplicationInstance.CompleteRequest();
             }
         }
     }
 
-    // Chỉ Admin được truy cập
     public class AdminRequiredPage : RoleRequiredPage
     {
         protected override string RequiredRole
@@ -48,7 +53,6 @@ namespace Presentation.Security
         }
     }
 
-    // Chỉ User được truy cập
     public class UserRequiredPage : RoleRequiredPage
     {
         protected override string RequiredRole

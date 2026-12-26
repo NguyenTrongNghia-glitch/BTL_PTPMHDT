@@ -57,6 +57,7 @@
     <Compile Include="Repositories\DonDatPhongRepository.cs" />
     <Compile Include="Repositories\HomestayRepository.cs" />
     <Compile Include="Repositories\NguoiDungRepository.cs" />
+    <Compile Include="Repositories\ThanhToanRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Configurations\" />

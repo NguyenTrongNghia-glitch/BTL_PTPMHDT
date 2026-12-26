@@ -1,8 +1,10 @@
-﻿using System;
+﻿
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
-using Infrastructure.Data;
 
 namespace Infrastructure.Repositories
 {
@@ -33,6 +35,18 @@ namespace Infrastructure.Repositories
         {
             _context.DonDatPhongs.Add(donDatPhong);
             _context.SaveChanges();
+        }
+
+        // Lấy lịch sử đặt phòng của một người dùng
+        public List<DonDatPhong> LayTheoNguoiDung(int maNguoiDung)
+        {
+            return _context.DonDatPhongs
+                .Include(x => x.Homestay)
+                .Include(x => x.ThanhToan)
+                .Where(x => x.MaNguoiDung == maNguoiDung)
+                .OrderByDescending(x => x.NgayDat)
+                .AsNoTracking()
+                .ToList();
         }
     }
 }

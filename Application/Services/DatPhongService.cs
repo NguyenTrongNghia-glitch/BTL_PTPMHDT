@@ -1,7 +1,8 @@
-﻿using System;
-using Application.Interfaces.Repositories;
+﻿using Application.Interfaces.Repositories;
 using Application.Interfaces.Services;
 using Domain.Entities;
+using System;
+using System.Collections.Generic;
 
 namespace Application.Services
 {
@@ -80,5 +81,13 @@ namespace Application.Services
 
             return "Đặt phòng thành công!";
         }
+        public List<DonDatPhong> LayLichSuDatPhong(int maNguoiDung)
+        {
+            if (maNguoiDung <= 0)
+                return new List<DonDatPhong>();
+
+            return _donDatPhongRepository.LayTheoNguoiDung(maNguoiDung);
+        }
     }
+
 }

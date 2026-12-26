@@ -50,5 +50,17 @@ namespace Presentation.App_Start
 
             return new Application.Services.TaiKhoanService(repository);
         }
+        public static Application.Interfaces.Services.IThanhToanService
+    CreateThanhToanService(
+        out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+
+            var repository =
+                new Infrastructure.Repositories.ThanhToanRepository(context);
+
+            return new Application.Services.ThanhToanService(repository);
+        }
+
     }
 }

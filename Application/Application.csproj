@@ -46,14 +46,17 @@
     <Compile Include="Interfaces\Repositories\IDonDatPhongRepository.cs" />
     <Compile Include="Interfaces\Repositories\IHomestayRepository.cs" />
     <Compile Include="Interfaces\Repositories\INguoiDungRepository.cs" />
+    <Compile Include="Interfaces\Repositories\IThanhToanRepository.cs" />
     <Compile Include="Interfaces\Services\IDatPhongService.cs" />
     <Compile Include="Interfaces\Services\IHomestayService.cs" />
     <Compile Include="Interfaces\Services\ITaiKhoanService.cs" />
+    <Compile Include="Interfaces\Services\IThanhToanService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\DatPhongService.cs" />
     <Compile Include="Services\HomestayService.cs" />
     <Compile Include="Services\PasswordHelper.cs" />
     <Compile Include="Services\TaiKhoanService.cs" />
+    <Compile Include="Services\ThanhToanService.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="DTOs\Accounts\" />

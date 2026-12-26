@@ -1,10 +1,11 @@
-﻿using System;
-using System.Globalization;
-using System.Web.UI;
+﻿using Application.DTOs.Homestays;
 using Application.Interfaces.Services;
 using Application.Services;
-using Application.DTOs.Homestays;
 using Presentation.App_Start;
+using System;
+using System.Globalization;
+using System.Linq;
+using System.Web.UI;
 
 namespace Presentation.Pages
 {
@@ -150,6 +151,23 @@ namespace Presentation.Pages
             if (ketQua == "Đặt phòng thành công!")
             {
                 btnXacNhan.Enabled = false;
+
+                int maDon = _context.DonDatPhongs
+                    .Where(x => x.MaNguoiDung == maNguoiDung
+                             && x.MaHomestay == MaHomestay)
+                    .OrderByDescending(x => x.NgayDat)
+                    .Select(x => x.MaDonDatPhong)
+                    .FirstOrDefault();
+
+                if (maDon > 0)
+                {
+                    Response.Redirect(
+                        ResolveUrl("~/Pages/ThanhToan.aspx?id=" + maDon),
+                        false);
+
+                    Context.ApplicationInstance.CompleteRequest();
+                    return;
+                }
             }
 
             TinhTien(null, EventArgs.Empty);

@@ -47,7 +47,34 @@ namespace Presentation.Pages.TaiKhoan
             Session["HoTen"] = nguoiDung.HoTen;
             Session["VaiTro"] = nguoiDung.VaiTro;
 
-            Response.Redirect(ResolveUrl("~/Default.aspx"), false);
+            // Điều hướng theo quyền tài khoản
+            if (nguoiDung.VaiTro == "Admin")
+            {
+                Response.Redirect(
+                    ResolveUrl("~/Admin/Dashboard.aspx"),
+                    false);
+            }
+            else
+            {
+                string returnUrl = Session["ReturnUrl"] as string;
+
+                Session.Remove("ReturnUrl");
+
+                // Chỉ cho phép quay về đường dẫn nội bộ của website
+                if (!string.IsNullOrWhiteSpace(returnUrl)
+                    && returnUrl.StartsWith("/")
+                    && !returnUrl.StartsWith("//"))
+                {
+                    Response.Redirect(returnUrl, false);
+                }
+                else
+                {
+                    Response.Redirect(
+                        ResolveUrl("~/Default.aspx"),
+                        false);
+                }
+            }
+
             Context.ApplicationInstance.CompleteRequest();
         }
 

@@ -51,8 +51,8 @@
                     Khám phá
                 </a>
 
-                <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>">
-                    Điểm đến
+                <a href="<%= ResolveUrl("~/Pages/LichSuDatPhong.aspx") %>">
+                    Lịch sử đơn hàng
                 </a>
 
                 <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>">

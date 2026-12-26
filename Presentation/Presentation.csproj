@@ -139,6 +139,7 @@
     <Content Include="Images\Homestay\tropical-beach-homestay.jpg" />
     <Content Include="Images\Homestay\tropical-thatch-bungalow.jpg" />
     <Content Include="Images\Homestay\two-story-garden-house.jpg" />
+    <Content Include="Images\qr-booknest-demo.png" />
     <Content Include="Pages\ChiTiet.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
@@ -165,10 +166,12 @@
     <Content Include="Global.asax" />
     <Content Include="Pages\DanhSach.aspx" />
     <Content Include="Pages\DatPhong.aspx" />
+    <Content Include="Pages\LichSuDatPhong.aspx" />
     <Content Include="Pages\TaiKhoan\DangKy.aspx" />
     <Content Include="Pages\TaiKhoan\DangNhap.aspx" />
     <Content Include="Pages\TaiKhoan\DangXuat.aspx" />
     <Content Include="Pages\TaiKhoan\ThongTinCaNhan.aspx" />
+    <Content Include="Pages\ThanhToan.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -286,6 +289,13 @@
     <Compile Include="Pages\DatPhong.aspx.designer.cs">
       <DependentUpon>DatPhong.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Pages\LichSuDatPhong.aspx.cs">
+      <DependentUpon>LichSuDatPhong.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\LichSuDatPhong.aspx.designer.cs">
+      <DependentUpon>LichSuDatPhong.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\TaiKhoan\DangKy.aspx.cs">
       <DependentUpon>DangKy.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -313,6 +323,13 @@
     </Compile>
     <Compile Include="Pages\TaiKhoan\ThongTinCaNhan.aspx.designer.cs">
       <DependentUpon>ThongTinCaNhan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ThanhToan.aspx.cs">
+      <DependentUpon>ThanhToan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\ThanhToan.aspx.designer.cs">
+      <DependentUpon>ThanhToan.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Security\RoleRequiredPage.cs">
