@@ -1,0 +1,252 @@
+﻿
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #2589c7;
+    --primary-dark: #176b9f;
+    --blue-light: #eef7fd;
+    --text: #263b4d;
+    --muted: #8293a2;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--text);
+    background: #ffffff;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.header-container,
+.footer-container {
+    width: 92%;
+    max-width: 1440px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.site-header {
+    height: 82px;
+    background: rgba(255,255,255,.97);
+    border-bottom: 1px solid #edf1f5;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(30,70,100,.05);
+}
+
+.header-container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    white-space: nowrap;
+}
+
+    .brand > span:last-child > span {
+        color: #e6a45c;
+    }
+
+.brand-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--blue-light);
+    font-size: 25px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+    .nav-menu a {
+        color: #526578;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+.account-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-btn,
+.register-btn {
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.login-btn {
+    color: var(--primary-dark);
+    border: 1px solid #cde4f4;
+}
+
+    .login-btn:hover {
+        background: var(--blue-light);
+    }
+
+.register-btn {
+    color: white;
+    background: var(--primary);
+    box-shadow: 0 5px 14px rgba(37,137,199,.2);
+}
+
+    .register-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+.welcome-user {
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+/* MAIN */
+
+.page-content {
+    min-height: 600px;
+}
+
+/* FOOTER */
+
+.site-footer {
+    background: #edf6fc;
+    margin-top: 80px;
+    padding-top: 55px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.3fr 1fr;
+    gap: 45px;
+    padding-bottom: 40px;
+}
+
+.footer-logo {
+    margin-bottom: 18px;
+}
+
+.footer-brand p,
+.footer-container p {
+    color: #708496;
+    line-height: 1.9;
+    font-size: 13px;
+}
+
+.footer-container h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+    color: #24435b;
+}
+
+.footer-container > div > a:not(.brand) {
+    display: block;
+    margin-bottom: 13px;
+    color: #708496;
+    font-size: 13px;
+}
+
+    .footer-container > div > a:not(.brand):hover {
+        color: var(--primary);
+    }
+
+.footer-bottom {
+    border-top: 1px solid #dce9f2;
+    padding: 20px;
+    text-align: center;
+    color: #8295a5;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .header-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        height: auto;
+        padding: 15px 0;
+    }
+
+    .site-header {
+        height: auto;
+        position: relative;
+    }
+
+    .nav-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .header-container {
+        justify-content: space-between;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .account-menu {
+        gap: 6px;
+    }
+
+    .login-btn,
+    .register-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .nav-menu {
+        justify-content: flex-start;
+        gap: 15px;
+        font-size: 12px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}

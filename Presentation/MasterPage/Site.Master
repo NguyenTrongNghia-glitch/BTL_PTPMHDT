@@ -1,0 +1,197 @@
+﻿
+<%@ Master Language="C#"
+    AutoEventWireup="true"
+    CodeBehind="Site.Master.cs"
+    Inherits="Presentation.MasterPage.Site" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>
+        <asp:ContentPlaceHolder ID="TitleContent"
+            runat="server">HOMESTAY BOOKING</asp:ContentPlaceHolder>
+    </title>
+
+    <link href="<%= ResolveUrl("~/Css/style.css?v=4") %>"
+          rel="stylesheet" />
+
+    <asp:ContentPlaceHolder ID="HeadContent"
+        runat="server" />
+</head>
+
+<body>
+<form id="form1" runat="server">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="<%= ResolveUrl("~/Default.aspx") %>"
+               class="brand">
+
+                <span class="brand-icon">⌂</span>
+
+                <span>
+                    HOMESTAY<span>BOOKING</span>
+                </span>
+            </a>
+
+            <!-- MENU -->
+            <nav class="nav-menu">
+
+                <a href="<%= ResolveUrl("~/Default.aspx") %>">
+                    Trang chủ
+                </a>
+
+                <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>">
+                    Khám phá
+                </a>
+
+                <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>">
+                    Điểm đến
+                </a>
+
+                <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>">
+                    Ưu đãi
+                </a>
+
+                <a href="<%= ResolveUrl("~/Contact.aspx") %>">
+                    Liên hệ
+                </a>
+
+            </nav>
+
+            <!-- TÀI KHOẢN -->
+            <div class="account-menu">
+
+                <% if (Session["MaNguoiDung"] == null)
+                   { %>
+
+                    <a class="login-btn"
+                       href="<%= ResolveUrl("~/Pages/TaiKhoan/DangNhap.aspx") %>">
+                        Đăng nhập
+                    </a>
+
+                    <a class="register-btn"
+                       href="<%= ResolveUrl("~/Pages/TaiKhoan/DangKy.aspx") %>">
+                        Đăng ký
+                    </a>
+
+                <% }
+                   else
+                   { %>
+
+                    <div class="account-user">
+
+                        <span class="welcome-user">
+                            Xin chào,
+                            <%= Server.HtmlEncode(
+                                Convert.ToString(Session["HoTen"])) %>
+                        </span>
+
+                        <a class="login-btn"
+                           href="<%= ResolveUrl("~/Pages/TaiKhoan/ThongTinCaNhan.aspx") %>">
+                            Tài khoản
+                        </a>
+
+                        <a class="register-btn"
+                           href="<%= ResolveUrl("~/Pages/TaiKhoan/DangXuat.aspx") %>">
+                            Đăng xuất
+                        </a>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- NỘI DUNG -->
+    <main class="page-content">
+
+        <asp:ContentPlaceHolder ID="MainContent"
+            runat="server" />
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a class="brand footer-logo"
+                   href="<%= ResolveUrl("~/Default.aspx") %>">
+
+                    <span class="brand-icon">⌂</span>
+
+                    <span>
+                        HOMESTAY<span>BOOKING</span>
+                    </span>
+
+                </a>
+
+                <p>
+                    Hành trình tuyệt vời bắt đầu từ
+                    một nơi nghỉ dưỡng hoàn hảo.
+                </p>
+
+            </div>
+
+            <div>
+                <h3>Khám phá</h3>
+
+                <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>">
+                    Homestay
+                </a>
+
+                <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>">
+                    Villa
+                </a>
+
+                <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>">
+                    Căn hộ nghỉ dưỡng
+                </a>
+            </div>
+
+            <div>
+                <h3>Hỗ trợ khách hàng</h3>
+
+                <a href="#">
+                    Hướng dẫn đặt phòng
+                </a>
+
+                <a href="#">
+                    Chính sách thanh toán
+                </a>
+
+                <a href="#">
+                    Chính sách hủy phòng
+                </a>
+            </div>
+
+            <div>
+                <h3>Liên hệ</h3>
+
+                <p>Email: support@homestaybooking.vn</p>
+                <p>Hotline: 1900 0000</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 HOMESTAY BOOKING. All rights reserved.
+        </div>
+
+    </footer>
+
+</form>
+</body>
+</html>

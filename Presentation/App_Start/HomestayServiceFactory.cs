@@ -1,0 +1,54 @@
+﻿
+using Application.Interfaces.Services;
+using Application.Services;
+using Infrastructure.Repositories;
+
+namespace Presentation.App_Start
+{
+    public static class HomestayServiceFactory
+    {
+        public static IHomestayService Create(
+            out Infrastructure.Data.DbContext context)
+        {
+            // Khởi tạo DbContext
+            context = new Infrastructure.Data.DbContext();
+
+            // Khởi tạo Repository
+            var repository =
+                new HomestayRepository(context);
+
+            // Khởi tạo Service
+            IHomestayService service =
+                new HomestayService(repository);
+
+            return service;
+        }
+        public static Application.Interfaces.Services.IDatPhongService
+    CreateDatPhongService(
+        out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+
+            var donDatPhongRepository =
+                new Infrastructure.Repositories.DonDatPhongRepository(context);
+
+            var homestayRepository =
+                new Infrastructure.Repositories.HomestayRepository(context);
+
+            return new Application.Services.DatPhongService(
+                donDatPhongRepository,
+                homestayRepository);
+        }
+        public static Application.Interfaces.Services.ITaiKhoanService
+    CreateTaiKhoanService(
+        out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+
+            var repository =
+                new Infrastructure.Repositories.NguoiDungRepository(context);
+
+            return new Application.Services.TaiKhoanService(repository);
+        }
+    }
+}

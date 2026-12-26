@@ -1,0 +1,168 @@
+﻿using System;
+using System.Globalization;
+using System.Web.UI;
+using Application.Interfaces.Services;
+using Application.Services;
+using Application.DTOs.Homestays;
+using Presentation.App_Start;
+
+namespace Presentation.Pages
+{
+    public partial class DatPhong : Page
+    {
+        private Infrastructure.Data.DbContext _context;
+        private IDatPhongService _datPhongService;
+        private IHomestayService _homestayService;
+
+        private int MaHomestay
+        {
+            get
+            {
+                int ma;
+                return int.TryParse(Request.QueryString["id"], out ma)
+                    ? ma
+                    : 0;
+            }
+        }
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            _homestayService = HomestayServiceFactory.Create(out _context);
+
+            if (!IsPostBack)
+            {
+                if (Session["MaNguoiDung"] == null)
+                {
+                    Response.Redirect(
+                        ResolveUrl("~/Pages/TaiKhoan/DangNhap.aspx"));
+                    return;
+                }
+
+                DateTime ngayNhan = DateTime.Today.AddDays(1);
+
+                txtNgayNhan.Text = ngayNhan.ToString("yyyy-MM-dd");
+                txtNgayTra.Text = ngayNhan.AddDays(1).ToString("yyyy-MM-dd");
+
+                HienThiHomestay();
+                TinhTien(null, EventArgs.Empty);
+            }
+        }
+
+        private void HienThiHomestay()
+        {
+            HomestayListDto homestay =
+                _homestayService.GetById(MaHomestay);
+
+            if (homestay == null)
+            {
+                btnXacNhan.Enabled = false;
+                lblThongBao.Text = "Không tìm thấy Homestay.";
+                return;
+            }
+
+            lblTenHomestay.Text = homestay.TenHomestay;
+
+            lblGiaMoiDem.Text = homestay.GiaMoiDem.ToString(
+                "N0",
+                CultureInfo.GetCultureInfo("vi-VN")) + " đ";
+
+            imgHomestay.ImageUrl = string.IsNullOrWhiteSpace(homestay.AnhDaiDien)
+                ? ResolveUrl("~/Images/no-image.png")
+                : ResolveUrl(homestay.AnhDaiDien);
+        }
+
+        protected void TinhTien(object sender, EventArgs e)
+        {
+            HomestayListDto homestay =
+                _homestayService.GetById(MaHomestay);
+
+            if (homestay == null)
+                return;
+
+            DateTime ngayNhan;
+            DateTime ngayTra;
+
+            if (!DateTime.TryParse(txtNgayNhan.Text, out ngayNhan)
+                || !DateTime.TryParse(txtNgayTra.Text, out ngayTra)
+                || ngayTra.Date <= ngayNhan.Date)
+            {
+                lblSoDem.Text = "0";
+                lblTongTien.Text = "0 đ";
+                return;
+            }
+
+            int soDem = (ngayTra.Date - ngayNhan.Date).Days;
+
+            decimal tongTien = soDem * homestay.GiaMoiDem;
+
+            lblSoDem.Text = soDem.ToString();
+
+            lblTongTien.Text = tongTien.ToString(
+                "N0",
+                CultureInfo.GetCultureInfo("vi-VN")) + " đ";
+        }
+
+        protected void BtnXacNhan_Click(object sender, EventArgs e)
+        {
+            int maNguoiDung;
+
+            if (!int.TryParse(
+                Convert.ToString(Session["MaNguoiDung"]),
+                out maNguoiDung))
+            {
+                Response.Redirect(
+                    ResolveUrl("~/Pages/TaiKhoan/DangNhap.aspx"));
+                return;
+            }
+
+            DateTime ngayNhan;
+            DateTime ngayTra;
+            int soKhach;
+
+            if (!DateTime.TryParse(txtNgayNhan.Text, out ngayNhan)
+                || !DateTime.TryParse(txtNgayTra.Text, out ngayTra))
+            {
+                lblThongBao.Text = "Vui lòng chọn ngày nhận và trả phòng hợp lệ.";
+                return;
+            }
+
+            if (!int.TryParse(txtSoKhach.Text, out soKhach))
+            {
+                lblThongBao.Text = "Vui lòng nhập số khách hợp lệ.";
+                return;
+            }
+
+            _datPhongService =
+                new Application.Services.DatPhongService(
+                    new Infrastructure.Repositories.DonDatPhongRepository(_context),
+                    new Infrastructure.Repositories.HomestayRepository(_context));
+
+            string ketQua = _datPhongService.DatPhong(
+                maNguoiDung,
+                MaHomestay,
+                ngayNhan,
+                ngayTra,
+                soKhach,
+                txtGhiChu.Text.Trim());
+
+            lblThongBao.Text = ketQua;
+
+            if (ketQua == "Đặt phòng thành công!")
+            {
+                btnXacNhan.Enabled = false;
+            }
+
+            TinhTien(null, EventArgs.Empty);
+        }
+
+        protected override void OnUnload(EventArgs e)
+        {
+            if (_context != null)
+            {
+                _context.Dispose();
+            }
+
+            base.OnUnload(e);
+        }
+    }
+}
