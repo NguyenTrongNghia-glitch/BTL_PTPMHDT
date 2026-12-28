@@ -116,6 +116,13 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
+    <Content Include="Admin\admin.css" />
+    <Content Include="Admin\Dashboard.aspx" />
+    <Content Include="Admin\DoanhThu.aspx" />
+    <Content Include="Admin\DonDatPhong.aspx" />
+    <Content Include="Admin\Homestay.aspx" />
+    <Content Include="Admin\TaiKhoan.aspx" />
+    <Content Include="Admin\YeuCauHuy.aspx" />
     <Content Include="Images\Homestay\accommodation-23.jpg" />
     <Content Include="Images\Homestay\accommodation-24.jpg" />
     <Content Include="Images\Homestay\accommodation-25.jpg" />
@@ -201,6 +208,7 @@
     <Content Include="Content\bootstrap-grid.min.css.map" />
     <Content Include="Content\bootstrap-grid.css.map" />
     <Content Include="MasterPage\Site.Master" />
+    <Content Include="Admin\Admin.Master" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -234,6 +242,55 @@
     <Content Include="Site.Mobile.Master" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin\Admin.Master.cs">
+      <DependentUpon>Admin.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Admin.Master.designer.cs">
+      <DependentUpon>Admin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Dashboard.aspx.designer.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\DoanhThu.aspx.cs">
+      <DependentUpon>DoanhThu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\DoanhThu.aspx.designer.cs">
+      <DependentUpon>DoanhThu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\DonDatPhong.aspx.cs">
+      <DependentUpon>DonDatPhong.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\DonDatPhong.aspx.designer.cs">
+      <DependentUpon>DonDatPhong.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Homestay.aspx.cs">
+      <DependentUpon>Homestay.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Homestay.aspx.designer.cs">
+      <DependentUpon>Homestay.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\TaiKhoan.aspx.cs">
+      <DependentUpon>TaiKhoan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\TaiKhoan.aspx.designer.cs">
+      <DependentUpon>TaiKhoan.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\YeuCauHuy.aspx.cs">
+      <DependentUpon>YeuCauHuy.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\YeuCauHuy.aspx.designer.cs">
+      <DependentUpon>YeuCauHuy.aspx</DependentUpon>
+    </Compile>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="About.aspx.cs">
       <DependentUpon>About.aspx</DependentUpon>

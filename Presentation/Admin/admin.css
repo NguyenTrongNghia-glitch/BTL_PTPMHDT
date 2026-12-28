@@ -1,0 +1,33 @@
+﻿:root{--p:#4A9ED8;--d:#2474A8;--l:#EAF5FF;--s:#B9DDF5;--t:#263D50}
+*{box-sizing:border-box}
+body{margin:0;font:14px Roboto,system-ui,sans-serif;color:var(--t);background:#f5faff}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{border:1px solid var(--s);border-radius:8px;padding:8px;background:#fff}
+button{border:1px solid var(--p);background:#fff;color:var(--d);border-radius:30px;padding:7px 15px;cursor:pointer}
+.pri{background:var(--d);color:#fff;border-color:var(--d)}
+.ad{display:flex;min-height:100vh}
+aside{width:220px;flex:none;background:#fff;border-right:1px solid var(--s);padding:16px}
+aside h2{color:var(--d);font-size:20px}
+aside a{display:block;padding:9px 15px;margin:4px 0;border-radius:30px;color:var(--d);text-decoration:none}
+aside a.on{background:var(--d);color:#fff}
+aside .out{margin-top:24px;border-top:1px solid var(--l);border-radius:0;padding-top:16px}
+main{flex:1;padding:22px;min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.box{background:#fff;border:1px solid var(--s);border-radius:14px;padding:16px;margin-bottom:16px}
+.grid .box{margin:0}
+.box b.n{display:block;font-size:24px;color:var(--d)}
+.tb{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px;text-align:left;border-bottom:1px solid var(--l);white-space:nowrap}
+th{background:var(--l)}
+.tag{padding:3px 9px;border-radius:20px;background:var(--l);color:var(--d)}
+.c0{background:#fff3d6;color:#855b00}.c2{background:#e0f5e8;color:#17683a}.c3{background:#fde6e6;color:#a32b2b}
+.bars{display:flex;gap:14px;align-items:flex-end;height:210px}
+.bars div{flex:1;text-align:center;font-size:12px}
+.bars i{display:block;background:var(--p);border-radius:8px 8px 0 0;margin:4px 0}
+dialog{border:0;border-radius:16px;padding:22px;width:min(560px,94vw)}
+dialog::backdrop{background:rgba(20,45,65,.45)}
+dialog label{display:block;margin:8px 0}
+dialog label>*{display:block;width:100%}
+@media(max-width:700px){.ad{display:block}aside{width:auto}aside a{display:inline-block}}

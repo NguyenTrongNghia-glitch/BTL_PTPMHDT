@@ -1,0 +1,30 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="Presentation.Admin.AdminMaster" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trang quản trị</title>
+    <link href="<%= ResolveUrl("~/Admin/admin.css") %>" rel="stylesheet" />
+</head>
+<body>
+<form id="form1" runat="server">
+    <div class="ad">
+        <aside>
+            <h2>Homestay Booking</h2>
+            <a href="<%= ResolveUrl("~/Admin/Dashboard.aspx") %>" class="<%= MucDangChon("Dashboard") %>">Tổng quan</a>
+            <a href="<%= ResolveUrl("~/Admin/DonDatPhong.aspx") %>" class="<%= MucDangChon("DonDatPhong") %>">Đơn đặt phòng</a>
+            <a href="<%= ResolveUrl("~/Admin/YeuCauHuy.aspx") %>" class="<%= MucDangChon("YeuCauHuy") %>">Yêu cầu hủy</a>
+            <a href="<%= ResolveUrl("~/Admin/Homestay.aspx") %>" class="<%= MucDangChon("Homestay") %>">Homestay</a>
+            <a href="<%= ResolveUrl("~/Admin/TaiKhoan.aspx") %>" class="<%= MucDangChon("TaiKhoan") %>">Tài khoản</a>
+            <a href="<%= ResolveUrl("~/Admin/DoanhThu.aspx") %>" class="<%= MucDangChon("DoanhThu") %>">Doanh thu</a>
+            <a class="out" href="<%= ResolveUrl("~/Pages/TaiKhoan/DangXuat.aspx") %>">Đăng xuất</a>
+        </aside>
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+    </div>
+</form>
+</body>
+</html>
