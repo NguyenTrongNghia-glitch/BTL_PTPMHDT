@@ -68,5 +68,29 @@ namespace Presentation.App_Start
             return new Application.Services.ThanhToanService(repository);
         }
 
+        public static Application.Interfaces.Services.IQuanTriDonService
+            CreateQuanTriDonService(
+                out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+
+            var repository =
+                new Infrastructure.Repositories.QuanTriDonRepository(context);
+
+            return new Application.Services.QuanTriDonService(repository);
+        }
+
+        public static Application.Interfaces.Services.IQuanTriYeuCauHuyService
+            CreateQuanTriYeuCauHuyService(
+                out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+
+            var repository =
+                new Infrastructure.Repositories.QuanTriDonRepository(context);
+
+            return new Application.Services.QuanTriYeuCauHuyService(repository);
+        }
+
     }
 }

@@ -19,9 +19,8 @@ namespace Presentation.Security
 
                 Response.Redirect(
                     ResolveUrl("~/Pages/TaiKhoan/DangNhap.aspx"),
-                    false);
+                    true);
 
-                Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
@@ -38,9 +37,8 @@ namespace Presentation.Security
 
                 Response.Redirect(
                     ResolveUrl("~/Default.aspx"),
-                    false);
+                    true);
 
-                Context.ApplicationInstance.CompleteRequest();
             }
         }
     }

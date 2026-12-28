@@ -6,5 +6,9 @@ namespace Presentation.Admin
 {
     public partial class YeuCauHuy
     {
+        protected global::System.Web.UI.WebControls.Panel pnlThongBao;
+        protected global::System.Web.UI.WebControls.Literal litThongBao;
+        protected global::System.Web.UI.WebControls.Repeater rptYeuCau;
+        protected global::System.Web.UI.WebControls.Panel pnlKhongCo;
     }
 }

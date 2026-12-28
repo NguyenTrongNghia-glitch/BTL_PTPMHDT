@@ -1,25 +1,78 @@
 ﻿<%@ Page Title="Đơn đặt phòng" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="DonDatPhong.aspx.cs" Inherits="Presentation.Admin.DonDatPhong" %>
 
-<asp:Content ContentPlaceHolderID="MainContent" runat="server">
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h1>Đơn đặt phòng</h1>
-    <div class="row"><input type="text" placeholder="Tìm kiếm..." />Từ <input type="date" /> đến <input type="date" /><button type="button" class="pri">Lọc</button><button type="button">Xóa lọc</button></div>
-    <div class="row"><button type="button" class="pri">Tất cả</button><button type="button">Chờ xác nhận</button><button type="button">Đã xác nhận</button><button type="button">Đã hoàn thành</button><button type="button">Đã hủy</button></div>
-    <div class="box tb"><table>
-        <tr><th>Mã</th><th>Khách hàng</th><th>Homestay</th><th>Ngày đặt</th><th>Tổng tiền</th><th>Trạng thái</th><th>Thao tác</th></tr>
-        <tr><td>#105</td><td>Lê Thu Hà</td><td>Sea View Villa</td><td>22/12/2026</td><td>2.500.000 đ</td><td><span class="tag c0">Chờ xác nhận</span></td><td><button type="button" onclick="document.getElementById('dgDon').showModal()">Xem</button></td></tr>
-        <tr><td>#104</td><td>Phạm Gia Huy</td><td>An Nhiên Homestay</td><td>20/12/2026</td><td>1.700.000 đ</td><td><span class="tag c0">Chờ xác nhận</span></td><td><button type="button" onclick="document.getElementById('dgDon').showModal()">Xem</button></td></tr>
-        <tr><td>#103</td><td>Võ Ngọc Lan</td><td>Blue Ocean Apartment</td><td>18/12/2026</td><td>3.600.000 đ</td><td><span class="tag ">Đã xác nhận</span></td><td><button type="button" onclick="document.getElementById('dgDon').showModal()">Xem</button></td></tr>
-        <tr><td>#102</td><td>Trần Quốc Bảo</td><td>Pine Wooden House</td><td>12/12/2026</td><td>1.400.000 đ</td><td><span class="tag c2">Đã hoàn thành</span></td><td><button type="button" onclick="document.getElementById('dgDon').showModal()">Xem</button></td></tr>
-        <tr><td>#101</td><td>Nguyễn Minh Anh</td><td>Sunset Beach Villa</td><td>05/12/2026</td><td>6.400.000 đ</td><td><span class="tag c3">Đã hủy</span></td><td><button type="button" onclick="document.getElementById('dgDon').showModal()">Xem</button></td></tr>
-    </table></div>
-    <dialog id="dgDon">
-        <h3>Đơn #105</h3>
-        <p><b>Khách hàng:</b> Lê Thu Hà</p>
-        <p><b>Homestay:</b> Sea View Villa</p>
-        <p><b>Nhận / trả phòng:</b> 27/12/2026 - 28/12/2026</p>
-        <p><b>Tổng tiền:</b> 2.500.000 đ</p>
-        <p><b>Thanh toán:</b> QR, chờ xác nhận</p>
-        <p><button type="button" class="pri">Xác nhận đơn</button> <button type="button">Ghi nhận đã thanh toán</button> <button type="button">Hủy đơn</button></p>
-        <p><button type="button" onclick="this.closest('dialog').close()">Đóng</button></p>
-    </dialog>
+
+    <asp:Panel ID="pnlThongBao" runat="server" Visible="false" CssClass="box">
+        <asp:Literal ID="litThongBao" runat="server" />
+    </asp:Panel>
+
+    <div class="row">
+        <asp:TextBox ID="txtTim" runat="server" placeholder="Mã đơn, tên khách, homestay" />
+        <asp:DropDownList ID="ddlTrangThai" runat="server">
+            <asp:ListItem Value="" Text="Tất cả trạng thái" />
+            <asp:ListItem Value="Chờ xác nhận" Text="Chờ xác nhận" />
+            <asp:ListItem Value="Đã xác nhận" Text="Đã xác nhận" />
+            <asp:ListItem Value="Đã hoàn thành" Text="Đã hoàn thành" />
+            <asp:ListItem Value="Đã hủy" Text="Đã hủy" />
+            <asp:ListItem Value="Đã từ chối" Text="Đã từ chối" />
+        </asp:DropDownList>
+        Ngày đặt từ
+        <asp:TextBox ID="txtTuNgay" runat="server" placeholder="dd/mm/yyyy" />
+        đến
+        <asp:TextBox ID="txtDenNgay" runat="server" placeholder="dd/mm/yyyy" />
+        <asp:Button ID="btnLoc" runat="server" Text="Lọc" CssClass="pri" OnClick="btnLoc_Click" />
+        <asp:Button ID="btnXoaLoc" runat="server" Text="Xóa lọc" CausesValidation="false" OnClick="btnXoaLoc_Click" />
+    </div>
+
+    <div class="box tb">
+        <table>
+            <tr><th>Mã</th><th>Khách hàng</th><th>Homestay</th><th>Ngày đặt</th><th>Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th><th>Thao tác</th></tr>
+            <asp:Repeater ID="rptDon" runat="server">
+                <ItemTemplate>
+                    <tr>
+                        <td>#<%# Eval("MaDonDatPhong") %></td>
+                        <td><%# MaHoa(Eval("TenKhach")) %></td>
+                        <td><%# MaHoa(Eval("TenHomestay")) %></td>
+                        <td><%# DinhNgay(Eval("NgayDat")) %></td>
+                        <td><%# DinhTien(Eval("TongTien")) %></td>
+                        <td><%# MaHoa(Eval("TrangThaiThanhToan")) %></td>
+                        <td>
+                            <span class="tag <%# CssTrangThai(Eval("TrangThai")) %>"><%# MaHoa(Eval("TrangThai")) %></span>
+                            <%# DauYeuCauHuy(Eval("CoYeuCauHuyChoDuyet")) %>
+                        </td>
+                        <td><a href="?ma=<%# Eval("MaDonDatPhong") %>">Xem</a></td>
+                    </tr>
+                </ItemTemplate>
+            </asp:Repeater>
+        </table>
+    </div>
+
+    <asp:Panel ID="pnlKhongCo" runat="server" Visible="false">
+        <p>Không có đơn đặt phòng phù hợp.</p>
+    </asp:Panel>
+
+    <asp:Literal ID="litPhanTrang" runat="server" />
+
+    <asp:Panel ID="pnlChiTiet" runat="server" Visible="false" CssClass="box">
+        <h3><asp:Literal ID="litTieuDe" runat="server" /></h3>
+        <p><asp:Label ID="lblCanhBao" runat="server" CssClass="tag c0" Visible="false" /></p>
+        <p><b>Khách hàng:</b> <asp:Label ID="lblKhach" runat="server" /></p>
+        <p><b>Email:</b> <asp:Label ID="lblEmail" runat="server" /></p>
+        <p><b>Số điện thoại:</b> <asp:Label ID="lblSoDienThoai" runat="server" /></p>
+        <p><b>Homestay:</b> <asp:Label ID="lblHomestay" runat="server" /></p>
+        <p><b>Nhận / trả phòng:</b> <asp:Label ID="lblNgay" runat="server" /></p>
+        <p><b>Tổng tiền:</b> <asp:Label ID="lblTongTien" runat="server" /></p>
+        <p><b>Thanh toán:</b> <asp:Label ID="lblThanhToan" runat="server" /></p>
+        <p><b>Trạng thái:</b> <asp:Label ID="lblTrangThai" runat="server" /></p>
+        <p><b>Ghi chú:</b> <asp:Label ID="lblGhiChu" runat="server" /></p>
+        <div class="row">
+            <asp:Button ID="btnXacNhan" runat="server" Text="Xác nhận đơn" CssClass="pri" OnClick="btnXacNhan_Click" />
+            <asp:Button ID="btnTuChoi" runat="server" Text="Từ chối" OnClick="btnTuChoi_Click" OnClientClick="return confirm('Từ chối đơn này?');" />
+            <asp:Button ID="btnHuy" runat="server" Text="Hủy đơn" OnClick="btnHuy_Click" OnClientClick="return confirm('Hủy đơn này?');" />
+            <asp:Button ID="btnGhiNhan" runat="server" Text="Ghi nhận đã thanh toán" OnClick="btnGhiNhan_Click" />
+            <asp:Button ID="btnHoanThanh" runat="server" Text="Đánh dấu hoàn thành" OnClick="btnHoanThanh_Click" />
+        </div>
+        <p><a href="<%= ResolveUrl("~/Admin/DonDatPhong.aspx") %>">Đóng</a></p>
+    </asp:Panel>
 </asp:Content>
