@@ -53,7 +53,6 @@ namespace Presentation.Pages
 
             if (!IsPostBack)
             {
-                HienThiPhuongThuc();
                 HienThiThongTinDon();
             }
         }
@@ -98,10 +97,10 @@ namespace Presentation.Pages
                 "N0",
                 CultureInfo.GetCultureInfo("vi-VN")) + " đ";
 
-            // Hiển thị số tiền ở cả hai phương thức
-            lblTienCOD.Text = QuyTacDatCoc.TinhTienCoc(don.TongTien)
-                .ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) + " đ";
-            lblTienQR.Text = lblTienCOD.Text;
+            var vi = CultureInfo.GetCultureInfo("vi-VN");
+            decimal tienCoc = QuyTacDatCoc.TinhTienCoc(don.TongTien);
+            lblTienQR.Text = tienCoc.ToString("N0", vi) + " đ";
+            lblConLai.Text = (don.TongTien - tienCoc).ToString("N0", vi) + " đ";
 
             // Kiểm tra trạng thái đơn
             if (don.TrangThai == "Đã hủy"
@@ -118,18 +117,21 @@ namespace Presentation.Pages
             ThanhToanEntity thanhToan =
                 _repository.LayTheoMaDon(MaDonDatPhong);
 
-            if (thanhToan != null)
+            bool codChuaCoc = thanhToan != null
+                && thanhToan.PhuongThuc == "COD"
+                && !thanhToan.NgayCoc.HasValue
+                && thanhToan.TrangThai != "Đã thanh toán";
+
+            if (thanhToan != null && !codChuaCoc)
             {
-                if (rblPhuongThuc.Items.FindByValue(
-                    thanhToan.PhuongThuc) != null)
+                // Đơn cũ đã cọc: hiển thị đúng số tiền đã lưu
+                if (thanhToan.TienCoc.HasValue)
                 {
-                    rblPhuongThuc.SelectedValue =
-                        thanhToan.PhuongThuc;
+                    lblTienQR.Text = thanhToan.TienCoc.Value.ToString("N0", vi) + " đ";
+                    lblConLai.Text = (don.TongTien - thanhToan.TienCoc.Value).ToString("N0", vi) + " đ";
                 }
 
                 HienThiMaGiaoDich(thanhToan);
-
-                HienThiPhuongThuc();
                 KhoaThanhToan();
 
                 if (thanhToan.TrangThai == "Đã thanh toán")
@@ -140,7 +142,7 @@ namespace Presentation.Pages
                 else if (thanhToan.NgayCoc.HasValue)
                 {
                     ThongBao(
-                        "Đã nhận cọc 50%. Phần còn lại trả khi nhận phòng.");
+                        "Đã nhận tiền cọc. Phần còn lại trả khi nhận phòng.");
                 }
                 else
                 {
@@ -158,7 +160,7 @@ namespace Presentation.Pages
             lblMaGiaoDich.Visible = false;
 
             ThongBao(
-                "Vui lòng chọn COD hoặc QR để gửi yêu cầu thanh toán.");
+                "Quét mã QR để đặt cọc 30%, sau đó bấm \"Tôi đã chuyển cọc\".");
         }
 
         // HIỂN THỊ MÃ GIAO DỊCH QR
@@ -178,24 +180,6 @@ namespace Presentation.Pages
         private void KhoaThanhToan()
         {
             btnGuiYeuCau.Enabled = false;
-            rblPhuongThuc.Enabled = false;
-        }
-
-        // HIỂN THỊ PANEL COD HOẶC QR
-        private void HienThiPhuongThuc()
-        {
-            bool laQR = rblPhuongThuc.SelectedValue == "QR";
-
-            pnlQR.Visible = laQR;
-            pnlCOD.Visible = !laQR;
-        }
-
-        // KHI KHÁCH CHỌN PHƯƠNG THỨC
-        protected void RblPhuongThuc_SelectedIndexChanged(
-            object sender,
-            EventArgs e)
-        {
-            HienThiPhuongThuc();
         }
 
         // KHÁCH GỬI YÊU CẦU THANH TOÁN
@@ -210,30 +194,13 @@ namespace Presentation.Pages
                 return;
             }
 
-            string phuongThuc = rblPhuongThuc.SelectedValue;
-
-            if (phuongThuc != "COD" && phuongThuc != "QR")
-            {
-                ThongBao("Vui lòng chọn phương thức thanh toán.");
-                return;
-            }
-
-            // Kiểm tra yêu cầu đã tồn tại
-            ThanhToanEntity daTonTai =
-                _repository.LayTheoMaDon(MaDonDatPhong);
-
-            if (daTonTai != null)
-            {
-                HienThiThongTinDon();
-                return;
-            }
-
+            // Kiểm tra trùng yêu cầu nằm trong service
             // Service tự động sinh mã QR
             string ketQua =
                 _thanhToanService.TaoYeuCauThanhToan(
                     MaNguoiDung,
                     MaDonDatPhong,
-                    phuongThuc,
+                    "QR",
                     null);
 
             ThongBao(ketQua);
@@ -246,14 +213,6 @@ namespace Presentation.Pages
             {
                 HienThiMaGiaoDich(thanhToanMoi);
 
-                if (rblPhuongThuc.Items.FindByValue(
-                    thanhToanMoi.PhuongThuc) != null)
-                {
-                    rblPhuongThuc.SelectedValue =
-                        thanhToanMoi.PhuongThuc;
-                }
-
-                HienThiPhuongThuc();
                 KhoaThanhToan();
             }
         }

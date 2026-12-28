@@ -70,10 +70,10 @@
         <p><b>Trạng thái:</b> <asp:Label ID="lblTrangThai" runat="server" /></p>
         <p><b>Ghi chú:</b> <asp:Label ID="lblGhiChu" runat="server" /></p>
         <div class="row">
-            <asp:Button ID="btnXacNhan" runat="server" Text="Đã nhận cọc 50% và xác nhận đơn" CssClass="pri" OnClick="btnXacNhan_Click" />
+            <asp:Button ID="btnXacNhan" runat="server" Text="Đã nhận cọc 30% và xác nhận đơn" CssClass="pri" OnClick="btnXacNhan_Click" />
             <asp:Button ID="btnTuChoi" runat="server" Text="Từ chối" OnClick="btnTuChoi_Click" OnClientClick="return confirm('Từ chối đơn này?');" />
             <asp:Button ID="btnHuy" runat="server" Text="Hủy đơn" OnClick="btnHuy_Click" OnClientClick="return confirm('Hủy đơn này?');" />
-            <asp:Button ID="btnGhiNhan" runat="server" Text="Khách check-in, thu 50% còn lại" CssClass="pri" OnClick="btnGhiNhan_Click" OnClientClick="return confirm('Đã thu đủ tiền của khách?');" />
+            <asp:Button ID="btnGhiNhan" runat="server" Text="Khách check-in, thu phần còn lại" CssClass="pri" OnClick="btnGhiNhan_Click" OnClientClick="return confirm('Đã thu đủ tiền của khách?');" />
             <asp:Button ID="btnKhongDen" runat="server" Text="Khách không đến" OnClick="btnKhongDen_Click" OnClientClick="return confirm('Đóng đơn vì khách không đến? Khách mất tiền cọc.');" />
             <asp:Button ID="btnHoanThanh" runat="server" Text="Xác nhận hoàn thành" CssClass="pri" OnClick="btnHoanThanh_Click" OnClientClick="return confirm('Đánh dấu đơn hoàn thành?');" />
         </div>

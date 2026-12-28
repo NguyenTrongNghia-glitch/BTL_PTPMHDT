@@ -228,7 +228,7 @@
         </h2>
 
         <p class="payment-subtitle">
-            Kiểm tra thông tin đặt phòng và lựa chọn phương thức thanh toán.
+            Kiểm tra thông tin đặt phòng và đặt cọc 30% để giữ phòng.
         </p>
 
         <asp:Label
@@ -296,67 +296,11 @@
             <!-- PHƯƠNG THỨC THANH TOÁN -->
             <div class="payment-card">
 
-                <h3>Phương thức thanh toán</h3>
+                <h3>Đặt cọc bằng mã QR</h3>
 
-                <asp:RadioButtonList
-                    ID="rblPhuongThuc"
-                    runat="server"
-                    AutoPostBack="true"
-                    CssClass="payment-method"
-                    RepeatLayout="UnorderedList"
-                    OnSelectedIndexChanged="RblPhuongThuc_SelectedIndexChanged">
-
-                    <asp:ListItem
-                        Text="Tiền mặt (cọc 50%, trả nốt khi nhận phòng)"
-                        Value="COD"
-                        Selected="True" />
-
-                    <asp:ListItem
-                        Text="Thanh toán bằng mã QR (mô phỏng)"
-                        Value="QR" />
-
-                </asp:RadioButtonList>
-
-                <!-- COD -->
-                <asp:Panel
-                    ID="pnlCOD"
-                    runat="server">
-
-                    <div class="payment-note">
-
-                        <h4>Thanh toán COD</h4>
-
-                        <p>
-                            Bạn thanh toán trực tiếp khi đến nhận phòng.
-                        </p>
-
-                        <p>
-                            Sau khi Admin xác nhận đơn, đơn hàng sẽ
-                            được chấp nhận.
-                        </p>
-
-                        <p>
-                            Tiền cọc 50%:
-                            <strong>
-                                <asp:Label
-                                    ID="lblTienCOD"
-                                    runat="server" />
-                            </strong>
-                        </p>
-
-                        <p class="payment-hint">
-                            Trạng thái thanh toán ban đầu: Chờ thanh toán.
-                        </p>
-
-                    </div>
-
-                </asp:Panel>
-
-                <!-- QR -->
                 <asp:Panel
                     ID="pnlQR"
-                    runat="server"
-                    Visible="false">
+                    runat="server">
 
                     <div class="payment-note">
 
@@ -397,12 +341,23 @@
                             </p>
                         </div>
                         <p>
-                            Tiền cọc 50%:
+                            Tiền cọc 30%:
                             <strong>
                                 <asp:Label
                                     ID="lblTienQR"
                                     runat="server" />
                             </strong>
+                        </p>
+
+                        <p>
+                            Còn lại (70%), trả khi check-in:
+                            <strong>
+                                <asp:Label ID="lblConLai" runat="server" />
+                            </strong>
+                        </p>
+
+                        <p class="payment-hint">
+                            Chỉ được hủy đơn trước giờ nhận phòng (14:00) ít nhất 12 tiếng.
                         </p>
 
                         <p class="payment-hint">
@@ -418,7 +373,7 @@
                 <asp:Button
                     ID="btnGuiYeuCau"
                     runat="server"
-                    Text="Xác nhận phương thức thanh toán"
+                    Text="Tôi đã chuyển cọc"
                     CssClass="payment-button"
                     OnClick="BtnGuiYeuCau_Click" />
 

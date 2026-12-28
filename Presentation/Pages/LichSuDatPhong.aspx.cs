@@ -66,6 +66,15 @@ namespace Presentation.Pages
                     : "Gửi yêu cầu hủy";
         }
 
+        protected bool CanDatCoc(object item)
+        {
+            var don = (DonDatPhong)item;
+            var tt = don.ThanhToan;
+
+            return don.TrangThai == "Chờ xác nhận"
+                && (tt == null || (tt.PhuongThuc == "COD" && !tt.NgayCoc.HasValue));
+        }
+
         protected bool DangChoDuyet(object don)
         {
             return ((DonDatPhong)don).YeuCauHuys

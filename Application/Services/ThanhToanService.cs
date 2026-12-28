@@ -30,8 +30,8 @@ namespace Application.Services
 
             phuongThuc = phuongThuc.Trim().ToUpperInvariant();
 
-            if (phuongThuc != "COD" && phuongThuc != "QR")
-                return "Phương thức thanh toán không hợp lệ.";
+            if (phuongThuc != "QR")
+                return "Tiền cọc chỉ thanh toán bằng mã QR.";
 
             // 2. Kiểm tra đơn đặt phòng
             DonDatPhong don =
@@ -52,53 +52,48 @@ namespace Application.Services
             ThanhToan thanhToan =
                 _repository.LayTheoMaDon(maDonDatPhong);
 
-            if (thanhToan != null)
+            // Đơn cũ chọn COD nhưng chưa thu cọc thì được chuyển sang QR
+            bool codChuaCoc = thanhToan != null
+                && thanhToan.PhuongThuc == "COD"
+                && !thanhToan.NgayCoc.HasValue
+                && thanhToan.TrangThai != "Đã thanh toán";
+
+            if (thanhToan != null && !codChuaCoc)
             {
                 return "Đơn hàng đã có yêu cầu thanh toán. Không thể gửi lại.";
             }
 
             // 4. Sinh mã giao dịch QR tự động
-            string maGiaoDichMoi = null;
+            string maGiaoDichMoi =
+                "QR"
+                + DateTime.Now.ToString("yyyyMMddHHmmss")
+                + Guid.NewGuid().ToString("N").Substring(0, 8);
 
-            if (phuongThuc == "QR")
-            {
-                maGiaoDichMoi =
-                    "QR"
-                    + DateTime.Now.ToString("yyyyMMddHHmmss")
-                    + Guid.NewGuid().ToString("N").Substring(0, 8);
-            }
+            // 5. Tạo (hoặc cập nhật) yêu cầu thanh toán và lưu
+            bool taoMoi = thanhToan == null;
 
-            // 5. Tạo yêu cầu thanh toán
-            thanhToan = new ThanhToan
-            {
-                MaDonDatPhong = maDonDatPhong,
-                PhuongThuc = phuongThuc,
-                SoTien = don.TongTien,
-                MaGiaoDich = maGiaoDichMoi,
-                NgayThanhToan = null,
+            if (taoMoi)
+                thanhToan = new ThanhToan { MaDonDatPhong = maDonDatPhong };
 
-                TrangThai = phuongThuc == "COD"
-                    ? "Chờ thanh toán"
-                    : "Chờ xác nhận"
-            };
+            thanhToan.PhuongThuc = phuongThuc;
+            thanhToan.SoTien = don.TongTien;
+            thanhToan.MaGiaoDich = maGiaoDichMoi;
+            thanhToan.NgayThanhToan = null;
+            thanhToan.TrangThai = "Chờ xác nhận";
 
-            // 6. Lưu dữ liệu
             try
             {
-                _repository.Them(thanhToan);
+                if (taoMoi)
+                    _repository.Them(thanhToan);
+                else
+                    _repository.CapNhat(thanhToan);
             }
             catch (Exception)
             {
                 return "Không thể tạo yêu cầu thanh toán. Vui lòng thử lại.";
             }
 
-            // 7. Trả kết quả
-            if (phuongThuc == "COD")
-            {
-                return "Đã gửi yêu cầu thanh toán COD. Vui lòng chờ Admin xác nhận đơn hàng.";
-            }
-
-            return "Đã tạo yêu cầu thanh toán QR mô phỏng. Mã giao dịch: "
+            return "Đã tạo yêu cầu đặt cọc QR mô phỏng. Mã giao dịch: "
                 + maGiaoDichMoi
                 + ". Vui lòng chờ Admin xác nhận.";
         }

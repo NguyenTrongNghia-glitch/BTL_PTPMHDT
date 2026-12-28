@@ -175,7 +175,7 @@
         </h1>
 
         <p class="history-description">
-            Theo dõi các chuyến nghỉ dưỡng và đơn đặt phòng của bạn.
+            Theo dõi đơn đặt phòng của bạn. Chỉ được hủy trước giờ nhận phòng (14:00) ít nhất 12 tiếng.
         </p>
 
         <asp:Label ID="lblThongBao"
@@ -252,9 +252,9 @@
                     </div>
 
                     <asp:PlaceHolder runat="server"
-                        Visible='<%# Eval("ThanhToan") == null && (string)Eval("TrangThai") == "Chờ xác nhận" %>'>
+                        Visible='<%# CanDatCoc(Container.DataItem) %>'>
                         <p><a href='<%# ResolveUrl("~/Pages/ThanhToan.aspx?id=" + Eval("MaDonDatPhong")) %>'>
-                            Thanh toán tiền cọc 50%</a></p>
+                            Đặt cọc 30% bằng QR</a></p>
                     </asp:PlaceHolder>
 
                     <asp:PlaceHolder runat="server"

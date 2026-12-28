@@ -6,6 +6,7 @@ using Application.Constants;
 using Application.DTOs;
 using Application.DTOs.Admin;
 using Application.Interfaces.Services;
+using Application.Services;
 using Presentation.App_Start;
 using Presentation.Security;
 
@@ -105,10 +106,13 @@ namespace Presentation.Admin
 
             bool denNgayNhan = DateTime.Today >= don.NgayNhanPhong.Date;
 
-            btnXacNhan.Text = "Đã nhận cọc 50% và xác nhận đơn";
-            btnGhiNhan.Text = don.TrangThaiThanhToan == "Đã đặt cọc 50%"
-                ? "Khách check-in, thu 50% còn lại"
+            btnGhiNhan.Text = don.TrangThaiThanhToan == QuyTacDatCoc.TrangThaiDaCoc
+                ? "Khách check-in, thu phần còn lại"
                 : "Khách check-in, thu đủ 100%";
+
+            if (don.TienCoc.HasValue && don.TrangThaiThanhToan == QuyTacDatCoc.TrangThaiDaCoc)
+                lblThanhToan.Text += " " + DinhTien(don.TienCoc.Value)
+                    + ", còn lại " + DinhTien(don.TongTien - don.TienCoc.Value);
 
             btnXacNhan.Visible = choXacNhan;
             btnTuChoi.Visible = choXacNhan;

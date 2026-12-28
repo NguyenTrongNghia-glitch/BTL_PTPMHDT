@@ -19,7 +19,7 @@ namespace Domain.Entities
 
         public DateTime? NgayThanhToan { get; set; }
 
-        // Tiền cọc 50% và ngày Admin nhận cọc
+        // Tiền cọc (30%) và ngày Admin nhận cọc
         [Column(TypeName = "money")]
         public decimal? TienCoc { get; set; }
 

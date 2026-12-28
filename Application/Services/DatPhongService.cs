@@ -1,4 +1,5 @@
-﻿using Application.Interfaces.Repositories;
+﻿using Application.Constants;
+using Application.Interfaces.Repositories;
 using Application.Interfaces.Services;
 using Domain.Entities;
 using System;
@@ -82,17 +83,17 @@ namespace Application.Services
 
             return "Đặt phòng thành công!";
         }
-        // Đơn chưa xác nhận và chưa chuyển tiền thì khách tự hủy được,
-        // các trường hợp còn lại phải gửi yêu cầu cho Admin duyệt
+        // Chỉ hủy được trước giờ nhận phòng ít nhất 12 tiếng.
+        // Đơn chưa xác nhận và chưa gửi cọc thì khách tự hủy, còn lại gửi Admin duyệt
         public KieuHuy XacDinhKieuHuy(DonDatPhong don)
         {
             if (don == null
-                || don.TrangThai == "Đã hủy"
-                || don.TrangThai == "Đã từ chối"
-                || don.TrangThai == "Đã xác nhận"
-                || don.TrangThai == "Đã hoàn thành"
-                || don.NgayNhanPhong.Date <= DateTime.Today
-                || don.YeuCauHuys.Any(x => x.TrangThai == "Chờ duyệt"))
+                || (don.TrangThai != MaTrangThai.DonChoXacNhan
+                    && don.TrangThai != MaTrangThai.DonDaXacNhan)
+                || (don.ThanhToan != null
+                    && don.ThanhToan.TrangThai == MaTrangThai.ThanhToanDaThanhToan)
+                || !QuyTacHuy.ConHanHuy(don.NgayNhanPhong, DateTime.Now)
+                || don.YeuCauHuys.Any(x => x.TrangThai == MaTrangThai.YeuCauChoDuyet))
             {
                 return KieuHuy.KhongDuocHuy;
             }
@@ -100,9 +101,9 @@ namespace Application.Services
             bool chuaChuyenTien =
                 don.ThanhToan == null
                 || (don.ThanhToan.PhuongThuc == "COD"
-                    && don.ThanhToan.TrangThai != "Đã thanh toán");
+                    && !don.ThanhToan.NgayCoc.HasValue);
 
-            return don.TrangThai == "Chờ xác nhận" && chuaChuyenTien
+            return don.TrangThai == MaTrangThai.DonChoXacNhan && chuaChuyenTien
                 ? KieuHuy.HuyNgay
                 : KieuHuy.GuiYeuCau;
         }
@@ -127,7 +128,7 @@ namespace Application.Services
             KieuHuy kieu = XacDinhKieuHuy(don);
 
             if (kieu == KieuHuy.KhongDuocHuy)
-                return "Đơn này không thể hủy.";
+                return "Đơn này không thể hủy. Chỉ hủy được trước giờ nhận phòng ít nhất 12 tiếng.";
 
             bool huyNgay = kieu == KieuHuy.HuyNgay;
 

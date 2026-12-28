@@ -23,6 +23,7 @@ namespace Application.DTOs.Admin
 
         // Trạng thái của bản ghi thanh toán, hoặc "Chưa thanh toán" nếu chưa có
         public string TrangThaiThanhToan { get; set; }
+        public decimal? TienCoc { get; set; }
         public bool DaThanhToan { get; set; }
         public bool CoYeuCauHuyChoDuyet { get; set; }
 

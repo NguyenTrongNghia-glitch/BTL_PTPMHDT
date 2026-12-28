@@ -148,7 +148,9 @@ namespace Presentation.Pages
 
             lblThongBao.Text = ketQua;
 
-            if (ketQua == "Đặt phòng thành công!")
+            if (ketQua.StartsWith(
+    "Đặt phòng thành công!",
+    StringComparison.Ordinal))
             {
                 btnXacNhan.Enabled = false;
 
@@ -156,6 +158,7 @@ namespace Presentation.Pages
                     .Where(x => x.MaNguoiDung == maNguoiDung
                              && x.MaHomestay == MaHomestay)
                     .OrderByDescending(x => x.NgayDat)
+                    .ThenByDescending(x => x.MaDonDatPhong)
                     .Select(x => x.MaDonDatPhong)
                     .FirstOrDefault();
 
@@ -168,6 +171,14 @@ namespace Presentation.Pages
                     Context.ApplicationInstance.CompleteRequest();
                     return;
                 }
+
+                lblThongBao.Text =
+                    "Đặt phòng thành công nhưng không tìm thấy mã đơn. "
+                    + "Vui lòng kiểm tra lịch sử đặt phòng.";
+            }
+            else
+            {
+                lblThongBao.Text = ketQua;
             }
 
             TinhTien(null, EventArgs.Empty);

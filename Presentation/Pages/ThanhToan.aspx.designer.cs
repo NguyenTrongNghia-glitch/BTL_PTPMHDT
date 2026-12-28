@@ -87,33 +87,6 @@ namespace Presentation.Pages
         protected global::System.Web.UI.WebControls.Label lblTongTien;
 
         /// <summary>
-        /// rblPhuongThuc control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RadioButtonList rblPhuongThuc;
-
-        /// <summary>
-        /// pnlCOD control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlCOD;
-
-        /// <summary>
-        /// lblTienCOD control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTienCOD;
-
-        /// <summary>
         /// pnlQR control.
         /// </summary>
         /// <remarks>
@@ -148,6 +121,15 @@ namespace Presentation.Pages
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblTienQR;
+
+        /// <summary>
+        /// lblConLai control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblConLai;
 
         /// <summary>
         /// btnGuiYeuCau control.

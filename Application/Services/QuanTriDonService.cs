@@ -80,8 +80,13 @@ namespace Application.Services
             if (don.YeuCauHuys.Any(x => x.TrangThai == MaTrangThai.YeuCauChoDuyet))
                 return "Đơn đang có yêu cầu hủy. Hãy xử lý yêu cầu hủy trước.";
 
-            // Xác nhận đơn đồng nghĩa đã nhận cọc 50%, tiền cọc vào doanh thu ngay
-            ThanhToan thanhToan = LayHoacTaoThanhToan(don);
+            // Phải có yêu cầu cọc QR của khách thì mới xác nhận được
+            ThanhToan thanhToan = don.ThanhToan;
+
+            if (thanhToan == null || thanhToan.PhuongThuc != MaTrangThai.PhuongThucQr)
+                return "Khách chưa gửi yêu cầu đặt cọc QR nên chưa thể xác nhận.";
+
+            // Xác nhận đơn đồng nghĩa đã nhận cọc 30%, tiền cọc vào doanh thu ngay
             thanhToan.TienCoc = QuyTacDatCoc.TinhTienCoc(don.TongTien);
             thanhToan.NgayCoc = DateTime.Now;
             don.TrangThai = MaTrangThai.DonDaXacNhan;
@@ -219,6 +224,9 @@ namespace Application.Services
             if (DateTime.Today < don.NgayNhanPhong.Date)
                 return "Chưa đến ngày nhận phòng.";
 
+            if (don.YeuCauHuys.Any(x => x.TrangThai == MaTrangThai.YeuCauChoDuyet))
+                return "Đơn đang có yêu cầu hủy. Hãy xử lý yêu cầu hủy trước.";
+
             ThanhToan thanhToan = LayHoacTaoThanhToan(don);
 
             if (thanhToan.TrangThai == MaTrangThai.ThanhToanDaThanhToan)
@@ -277,8 +285,9 @@ namespace Application.Services
                     ? MaTrangThai.ThanhToanChuaCo
                     : thanhToan.NgayCoc.HasValue
                         && thanhToan.TrangThai != MaTrangThai.ThanhToanDaThanhToan
-                        ? "Đã đặt cọc 50%"
+                        ? QuyTacDatCoc.TrangThaiDaCoc
                         : thanhToan.TrangThai,
+                TienCoc = thanhToan == null ? null : thanhToan.TienCoc,
                 DaThanhToan = thanhToan != null
                     && thanhToan.TrangThai == MaTrangThai.ThanhToanDaThanhToan,
                 CoYeuCauHuyChoDuyet = don.YeuCauHuys.Any(
@@ -290,23 +299,39 @@ namespace Application.Services
 
     public static class QuyTacDatCoc
     {
+        public const decimal TyLeCoc = 0.3m;
+
+        // Chỉ dùng để hiển thị, không lưu xuống database
+        public const string TrangThaiDaCoc = "Đã đặt cọc";
+
         public static decimal TinhTienCoc(decimal tongTien)
         {
-            return Math.Round(tongTien * 0.5m, 0, MidpointRounding.AwayFromZero);
+            return Math.Round(tongTien * TyLeCoc, 0, MidpointRounding.AwayFromZero);
+        }
+    }
+
+    public static class QuyTacHuy
+    {
+        public const int GioNhanPhong = 14;
+        public const int SoGioHuyTruoc = 12;
+
+        public static bool ConHanHuy(DateTime ngayNhan, DateTime bayGio)
+        {
+            return bayGio <= ngayNhan.Date.AddHours(GioNhanPhong - SoGioHuyTruoc);
         }
     }
 
     // Dùng chung cho Hủy đơn và Duyệt yêu cầu hủy
     public static class QuyTacHoanTien
     {
-        // QR: khách chuyển khoản trước khi nhận phòng nên hủy thì phải hoàn.
-        // COD: chỉ trả khi nhận phòng nên không phải hoàn, trừ khi đã được ghi nhận thanh toán.
+        // Cọc QR (hoặc khoản đã ghi nhận thu) thì hủy đơn phải hoàn lại.
         // Khoản đã hoàn rồi thì không hoàn lần nữa.
         public static bool CanHoanTien(ThanhToan thanhToan)
         {
             return thanhToan != null
                 && thanhToan.TrangThai != MaTrangThai.ThanhToanDaHoanTien
                 && (thanhToan.TrangThai == MaTrangThai.ThanhToanDaThanhToan
+                    || thanhToan.NgayCoc.HasValue
                     || thanhToan.PhuongThuc == MaTrangThai.PhuongThucQr);
         }
 

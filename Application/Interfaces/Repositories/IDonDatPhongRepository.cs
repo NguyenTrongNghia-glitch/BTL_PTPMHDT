@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Domain.Entities;
 
@@ -11,6 +10,9 @@ namespace Application.Interfaces.Repositories
             int maHomestay,
             DateTime ngayNhan,
             DateTime ngayTra);
+
+        // Kiểm tra và thêm đơn trong cùng một transaction để giảm nguy cơ đặt trùng.
+        bool ThemNeuConTrongLich(DonDatPhong donDatPhong);
 
         void Them(DonDatPhong donDatPhong);
 

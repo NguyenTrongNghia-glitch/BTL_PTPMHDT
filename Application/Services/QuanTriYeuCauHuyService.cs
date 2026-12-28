@@ -38,8 +38,13 @@ namespace Application.Services
 
             DonDatPhong don = yeuCau.DonDatPhong;
 
-            if (don.TrangThai == MaTrangThai.DonDaXacNhan
-                || don.TrangThai == MaTrangThai.DonDaHoanThanh
+            if (don.ThanhToan != null
+                && don.ThanhToan.TrangThai == MaTrangThai.ThanhToanDaThanhToan)
+            {
+                return "Khách đã check-in và trả đủ tiền nên không thể duyệt hủy. Hãy chọn Từ chối.";
+            }
+
+            if (don.TrangThai == MaTrangThai.DonDaHoanThanh
                 || don.TrangThai == MaTrangThai.DonDaHuy
                 || don.TrangThai == MaTrangThai.DonDaTuChoi)
             {

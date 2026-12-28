@@ -1,6 +1,6 @@
 ﻿namespace Application.Constants
 {
-    // Các giá trị này được lưu trong database, phải khớp từng chữ với dữ liệu thật
+    // Các giá trị này được lưu trong database, phải khớp từng chữ với dữ liệu thật.
     public static class MaTrangThai
     {
         public const string DonChoXacNhan = "Chờ xác nhận";
@@ -9,8 +9,9 @@
         public const string DonDaHuy = "Đã hủy";
         public const string DonDaTuChoi = "Đã từ chối";
 
-        // Chỉ dùng để hiển thị khi đơn chưa có bản ghi thanh toán, không lưu xuống database
+        // Trạng thái thanh toán
         public const string ThanhToanChuaCo = "Chưa thanh toán";
+        public const string ThanhToanChoXacNhan = "Chờ xác nhận";
         public const string ThanhToanDaThanhToan = "Đã thanh toán";
         public const string ThanhToanDaHoanTien = "Đã hoàn tiền";
 
