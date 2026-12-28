@@ -91,6 +91,26 @@ namespace Presentation.App_Start
 
             return new Application.Services.QuanTriYeuCauHuyService(repository);
         }
-
+        public static Application.Services.QuanTriHomestayService
+            CreateQuanTriHomestayService(out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+            return new Application.Services.QuanTriHomestayService(
+                new Infrastructure.Repositories.QuanTriHomestayRepository(context));
+        }
+        public static Application.Services.ThongKeService
+             CreateThongKeService(out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+            return new Application.Services.ThongKeService(
+                new Infrastructure.Repositories.ThongKeRepository(context));
+        }
+        public static Application.Services.DoanhThuService
+             CreateDoanhThuService(out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+            return new Application.Services.DoanhThuService(
+                new Infrastructure.Repositories.ThongKeRepository(context));
+        }
     }
 }

@@ -41,7 +41,10 @@
                             <span class="tag <%# CssTrangThai(Eval("TrangThai")) %>"><%# MaHoa(Eval("TrangThai")) %></span>
                             <%# DauYeuCauHuy(Eval("CoYeuCauHuyChoDuyet")) %>
                         </td>
-                        <td><a href="?ma=<%# Eval("MaDonDatPhong") %>">Xem</a></td>
+                        <td><a class="nut nut-xem" href="?ma=<%# Eval("MaDonDatPhong") %>">
+                                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                                Xem
+                            </a></td>
                     </tr>
                 </ItemTemplate>
             </asp:Repeater>

@@ -1,34 +1,30 @@
-﻿
-using System.Data.Entity;
+﻿using System.Data.Entity;
 using Domain.Entities;
 
 namespace Infrastructure.Data
 {
     public class DbContext : System.Data.Entity.DbContext
     {
+        static DbContext()
+        {
+            Database.SetInitializer<DbContext>(null);
+        }
+
         public DbContext()
             : base("name=HomestayBookingConnection")
         {
         }
 
         public DbSet<NguoiDung> NguoiDungs { get; set; }
-
         public DbSet<LoaiHomestay> LoaiHomestays { get; set; }
-
         public DbSet<Homestay> Homestays { get; set; }
-
         public DbSet<HinhAnh> HinhAnhs { get; set; }
-
+        public DbSet<HinhAnhDuLieu> HinhAnhDuLieus { get; set; }
         public DbSet<TienNghi> TienNghis { get; set; }
-
         public DbSet<Homestay_TienNghi> Homestay_TienNghis { get; set; }
-
         public DbSet<DonDatPhong> DonDatPhongs { get; set; }
-
         public DbSet<ThanhToan> ThanhToans { get; set; }
-
         public DbSet<YeuCauHuy> YeuCauHuys { get; set; }
-
         public DbSet<DanhGia> DanhGias { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
@@ -39,6 +35,7 @@ namespace Infrastructure.Data
             modelBuilder.Entity<LoaiHomestay>().ToTable("LoaiHomestay");
             modelBuilder.Entity<Homestay>().ToTable("Homestay");
             modelBuilder.Entity<HinhAnh>().ToTable("HinhAnh");
+            modelBuilder.Entity<HinhAnhDuLieu>().ToTable("HinhAnhDuLieu");
             modelBuilder.Entity<TienNghi>().ToTable("TienNghi");
             modelBuilder.Entity<Homestay_TienNghi>().ToTable("Homestay_TienNghi");
             modelBuilder.Entity<DonDatPhong>().ToTable("DonDatPhong");

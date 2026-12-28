@@ -20,12 +20,12 @@
                         <td><%# DinhNgay(Eval("NgayYeuCau")) %></td>
                         <td><%# MoTaThanhToan(Eval("PhuongThuc"), Eval("TrangThaiThanhToan"), Eval("CanHoanTien")) %></td>
                         <td>
-                            <asp:Button ID="btnDuyet" runat="server" Text="Duyệt" CssClass="pri"
+                            <asp:LinkButton ID="btnDuyet" runat="server" CssClass="nut nut-duyet"
                                 CommandName="Duyet" CommandArgument='<%# Eval("MaYeuCauHuy") %>'
-                                OnClientClick="return confirm('Duyệt yêu cầu hủy này?');" />
-                            <asp:Button ID="btnTuChoi" runat="server" Text="Từ chối"
+                                OnClientClick="return confirm('Duyệt yêu cầu hủy này?');">✓ Duyệt</asp:LinkButton>
+                            <asp:LinkButton ID="btnTuChoi" runat="server" CssClass="nut nut-tuchoi"
                                 CommandName="TuChoi" CommandArgument='<%# Eval("MaYeuCauHuy") %>'
-                                OnClientClick="return confirm('Từ chối yêu cầu này?');" />
+                                OnClientClick="return confirm('Từ chối yêu cầu này?');">✕ Từ chối</asp:LinkButton>
                         </td>
                     </tr>
                 </ItemTemplate>

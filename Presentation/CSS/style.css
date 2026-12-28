@@ -256,24 +256,58 @@ a {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
-    margin: 30px 0 10px;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 28px auto 12px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #d5e6f3;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(31,111,159,.08)
 }
 
     .pager-bar a {
-        min-width: 40px;
-        padding: 9px 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        height: 36px;
+        padding: 0 12px;
         box-sizing: border-box;
-        text-align: center;
-        border: 1px solid #d5dfe6;
-        border-radius: 8px;
-        background: #fff;
-        color: #087eaf;
+        border-radius: 999px;
+        color: #355066;
+        font-size: 14px;
+        font-weight: 600;
         text-decoration: none;
+        transition: background .15s, color .15s
     }
+
+        .pager-bar a:hover {
+            background: #e0f2fe;
+            color: #087eaf
+        }
 
         .pager-bar a.active {
             background: #087eaf;
-            border-color: #087eaf;
             color: #fff;
+            box-shadow: 0 3px 8px rgba(31,111,159,.3)
         }
+
+        .pager-bar a:focus-visible {
+            outline: 2px solid #087eaf;
+            outline-offset: 2px
+        }
+
+@media(max-width:600px) {
+    .pager-bar {
+        border-radius: 18px
+    }
+
+        .pager-bar a {
+            min-width: 32px;
+            height: 32px;
+            padding: 0 9px
+        }
+}

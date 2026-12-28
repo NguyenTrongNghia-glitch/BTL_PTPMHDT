@@ -93,6 +93,14 @@
                                 Convert.ToString(Session["HoTen"])) %>
                         </span>
 
+                        <%-- Chỉ tài khoản Admin mới thấy nút này --%>
+                        <% if ((Session["VaiTro"] as string) == "Admin") { %>
+                            <a class="login-btn"
+                               href="<%= ResolveUrl("~/Admin/Dashboard.aspx") %>">
+                                Quản trị
+                            </a>
+                        <% } %>
+
                         <a class="login-btn"
                            href="<%= ResolveUrl("~/Pages/TaiKhoan/ThongTinCaNhan.aspx") %>">
                             Tài khoản

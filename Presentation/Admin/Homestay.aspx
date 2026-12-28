@@ -1,27 +1,25 @@
 ﻿<%@ Page Title="Homestay" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Homestay.aspx.cs" Inherits="Presentation.Admin.Homestay" %>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
-    <h1>Homestay</h1>
-    <div class="row"><input type="text" placeholder="Tìm kiếm..." /><button type="button" class="pri" onclick="document.getElementById('dgHomestay').showModal()">Thêm homestay</button></div>
-    <div class="grid">
-        <div class="box"><h3>Sea View Villa</h3><p>Villa, Thùy Vân</p><b class="n">2.500.000 đ</b><p><span class="tag c2">Đang hoạt động</span></p><button type="button" onclick="document.getElementById('dgHomestay').showModal()">Sửa</button> <button type="button">Xóa</button></div>
-        <div class="box"><h3>An Nhiên Homestay</h3><p>Homestay, Bãi Sau</p><b class="n">850.000 đ</b><p><span class="tag c2">Đang hoạt động</span></p><button type="button" onclick="document.getElementById('dgHomestay').showModal()">Sửa</button> <button type="button">Xóa</button></div>
-        <div class="box"><h3>Blue Ocean Apartment</h3><p>Căn hộ, Bãi Trước</p><b class="n">1.200.000 đ</b><p><span class="tag c2">Đang hoạt động</span></p><button type="button" onclick="document.getElementById('dgHomestay').showModal()">Sửa</button> <button type="button">Xóa</button></div>
-        <div class="box"><h3>Pine Wooden House</h3><p>Homestay, Núi Nhỏ</p><b class="n">700.000 đ</b><p><span class="tag c2">Đang hoạt động</span></p><button type="button" onclick="document.getElementById('dgHomestay').showModal()">Sửa</button> <button type="button">Xóa</button></div>
-        <div class="box"><h3>Sunset Beach Villa</h3><p>Villa, Chí Linh</p><b class="n">3.200.000 đ</b><p><span class="tag c3">Tạm ngừng</span></p><button type="button" onclick="document.getElementById('dgHomestay').showModal()">Sửa</button> <button type="button">Xóa</button></div>
+    <p><asp:Label ID="lblLoi" runat="server" ForeColor="#b42318" EnableViewState="false" /></p>
+    <div class="row">
+        <input type="text" placeholder="Tìm homestay..." oninput="var t=this.value.toLowerCase();document.querySelectorAll('.hs').forEach(function(e){e.style.display=e.textContent.toLowerCase().indexOf(t)<0?'none':''})" onkeydown="return event.key!=='Enter'" />
+        <a class="btn" href="<%= ResolveUrl("~/Admin/HomestaySua.aspx") %>">+ Thêm homestay</a>
     </div>
-    <dialog id="dgHomestay">
-        <h3>Thông tin homestay</h3>
-        <label>Tên<input type="text" /></label>
-        <label>Loại<select><option>Homestay</option><option>Villa</option><option>Căn hộ</option></select></label>
-        <label>Địa chỉ<input type="text" /></label>
-        <label>Khu vực<input type="text" /></label>
-        <label>Giá mỗi đêm<input type="number" /></label>
-        <label>Số khách<input type="number" /></label>
-        <label>Phòng ngủ<input type="number" /></label>
-        <label>Phòng tắm<input type="number" /></label>
-        <label>Ảnh đại diện<input type="file" /></label>
-        <label>Trạng thái<select><option>Đang hoạt động</option><option>Tạm ngừng</option></select></label>
-        <p><button type="button" class="pri">Lưu</button> <button type="button" onclick="this.closest('dialog').close()">Đóng</button></p>
-    </dialog>
+    <div class="grid">
+        <asp:Repeater ID="rpt" runat="server" OnItemCommand="rpt_ItemCommand">
+            <ItemTemplate>
+                <div class="box hs">
+                    <img src="<%#: Anh(Container.DataItem) %>" alt="" style="width:100%;height:160px;object-fit:cover;border-radius:10px" />
+                    <h3><%#: Eval("TenHomestay") %></h3>
+                    <p><%#: Eval("LoaiHomestay.TenLoai") %>, <%#: Eval("KhuVuc") %></p>
+                    <p><b><%# Eval("GiaMoiDem", "{0:N0}") %> đ</b> / đêm</p>
+                    <p><span class="tag <%# (bool)Eval("TrangThai") ? "c2" : "c3" %>"><%# (bool)Eval("TrangThai") ? "Đang hoạt động" : "Tạm ngừng" %></span></p>
+                    <a class="btn" href='HomestaySua.aspx?id=<%# Eval("MaHomestay") %>'>Sửa</a>
+                    <asp:LinkButton runat="server" CssClass="btn" CommandName="xoa" CommandArgument='<%# Eval("MaHomestay") %>'
+                        OnClientClick="return confirm('Xóa hẳn homestay này?');">Xóa</asp:LinkButton>
+                </div>
+            </ItemTemplate>
+        </asp:Repeater>
+    </div>
 </asp:Content>
