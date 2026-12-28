@@ -307,7 +307,7 @@
                     OnSelectedIndexChanged="RblPhuongThuc_SelectedIndexChanged">
 
                     <asp:ListItem
-                        Text="Thanh toán khi nhận phòng (COD)"
+                        Text="Tiền mặt (cọc 50%, trả nốt khi nhận phòng)"
                         Value="COD"
                         Selected="True" />
 
@@ -336,7 +336,7 @@
                         </p>
 
                         <p>
-                            Số tiền cần thanh toán:
+                            Tiền cọc 50%:
                             <strong>
                                 <asp:Label
                                     ID="lblTienCOD"
@@ -397,7 +397,7 @@
                             </p>
                         </div>
                         <p>
-                            Số tiền:
+                            Tiền cọc 50%:
                             <strong>
                                 <asp:Label
                                     ID="lblTienQR"

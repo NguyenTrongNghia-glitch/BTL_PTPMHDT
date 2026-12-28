@@ -257,6 +257,8 @@ namespace Presentation.Admin
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnGhiNhan;
 
+        protected global::System.Web.UI.WebControls.Button btnKhongDen;
+
         /// <summary>
         /// btnHoanThanh control.
         /// </summary>

@@ -77,10 +77,17 @@ namespace Application.Services
             if (don.TrangThai != MaTrangThai.DonChoXacNhan)
                 return "Chỉ có thể xác nhận đơn đang chờ xác nhận.";
 
+            if (don.YeuCauHuys.Any(x => x.TrangThai == MaTrangThai.YeuCauChoDuyet))
+                return "Đơn đang có yêu cầu hủy. Hãy xử lý yêu cầu hủy trước.";
+
+            // Xác nhận đơn đồng nghĩa đã nhận cọc 50%, tiền cọc vào doanh thu ngay
+            ThanhToan thanhToan = LayHoacTaoThanhToan(don);
+            thanhToan.TienCoc = QuyTacDatCoc.TinhTienCoc(don.TongTien);
+            thanhToan.NgayCoc = DateTime.Now;
             don.TrangThai = MaTrangThai.DonDaXacNhan;
             _repository.LuuThayDoi();
 
-            return "Đã xác nhận đơn.";
+            return "Đã nhận cọc và xác nhận đơn.";
         }
 
         // Chỉ từ chối đơn đang chờ xác nhận. Đơn đã xác nhận thì dùng Hủy đơn
@@ -95,6 +102,7 @@ namespace Application.Services
                 return "Chỉ có thể từ chối đơn đang chờ xác nhận.";
 
             don.TrangThai = MaTrangThai.DonDaTuChoi;
+            QuyTacHoanTien.TuDongHoanTien(don.ThanhToan);
             _repository.LuuThayDoi();
 
             return "Đã từ chối đơn.";
@@ -110,13 +118,60 @@ namespace Application.Services
             if (don.TrangThai != MaTrangThai.DonDaXacNhan)
                 return "Chỉ có thể đánh dấu hoàn thành cho đơn đã xác nhận.";
 
+            if (DateTime.Today < don.NgayTraPhong.Date)
+                return "Chỉ hoàn thành được từ ngày trả phòng.";
+
+            if (don.ThanhToan == null
+                || don.ThanhToan.TrangThai != MaTrangThai.ThanhToanDaThanhToan)
+            {
+                return "Khách chưa trả đủ tiền, hãy check-in và thu phần còn lại trước.";
+            }
+
             don.TrangThai = MaTrangThai.DonDaHoanThanh;
             _repository.LuuThayDoi();
 
             return "Đã đánh dấu đơn hoàn thành.";
         }
 
-        // Hủy đơn chủ động từ phía Admin, dùng cho đơn đang chờ hoặc đã xác nhận
+        // Khách không đến: đóng đơn để trả lại lịch phòng. Tiền cọc đã thu được giữ lại.
+        // Dùng lại trạng thái "Đã hủy" nên không phải đổi database.
+        public string KhachKhongDen(int maDon)
+        {
+            DonDatPhong don = _repository.LayDonTheoMa(maDon);
+
+            if (don == null)
+                return "Không tìm thấy đơn đặt phòng.";
+
+            if (don.TrangThai != MaTrangThai.DonDaXacNhan)
+                return "Chỉ áp dụng cho đơn đã xác nhận.";
+
+            if (DateTime.Today < don.NgayNhanPhong.Date)
+                return "Chưa đến ngày nhận phòng.";
+
+            if (don.ThanhToan != null
+                && don.ThanhToan.TrangThai == MaTrangThai.ThanhToanDaThanhToan)
+            {
+                return "Khách đã check-in và trả đủ tiền.";
+            }
+
+            string ghiChu = ("[Khách không đến] " + don.GhiChu).Trim();
+            don.GhiChu = ghiChu.Length > 1000 ? ghiChu.Substring(0, 1000) : ghiChu;
+            don.TrangThai = MaTrangThai.DonDaHuy;
+
+            foreach (YeuCauHuy yeuCau in don.YeuCauHuys
+                .Where(x => x.TrangThai == MaTrangThai.YeuCauChoDuyet)
+                .ToList())
+            {
+                yeuCau.TrangThai = MaTrangThai.YeuCauDaTuChoi;
+                yeuCau.NgayXuLy = DateTime.Now;
+            }
+
+            _repository.LuuThayDoi();
+
+            return "Đã đóng đơn vì khách không đến.";
+        }
+
+        // Admin chỉ hủy được đơn chưa xác nhận
         public string HuyDon(int maDon)
         {
             DonDatPhong don = _repository.LayDonTheoMa(maDon);
@@ -124,11 +179,8 @@ namespace Application.Services
             if (don == null)
                 return "Không tìm thấy đơn đặt phòng.";
 
-            if (don.TrangThai != MaTrangThai.DonChoXacNhan
-                && don.TrangThai != MaTrangThai.DonDaXacNhan)
-            {
-                return "Chỉ có thể hủy đơn đang chờ xác nhận hoặc đã xác nhận.";
-            }
+            if (don.TrangThai != MaTrangThai.DonChoXacNhan)
+                return "Đơn đã xác nhận thì không thể hủy.";
 
             don.TrangThai = MaTrangThai.DonDaHuy;
 
@@ -150,7 +202,7 @@ namespace Application.Services
                 : "Đã hủy đơn.";
         }
 
-        // Chỉ ghi nhận thanh toán khi đơn đã hoàn thành
+        // Khách check-in: thu phần còn lại (đơn cũ đã hoàn thành mà chưa thu cũng dùng nút này)
         public string GhiNhanDaThanhToan(int maDon)
         {
             DonDatPhong don = _repository.LayDonTheoMa(maDon);
@@ -158,13 +210,16 @@ namespace Application.Services
             if (don == null)
                 return "Không tìm thấy đơn đặt phòng.";
 
-            if (don.TrangThai != MaTrangThai.DonDaHoanThanh)
-                return "Chỉ ghi nhận thanh toán cho đơn đã hoàn thành.";
+            if (don.TrangThai != MaTrangThai.DonDaXacNhan
+                && don.TrangThai != MaTrangThai.DonDaHoanThanh)
+            {
+                return "Chỉ thu tiền cho đơn đã xác nhận.";
+            }
 
-            ThanhToan thanhToan = don.ThanhToan;
+            if (DateTime.Today < don.NgayNhanPhong.Date)
+                return "Chưa đến ngày nhận phòng.";
 
-            if (thanhToan == null)
-                return "Khách chưa chọn phương thức thanh toán.";
+            ThanhToan thanhToan = LayHoacTaoThanhToan(don);
 
             if (thanhToan.TrangThai == MaTrangThai.ThanhToanDaThanhToan)
                 return "Đơn này đã được ghi nhận thanh toán trước đó.";
@@ -173,7 +228,24 @@ namespace Application.Services
             thanhToan.NgayThanhToan = DateTime.Now;
             _repository.LuuThayDoi();
 
-            return "Đã ghi nhận thanh toán.";
+            return "Đã check-in và thu đủ tiền.";
+        }
+
+        // Khách chưa chọn phương thức thì coi như trả tiền mặt (COD)
+        private static ThanhToan LayHoacTaoThanhToan(DonDatPhong don)
+        {
+            if (don.ThanhToan == null)
+            {
+                don.ThanhToan = new ThanhToan
+                {
+                    MaDonDatPhong = don.MaDonDatPhong,
+                    PhuongThuc = "COD",
+                    SoTien = don.TongTien,
+                    TrangThai = "Chờ thanh toán"
+                };
+            }
+
+            return don.ThanhToan;
         }
 
         private static bool ChuaChuoi(string nguon, string can)
@@ -203,13 +275,24 @@ namespace Application.Services
                 PhuongThuc = thanhToan == null ? null : thanhToan.PhuongThuc,
                 TrangThaiThanhToan = thanhToan == null
                     ? MaTrangThai.ThanhToanChuaCo
-                    : thanhToan.TrangThai,
+                    : thanhToan.NgayCoc.HasValue
+                        && thanhToan.TrangThai != MaTrangThai.ThanhToanDaThanhToan
+                        ? "Đã đặt cọc 50%"
+                        : thanhToan.TrangThai,
                 DaThanhToan = thanhToan != null
                     && thanhToan.TrangThai == MaTrangThai.ThanhToanDaThanhToan,
                 CoYeuCauHuyChoDuyet = don.YeuCauHuys.Any(
                     x => x.TrangThai == MaTrangThai.YeuCauChoDuyet),
                 CanHoanTien = QuyTacHoanTien.CanHoanTien(thanhToan)
             };
+        }
+    }
+
+    public static class QuyTacDatCoc
+    {
+        public static decimal TinhTienCoc(decimal tongTien)
+        {
+            return Math.Round(tongTien * 0.5m, 0, MidpointRounding.AwayFromZero);
         }
     }
 

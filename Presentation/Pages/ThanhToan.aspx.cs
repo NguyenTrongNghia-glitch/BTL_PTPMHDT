@@ -3,6 +3,7 @@ using System;
 using System.Globalization;
 using Infrastructure.Repositories;
 using Application.Interfaces.Services;
+using Application.Services;
 using Presentation.App_Start;
 using Presentation.Security;
 using ThanhToanEntity = Domain.Entities.ThanhToan;
@@ -98,8 +99,9 @@ namespace Presentation.Pages
                 CultureInfo.GetCultureInfo("vi-VN")) + " đ";
 
             // Hiển thị số tiền ở cả hai phương thức
-            lblTienCOD.Text = lblTongTien.Text;
-            lblTienQR.Text = lblTongTien.Text;
+            lblTienCOD.Text = QuyTacDatCoc.TinhTienCoc(don.TongTien)
+                .ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) + " đ";
+            lblTienQR.Text = lblTienCOD.Text;
 
             // Kiểm tra trạng thái đơn
             if (don.TrangThai == "Đã hủy"
@@ -134,6 +136,11 @@ namespace Presentation.Pages
                 {
                     ThongBao(
                         "Đơn hàng đã được Admin xác nhận thanh toán.");
+                }
+                else if (thanhToan.NgayCoc.HasValue)
+                {
+                    ThongBao(
+                        "Đã nhận cọc 50%. Phần còn lại trả khi nhận phòng.");
                 }
                 else
                 {

@@ -1,34 +1,75 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using Domain.Entities;
+using System.Collections.Generic;
 using System.Linq;
 using Application.Constants;
 using Application.Interfaces.Repositories;
 
 namespace Application.Services
 {
+    public class KhoanThu
+    {
+        public DonDatPhong Don;
+        public DateTime Ngay;
+        public decimal SoTien;
+        public string Loai;
+    }
+
     public class DoanhThuService
     {
         private readonly IThongKeRepository _repo;
         public DoanhThuService(IThongKeRepository repo) { _repo = repo; }
 
-        // Các đơn đã thanh toán, mới nhất trước (tính theo ngày thanh toán)
+        // Mỗi đơn có tối đa 2 khoản thu: tiền cọc (ngày nhận cọc) và phần còn lại (ngày check-in)
+        public static IEnumerable<KhoanThu> LayKhoanThu(IEnumerable<DonDatPhong> dsDon)
+        {
+            foreach (DonDatPhong d in dsDon)
+            {
+                ThanhToan t = d.ThanhToan;
+
+                if (t == null || t.TrangThai == MaTrangThai.ThanhToanDaHoanTien)
+                    continue;
+
+                decimal daCoc = 0;
+
+                if (t.NgayCoc.HasValue)
+                {
+                    daCoc = t.TienCoc ?? 0;
+                    yield return new KhoanThu { Don = d, Ngay = t.NgayCoc.Value, SoTien = daCoc, Loai = "Cọc" };
+                }
+
+                if (t.TrangThai == MaTrangThai.ThanhToanDaThanhToan && t.NgayThanhToan.HasValue)
+                {
+                    yield return new KhoanThu
+                    {
+                        Don = d,
+                        Ngay = t.NgayThanhToan.Value,
+                        SoTien = t.SoTien - daCoc,
+                        Loai = daCoc > 0 ? "Còn lại" : "Toàn bộ"
+                    };
+                }
+            }
+        }
+
+        // Các khoản đã thu, mới nhất trước
         public List<object> LayDonDaThanhToan()
         {
-            return _repo.LayDon()
-                .Where(d => d.ThanhToan != null && d.ThanhToan.NgayThanhToan.HasValue
-                    && d.ThanhToan.TrangThai == MaTrangThai.ThanhToanDaThanhToan)
-                .OrderByDescending(d => d.ThanhToan.NgayThanhToan)
-                .Select(d => (object)new
+            return LayKhoanThu(_repo.LayDon())
+                .OrderByDescending(k => k.Ngay)
+                .Select(k => (object)new
                 {
-                    ma = d.MaDonDatPhong,
-                    khach = d.NguoiDung.HoTen,
-                    sdt = d.NguoiDung.SoDienThoai,
-                    nha = d.Homestay.TenHomestay,
-                    ngay = d.ThanhToan.NgayThanhToan.Value.ToString("yyyy-MM-dd"),
-                    dem = (d.NgayTraPhong.Date - d.NgayNhanPhong.Date).Days,
-                    pt = d.ThanhToan.PhuongThuc,
-                    gd = d.ThanhToan.MaGiaoDich,
-                    tien = d.ThanhToan.SoTien,
-                    tt = d.TrangThai
+                    id = k.Don.MaDonDatPhong + "-" + k.Loai,
+                    ma = k.Don.MaDonDatPhong,
+                    khach = k.Don.NguoiDung.HoTen,
+                    sdt = k.Don.NguoiDung.SoDienThoai,
+                    nha = k.Don.Homestay.TenHomestay,
+                    ngay = k.Ngay.ToString("yyyy-MM-dd"),
+                    dem = (k.Don.NgayTraPhong.Date - k.Don.NgayNhanPhong.Date).Days,
+                    pt = k.Don.ThanhToan.PhuongThuc,
+                    gd = k.Don.ThanhToan.MaGiaoDich,
+                    loai = k.Loai,
+                    tien = k.SoTien,
+                    tt = k.Don.TrangThai
                 }).ToList();
         }
     }

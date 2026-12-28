@@ -23,5 +23,6 @@ namespace Application.Interfaces.Services
         string DanhDauHoanThanh(int maDon);
 
         string GhiNhanDaThanhToan(int maDon);
+        string KhachKhongDen(int maDon);
     }
 }

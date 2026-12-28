@@ -19,6 +19,12 @@ namespace Domain.Entities
 
         public DateTime? NgayThanhToan { get; set; }
 
+        // Tiền cọc 50% và ngày Admin nhận cọc
+        [Column(TypeName = "money")]
+        public decimal? TienCoc { get; set; }
+
+        public DateTime? NgayCoc { get; set; }
+
         [Required]
         [StringLength(50)]
         public string TrangThai { get; set; }

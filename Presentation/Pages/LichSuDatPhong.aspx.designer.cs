@@ -15,6 +15,15 @@ namespace Presentation.Pages
     {
 
         /// <summary>
+        /// lblThongBao control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblThongBao;
+
+        /// <summary>
         /// rptLichSu control.
         /// </summary>
         /// <remarks>
@@ -24,6 +33,15 @@ namespace Presentation.Pages
         protected global::System.Web.UI.WebControls.Repeater rptLichSu;
 
         /// <summary>
+        /// litPhanTrang control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litPhanTrang;
+
+        /// <summary>
         /// pnlKhongCoDon control.
         /// </summary>
         /// <remarks>
@@ -31,9 +49,5 @@ namespace Presentation.Pages
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlKhongCoDon;
-
-        protected global::System.Web.UI.WebControls.Label lblThongBao;
-
-        protected global::System.Web.UI.WebControls.Literal litPhanTrang;
     }
 }

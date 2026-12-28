@@ -252,6 +252,12 @@
                     </div>
 
                     <asp:PlaceHolder runat="server"
+                        Visible='<%# Eval("ThanhToan") == null && (string)Eval("TrangThai") == "Chờ xác nhận" %>'>
+                        <p><a href='<%# ResolveUrl("~/Pages/ThanhToan.aspx?id=" + Eval("MaDonDatPhong")) %>'>
+                            Thanh toán tiền cọc 50%</a></p>
+                    </asp:PlaceHolder>
+
+                    <asp:PlaceHolder runat="server"
                         Visible='<%# DangChoDuyet(Container.DataItem) %>'>
                         <div class="history-pending">
                             Yêu cầu hủy đang chờ Admin duyệt.

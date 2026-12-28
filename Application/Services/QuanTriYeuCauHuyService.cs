@@ -38,7 +38,8 @@ namespace Application.Services
 
             DonDatPhong don = yeuCau.DonDatPhong;
 
-            if (don.TrangThai == MaTrangThai.DonDaHoanThanh
+            if (don.TrangThai == MaTrangThai.DonDaXacNhan
+                || don.TrangThai == MaTrangThai.DonDaHoanThanh
                 || don.TrangThai == MaTrangThai.DonDaHuy
                 || don.TrangThai == MaTrangThai.DonDaTuChoi)
             {

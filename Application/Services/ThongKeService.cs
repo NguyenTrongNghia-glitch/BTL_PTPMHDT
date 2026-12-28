@@ -35,27 +35,25 @@ namespace Application.Services
             var don = _repo.LayDon();
             var nha = _repo.LayHomestay();
             // Doanh thu và số đơn cùng tính trên đơn đã thanh toán, theo ngày thanh toán
-            var daTra = don.Select(d => d.ThanhToan)
-                .Where(t => t != null && t.TrangThai == MaTrangThai.ThanhToanDaThanhToan && t.NgayThanhToan.HasValue)
-                .ToList();
+            var daTra = DoanhThuService.LayKhoanThu(don).ToList();
             var trangThai = new List<string> { MaTrangThai.DonDaHoanThanh, MaTrangThai.DonDaXacNhan,
                 MaTrangThai.DonChoXacNhan, MaTrangThai.DonDaHuy, MaTrangThai.DonDaTuChoi };
 
             return new TongQuan
             {
-                DoanhThuThang = daTra.Where(t => t.NgayThanhToan.Value.Year == homNay.Year
-                    && t.NgayThanhToan.Value.Month == homNay.Month).Sum(t => t.SoTien),
+                DoanhThuThang = daTra.Where(t => t.Ngay.Year == homNay.Year
+                    && t.Ngay.Month == homNay.Month).Sum(t => t.SoTien),
                 ChoXacNhan = don.Count(d => d.TrangThai == MaTrangThai.DonChoXacNhan),
                 HomestayHoatDong = nha.Count(h => h.TrangThai),
                 TongHomestay = nha.Count,
                 TheoNgay = Enumerable.Range(0, 30).Select(i => homNay.Date.AddDays(i - 29)).Select(n =>
                 {
-                    var trongNgay = daTra.Where(t => t.NgayThanhToan.Value.Date == n).ToList();
+                    var trongNgay = daTra.Where(t => t.Ngay.Date == n).ToList();
                     return new NgayThongKe
                     {
                         Ngay = n.ToString("dd'/'MM"),
                         DoanhThu = trongNgay.Sum(t => t.SoTien),
-                        SoDon = trongNgay.Count
+                        SoDon = trongNgay.Select(t => t.Don.MaDonDatPhong).Distinct().Count()
                     };
                 }).ToList(),
                 TenTrangThai = trangThai,

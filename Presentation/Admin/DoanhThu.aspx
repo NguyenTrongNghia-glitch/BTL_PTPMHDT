@@ -12,8 +12,8 @@
     <div class="grid">
         <div class="box kpi">Tổng doanh thu (tất cả)<b class="n" id="kTong"></b></div>
         <div class="box kpi">Doanh thu kỳ lọc<b class="n" id="kKy"></b></div>
-        <div class="box kpi">Số đơn đã thanh toán<b class="n" id="kSo"></b></div>
-        <div class="box kpi">Giá trị đơn trung bình<b class="n" id="kTb"></b></div>
+        <div class="box kpi">Số đơn có thu tiền<b class="n" id="kSo"></b></div>
+        <div class="box kpi">Thu trung bình mỗi đơn<b class="n" id="kTb"></b></div>
     </div>
 
     <div class="box row">
@@ -33,7 +33,7 @@
     </div>
 
     <div class="box tb">
-        <h3>Đơn đã thanh toán</h3>
+        <h3>Các khoản đã thu</h3>
         <table>
             <thead><tr><th>Mã</th><th>Khách hàng</th><th>Homestay</th><th>Ngày thanh toán</th><th>Phương thức</th><th>Tổng tiền</th><th>Trạng thái</th><th></th></tr></thead>
             <tbody id="bang"></tbody>
@@ -82,21 +82,23 @@
                 data: {
                     labels: khoa.map(function (k) { return theoThang ? vn(k) : vn(k).slice(0, 5); }),
                     datasets: [
-                        { type: 'line', label: 'Số đơn', yAxisID: 'don', borderColor: '#f59e0b', data: khoa.map(function (k) { return (g[k] || []).length; }) },
+                        { type: 'line', label: 'Số đơn', yAxisID: 'don', borderColor: '#f59e0b', data: khoa.map(function (k) { return Object.keys(nhom(g[k] || [], function (d) { return d.ma; })).length; }) },
                         { type: 'bar', label: 'Doanh thu (triệu đ)', backgroundColor: '#93c5fd', borderRadius: 8, data: khoa.map(function (k) { return tong(g[k] || []) / 1000000; }) }
                     ]
                 },
-                options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, scales: {
-                    y: { beginAtZero: true },
-                    don: { position: 'right', beginAtZero: true, grid: { display: false }, ticks: { precision: 0 } }
-                } }
+                options: {
+                    maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, scales: {
+                        y: { beginAtZero: true },
+                        don: { position: 'right', beginAtZero: true, grid: { display: false }, ticks: { precision: 0 } }
+                    }
+                }
             });
         }
 
         function veBang() {
             var soTrang = Math.ceil(loc.length / 10);
             $('bang').innerHTML = loc.slice((trang - 1) * 10, trang * 10).map(function (d) {
-                return '<tr><td>#' + d.ma + '</td><td>' + ma(d.khach) + '</td><td>' + ma(d.nha) + '</td><td>' + vn(d.ngay) + '</td><td>' + ma(d.pt) + '</td><td><b>' + tien(d.tien) + '</b></td><td><span class="tag">' + ma(d.tt) + '</span></td><td><button type="button" class="nut nut-xem" data-ma="' + d.ma + '">Phiếu</button></td></tr>';
+                return '<tr><td>#' + d.ma + ' <small>' + ma(d.loai) + '</small></td><td>' + ma(d.khach) + '</td><td>' + ma(d.nha) + '</td><td>' + vn(d.ngay) + '</td><td>' + ma(d.pt) + '</td><td><b>' + tien(d.tien) + '</b></td><td><span class="tag">' + ma(d.tt) + '</span></td><td><button type="button" class="nut nut-xem" data-id="' + d.id + '">Phiếu</button></td></tr>';
             }).join('') || '<tr><td colspan="8">Không có đơn đã thanh toán trong khoảng này.</td></tr>';
             var h = '';
             for (var i = 1; soTrang > 1 && i <= soTrang; i++) h += '<a href="#" data-t="' + i + '"' + (i === trang ? ' class="active"' : '') + '>' + i + '</a>';
@@ -110,8 +112,9 @@
             trang = 1;
             $('kTong').textContent = tien(tong(tatCa));
             $('kKy').textContent = tien(tong(loc));
-            $('kSo').textContent = loc.length;
-            $('kTb').textContent = tien(loc.length ? tong(loc) / loc.length : 0);
+            var soDon = Object.keys(nhom(loc, function (d) { return d.ma; })).length;
+            $('kSo').textContent = soDon;
+            $('kTb').textContent = tien(soDon ? tong(loc) / soDon : 0);
             var pt = nhom(loc, function (d) { return d.pt; });
             $('coCau').innerHTML = ['QR', 'COD'].map(function (p) { return thanh(p, tong(pt[p] || []), tong(loc)); }).join('');
             var nha = nhom(loc, function (d) { return d.nha; });
@@ -143,10 +146,10 @@
             veBang();
         };
         $('bang').onclick = function (e) {
-            var d = loc.filter(function (x) { return x.ma === +e.target.dataset.ma; })[0];
+            var d = loc.filter(function (x) { return x.id === e.target.dataset.id; })[0];
             if (!d) return;
-            $('noiDung').innerHTML = [['Mã đơn', '#' + d.ma], ['Khách hàng', d.khach], ['Số điện thoại', d.sdt], ['Homestay', d.nha], ['Số đêm', d.dem],
-                ['Ngày thanh toán', vn(d.ngay)], ['Phương thức', d.pt], ['Mã giao dịch', d.gd || 'Không có'], ['Số tiền', tien(d.tien)]]
+            $('noiDung').innerHTML = [['Mã đơn', '#' + d.ma], ['Khoản thu', d.loai], ['Khách hàng', d.khach], ['Số điện thoại', d.sdt], ['Homestay', d.nha], ['Số đêm', d.dem],
+            ['Ngày thanh toán', vn(d.ngay)], ['Phương thức', d.pt], ['Mã giao dịch', d.gd || 'Không có'], ['Số tiền', tien(d.tien)]]
                 .map(function (r) { return '<div class="dong"><span>' + r[0] + '</span><b>' + ma(r[1]) + '</b></div>'; }).join('');
             $('phieu').showModal();
         };

@@ -103,13 +103,22 @@ namespace Presentation.Admin
             bool daXacNhan = don.TrangThai == MaTrangThai.DonDaXacNhan;
             bool daHoanThanh = don.TrangThai == MaTrangThai.DonDaHoanThanh;
 
+            bool denNgayNhan = DateTime.Today >= don.NgayNhanPhong.Date;
+
+            btnXacNhan.Text = "Đã nhận cọc 50% và xác nhận đơn";
+            btnGhiNhan.Text = don.TrangThaiThanhToan == "Đã đặt cọc 50%"
+                ? "Khách check-in, thu 50% còn lại"
+                : "Khách check-in, thu đủ 100%";
+
             btnXacNhan.Visible = choXacNhan;
             btnTuChoi.Visible = choXacNhan;
-            btnHuy.Visible = choXacNhan || daXacNhan;
-            btnHoanThanh.Visible = daXacNhan;
-            btnGhiNhan.Visible = daHoanThanh
+            btnHuy.Visible = choXacNhan;
+            btnHoanThanh.Visible = daXacNhan && don.DaThanhToan
+                && DateTime.Today >= don.NgayTraPhong.Date;
+            btnKhongDen.Visible = daXacNhan && !don.DaThanhToan && denNgayNhan;
+            btnGhiNhan.Visible = (daXacNhan || daHoanThanh)
                 && !don.DaThanhToan
-                && don.PhuongThuc != null;
+                && denNgayNhan;
         }
 
         protected void btnLoc_Click(object sender, EventArgs e)
@@ -144,6 +153,11 @@ namespace Presentation.Admin
         protected void btnHoanThanh_Click(object sender, EventArgs e)
         {
             HienThiThongBao(_service.DanhDauHoanThanh(MaDonDangXem()));
+        }
+
+        protected void btnKhongDen_Click(object sender, EventArgs e)
+        {
+            HienThiThongBao(_service.KhachKhongDen(MaDonDangXem()));
         }
 
         protected void btnGhiNhan_Click(object sender, EventArgs e)

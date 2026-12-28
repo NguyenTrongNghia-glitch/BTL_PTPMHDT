@@ -89,6 +89,7 @@ namespace Application.Services
             if (don == null
                 || don.TrangThai == "Đã hủy"
                 || don.TrangThai == "Đã từ chối"
+                || don.TrangThai == "Đã xác nhận"
                 || don.TrangThai == "Đã hoàn thành"
                 || don.NgayNhanPhong.Date <= DateTime.Today
                 || don.YeuCauHuys.Any(x => x.TrangThai == "Chờ duyệt"))
