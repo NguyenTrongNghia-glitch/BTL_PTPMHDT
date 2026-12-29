@@ -15,24 +15,6 @@ namespace Presentation.Admin
     {
 
         /// <summary>
-        /// pnlThongBao control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlThongBao;
-
-        /// <summary>
-        /// litThongBao control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Literal litThongBao;
-
-        /// <summary>
         /// txtTim control.
         /// </summary>
         /// <remarks>
@@ -132,6 +114,33 @@ namespace Presentation.Admin
         protected global::System.Web.UI.WebControls.Literal litTieuDe;
 
         /// <summary>
+        /// lblTrangThai control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTrangThai;
+
+        /// <summary>
+        /// pnlThongBao control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlThongBao;
+
+        /// <summary>
+        /// litThongBao control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litThongBao;
+
+        /// <summary>
         /// lblCanhBao control.
         /// </summary>
         /// <remarks>
@@ -141,33 +150,6 @@ namespace Presentation.Admin
         protected global::System.Web.UI.WebControls.Label lblCanhBao;
 
         /// <summary>
-        /// lblKhach control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblKhach;
-
-        /// <summary>
-        /// lblEmail control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblEmail;
-
-        /// <summary>
-        /// lblSoDienThoai control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblSoDienThoai;
-
-        /// <summary>
         /// lblHomestay control.
         /// </summary>
         /// <remarks>
@@ -175,6 +157,15 @@ namespace Presentation.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblHomestay;
+
+        /// <summary>
+        /// lblSoDem control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblSoDem;
 
         /// <summary>
         /// lblNgay control.
@@ -204,13 +195,31 @@ namespace Presentation.Admin
         protected global::System.Web.UI.WebControls.Label lblThanhToan;
 
         /// <summary>
-        /// lblTrangThai control.
+        /// lblKhach control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTrangThai;
+        protected global::System.Web.UI.WebControls.Label lblKhach;
+
+        /// <summary>
+        /// lblSoDienThoai control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblSoDienThoai;
+
+        /// <summary>
+        /// lblEmail control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblEmail;
 
         /// <summary>
         /// lblGhiChu control.
@@ -222,13 +231,22 @@ namespace Presentation.Admin
         protected global::System.Web.UI.WebControls.Label lblGhiChu;
 
         /// <summary>
-        /// btnXacNhan control.
+        /// litNgayDat control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnXacNhan;
+        protected global::System.Web.UI.WebControls.Literal litNgayDat;
+
+        /// <summary>
+        /// lblHuongDan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblHuongDan;
 
         /// <summary>
         /// btnTuChoi control.
@@ -249,15 +267,6 @@ namespace Presentation.Admin
         protected global::System.Web.UI.WebControls.Button btnHuy;
 
         /// <summary>
-        /// btnGhiNhan control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnGhiNhan;
-
-        /// <summary>
         /// btnKhongDen control.
         /// </summary>
         /// <remarks>
@@ -267,6 +276,24 @@ namespace Presentation.Admin
         protected global::System.Web.UI.WebControls.Button btnKhongDen;
 
         /// <summary>
+        /// btnXacNhan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnXacNhan;
+
+        /// <summary>
+        /// btnGhiNhan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnGhiNhan;
+
+        /// <summary>
         /// btnHoanThanh control.
         /// </summary>
         /// <remarks>
@@ -274,11 +301,5 @@ namespace Presentation.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnHoanThanh;
-
-        protected global::System.Web.UI.WebControls.Label lblSoDem;
-
-        protected global::System.Web.UI.WebControls.Literal litNgayDat;
-
-        protected global::System.Web.UI.WebControls.Label lblHuongDan;
     }
 }

@@ -3,6 +3,14 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h1>Đơn đặt phòng</h1>
 
+    <div class="kpi-hang">
+        <%= TaoKpi() %>
+    </div>
+
+    <div class="tab-hang">
+        <%= TaoTab() %>
+    </div>
+
     <div class="row">
         <asp:TextBox ID="txtTim" runat="server" placeholder="Mã đơn, tên khách, homestay" />
         <asp:DropDownList ID="ddlTrangThai" runat="server">
@@ -37,10 +45,13 @@
                             <span class="tag <%# CssTrangThai(Eval("TrangThai")) %>"><%# MaHoa(Eval("TrangThai")) %></span>
                             <%# DauYeuCauHuy(Eval("CoYeuCauHuyChoDuyet")) %>
                         </td>
-                        <td><a class="nut nut-xem" href="<%# LienKet(Eval("MaDonDatPhong")) %>">
+                        <td class="thao-tac">
+                            <%# NutThaoTac(Eval("MaDonDatPhong"), Eval("TrangThai"), Eval("PhuongThuc"), Eval("CoYeuCauHuyChoDuyet")) %>
+                            <a class="nut nut-xem" href="<%# LienKet(Eval("MaDonDatPhong")) %>">
                                 <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
                                 Xem
-                            </a></td>
+                            </a>
+                        </td>
                     </tr>
                 </ItemTemplate>
             </asp:Repeater>

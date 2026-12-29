@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Globalization;
 using System.Web;
 using System.Web.UI.WebControls;
@@ -49,13 +51,49 @@ namespace Presentation.Admin
                 item.Selected = true;
         }
 
+        private static readonly string[] MaTab = { "all", "pending", "cancel_req", "confirmed", "completed" };
+        private static readonly string[] NhanKpi = { "Tổng đơn", "Chờ xác nhận", "Có yêu cầu hủy", "Đã xác nhận", "Đã hoàn thành" };
+        private static readonly string[] NhanTab = { "Tất cả", "Chờ xác nhận", "Yêu cầu hủy", "Đã xác nhận", "Đã hoàn thành" };
+
+        private string TabHienTai
+        {
+            get { return Request.QueryString["tab"] ?? "all"; }
+        }
+
+        private static string TrangThaiCuaTab(string tab)
+        {
+            switch (tab)
+            {
+                case "pending": return MaTrangThai.DonChoXacNhan;
+                case "confirmed": return MaTrangThai.DonDaXacNhan;
+                case "completed": return MaTrangThai.DonDaHoanThanh;
+                default: return "";
+            }
+        }
+
         private void HienThiDanhSach()
         {
+            string tab = TabHienTai;
+            string trangThai = TrangThaiCuaTab(tab);
+            if (trangThai == "")
+                trangThai = ddlTrangThai.SelectedValue;
+
             var danhSach = _service.LayDanhSach(
                 txtTim.Text,
-                ddlTrangThai.SelectedValue,
+                trangThai,
                 LayNgay(txtTuNgay.Text),
-                LayNgay(txtDenNgay.Text));
+                LayNgay(txtDenNgay.Text)).ToList();
+
+            if (tab == "cancel_req")
+            {
+                danhSach = danhSach.Where(x => x.CoYeuCauHuyChoDuyet).ToList();
+            }
+            else if (tab == "all" && ddlTrangThai.SelectedValue == "")
+            {
+                danhSach = danhSach
+                    .Where(x => x.TrangThai != MaTrangThai.DonDaHuy && x.TrangThai != MaTrangThai.DonDaTuChoi)
+                    .ToList();
+            }
 
             var trang = PhanTrang<DonAdminDto>.Tao(
                 danhSach,
@@ -71,6 +109,70 @@ namespace Presentation.Admin
                 trang.TongSoTrang);
 
             pnlKhongCo.Visible = danhSach.Count == 0;
+        }
+
+        // Đếm cho KPI và tab. Không tính đơn đã hủy và đã từ chối, giống mẫu.
+        private Dictionary<string, int> DemTheoTab()
+        {
+            var ds = _service.LayDanhSach(null, "", null, null)
+                .Where(x => x.TrangThai != MaTrangThai.DonDaHuy && x.TrangThai != MaTrangThai.DonDaTuChoi)
+                .ToList();
+
+            return new Dictionary<string, int>
+            {
+                { "all", ds.Count },
+                { "pending", ds.Count(x => x.TrangThai == MaTrangThai.DonChoXacNhan) },
+                { "cancel_req", ds.Count(x => x.CoYeuCauHuyChoDuyet) },
+                { "confirmed", ds.Count(x => x.TrangThai == MaTrangThai.DonDaXacNhan) },
+                { "completed", ds.Count(x => x.TrangThai == MaTrangThai.DonDaHoanThanh) }
+            };
+        }
+
+        // Link tab giữ lại tìm kiếm và khoảng ngày, bỏ bộ lọc trạng thái
+        private string LienKetTab(string tab)
+        {
+            return ResolveUrl("~/Admin/DonDatPhong.aspx")
+                + "?tab=" + tab
+                + "&tim=" + HttpUtility.UrlEncode(txtTim.Text)
+                + "&tu=" + HttpUtility.UrlEncode(txtTuNgay.Text)
+                + "&den=" + HttpUtility.UrlEncode(txtDenNgay.Text);
+        }
+
+        protected string TaoKpi()
+        {
+            var dem = DemTheoTab();
+
+            return string.Concat(Enumerable.Range(0, MaTab.Length).Select(i =>
+                "<a class=\"kpi" + (TabHienTai == MaTab[i] ? " on" : "") + "\" href=\""
+                + LienKetTab(MaTab[i]) + "\"><small>" + NhanKpi[i] + "</small><b>"
+                + dem[MaTab[i]] + "</b></a>"));
+        }
+
+        protected string TaoTab()
+        {
+            var dem = DemTheoTab();
+
+            return string.Concat(Enumerable.Range(0, MaTab.Length).Select(i =>
+                "<a class=\"tab" + (TabHienTai == MaTab[i] ? " on" : "") + "\" href=\""
+                + LienKetTab(MaTab[i]) + "\">" + NhanTab[i] + " <span>"
+                + dem[MaTab[i]] + "</span></a>"));
+        }
+
+        protected string NutThaoTac(object ma, object trangThai, object phuongThuc, object coYeuCau)
+        {
+            if (Convert.ToBoolean(coYeuCau))
+            {
+                return "<a class=\"nut nut-duyet do\" href=\""
+                    + ResolveUrl("~/Admin/YeuCauHuy.aspx") + "\">Duyệt hủy</a>";
+            }
+
+            if (Convert.ToString(trangThai) == MaTrangThai.DonChoXacNhan
+                && Convert.ToString(phuongThuc) == MaTrangThai.PhuongThucQr)
+            {
+                return "<a class=\"nut nut-duyet\" href=\"" + LienKet(ma) + "\">Duyệt</a>";
+            }
+
+            return "";
         }
 
         private void HienThiChiTiet()

@@ -833,3 +833,80 @@ td small {
             border-color: #fca5a5;
             color: #b42318
         }
+
+/* ===== Đơn đặt phòng: KPI, tab, nút thao tác ===== */
+.kpi-hang {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 12px;
+    margin-bottom: 14px
+}
+
+.kpi {
+    display: block;
+    background: #fff;
+    border: 1px solid #d5e6f3;
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: #263d50
+}
+
+    .kpi small {
+        display: block;
+        color: #6b7f90
+    }
+
+    .kpi b {
+        font-size: 24px
+    }
+
+    .kpi.on {
+        border-color: #1f6f9f;
+        box-shadow: 0 0 0 2px #cfe6f5
+    }
+
+.tab-hang {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px
+}
+
+    .tab-hang .tab {
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: #fff;
+        border: 1px solid #d5e6f3;
+        text-decoration: none;
+        color: #263d50;
+        font-size: 14px
+    }
+
+        .tab-hang .tab span {
+            font-weight: 700;
+            margin-left: 4px
+        }
+
+        .tab-hang .tab.on {
+            background: #1f6f9f;
+            color: #fff;
+            border-color: #1f6f9f
+        }
+
+.nut-duyet {
+    background: #1f6f9f;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px
+}
+
+    .nut-duyet.do {
+        background: #d9534f
+    }
+
+.thao-tac .nut {
+    margin-left: 4px
+}
