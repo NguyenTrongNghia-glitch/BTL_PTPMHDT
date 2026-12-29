@@ -17,5 +17,24 @@ namespace Presentation
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
+
+        // Tài khoản bị khóa hoặc bị xóa thì mất phiên đăng nhập ngay ở lần tải trang kế tiếp
+        void Application_PostAcquireRequestState(object sender, EventArgs e)
+        {
+            if (!(Context.Handler is System.Web.UI.Page)
+                || Context.Session == null
+                || Context.Session["MaNguoiDung"] == null)
+            {
+                return;
+            }
+
+            int ma = Convert.ToInt32(Context.Session["MaNguoiDung"]);
+
+            using (var db = new Infrastructure.Data.DbContext())
+            {
+                if (!db.NguoiDungs.Any(x => x.MaNguoiDung == ma && x.TrangThai))
+                    Context.Session.Clear();
+            }
+        }
     }
 }

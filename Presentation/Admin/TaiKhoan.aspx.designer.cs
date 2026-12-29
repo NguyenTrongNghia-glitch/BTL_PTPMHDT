@@ -6,5 +6,11 @@ namespace Presentation.Admin
 {
     public partial class TaiKhoan
     {
+        protected global::System.Web.UI.WebControls.HiddenField hfMa;
+        protected global::System.Web.UI.WebControls.HiddenField hfTab;
+        protected global::System.Web.UI.WebControls.HiddenField hfTim;
+        protected global::System.Web.UI.WebControls.Button btnKhoa;
+        protected global::System.Web.UI.WebControls.Button btnMoKhoa;
+        protected global::System.Web.UI.WebControls.Button btnXoa;
     }
 }

@@ -834,79 +834,1101 @@ td small {
             color: #b42318
         }
 
-/* ===== Đơn đặt phòng: KPI, tab, nút thao tác ===== */
-.kpi-hang {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-    gap: 12px;
-    margin-bottom: 14px
-}
-
-.kpi {
-    display: block;
-    background: #fff;
-    border: 1px solid #d5e6f3;
-    border-radius: 12px;
-    padding: 12px 14px;
-    text-decoration: none;
-    color: #263d50
-}
-
-    .kpi small {
-        display: block;
-        color: #6b7f90
-    }
-
-    .kpi b {
-        font-size: 24px
-    }
-
-    .kpi.on {
-        border-color: #1f6f9f;
-        box-shadow: 0 0 0 2px #cfe6f5
-    }
-
-.tab-hang {
+/* ===== Trang Tài khoản ===== */
+.tk-dau {
     display: flex;
-    gap: 6px;
     flex-wrap: wrap;
-    margin-bottom: 12px
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px
 }
 
-    .tab-hang .tab {
-        padding: 7px 12px;
-        border-radius: 8px;
-        background: #fff;
-        border: 1px solid #d5e6f3;
-        text-decoration: none;
-        color: #263d50;
+    .tk-dau p {
+        margin: 0;
+        color: #64748b;
+        font-size: 13px
+    }
+
+    .tk-dau input {
+        width: 290px;
+        max-width: 100%;
+        height: 40px;
+        border-radius: 12px;
+        padding: 0 12px
+    }
+
+.tk-kpi {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px
+}
+
+.tk button.tk-the {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #fff;
+    color: #0f172a;
+    text-align: left;
+    box-shadow: 0 1px 3px rgba(15,23,42,.08);
+    transition: transform .15s
+}
+
+    .tk button.tk-the:hover {
+        transform: translateY(-2px)
+    }
+
+.tk-nhanthe {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 6px
+}
+
+.tk-the b {
+    font-size: 28px;
+    font-weight: 800
+}
+
+.tk-the i {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-style: normal;
+    font-weight: 700
+}
+
+.tk-the.xam i {
+    background: #f1f5f9;
+    color: #334155
+}
+
+.tk-the.xanhla i {
+    background: #d1fae5;
+    color: #047857
+}
+
+.tk-the.xanhla b {
+    color: #047857
+}
+
+.tk-the.do i {
+    background: #ffe4e6;
+    color: #be123c
+}
+
+.tk-the.do b {
+    color: #be123c
+}
+
+.tk-the.xanh i {
+    background: #dbeafe;
+    color: #1d4ed8
+}
+
+.tk-the.xanh b {
+    color: #1d4ed8
+}
+
+.tk button.tk-the.on {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px #3b82f6
+}
+
+.tk button.tk-the.xanhla.on {
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px #10b981
+}
+
+.tk button.tk-the.do.on {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 2px #f43f5e
+}
+
+.tk-khung {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.08)
+}
+
+.tk-tabs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-x: auto
+}
+
+    .tk-tabs > div {
+        display: flex
+    }
+
+    .tk-tabs > span {
+        font-size: 12px;
+        color: #64748b;
+        white-space: nowrap
+    }
+
+.tk .tk-tabs button {
+    padding: 13px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: #64748b;
+    font-weight: 600;
+    white-space: nowrap
+}
+
+    .tk .tk-tabs button.on {
+        border-bottom-color: #2563eb;
+        color: #2563eb
+    }
+
+.tk-tabs button b {
+    padding: 1px 8px;
+    border-radius: 99px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11px
+}
+
+.tk-tabs button.on b {
+    background: #dbeafe;
+    color: #1d4ed8
+}
+
+.tk-hai {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    min-height: 560px
+}
+
+.tk-trai {
+    min-width: 0;
+    border-right: 1px solid #e2e8f0;
+    background: #fbfcfe
+}
+
+.tk-tieude {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase
+}
+
+    .tk-tieude b {
+        padding: 0 8px;
+        border-radius: 99px;
+        background: #e2e8f0;
+        color: #334155
+    }
+
+.tk-ds {
+    max-height: 640px;
+    overflow-y: auto
+}
+
+.tk button.tk-muc {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 0;
+    border-left: 4px solid transparent;
+    border-bottom: 1px solid #f1f5f9;
+    border-radius: 0;
+    background: none;
+    color: #0f172a;
+    text-align: left
+}
+
+    .tk button.tk-muc:hover {
+        background: #fff
+    }
+
+    .tk button.tk-muc.on {
+        border-left-color: #2563eb;
+        background: #eff6ff
+    }
+
+.tk-giua {
+    flex: 1;
+    min-width: 0
+}
+
+.tk-ten {
+    display: block;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.tk-phu {
+    display: block;
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 12px;
+    overflow-wrap: anywhere
+}
+
+.tk-avatar {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid;
+    font-weight: 700
+}
+
+    .tk-avatar.lon {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        font-size: 20px;
+        font-weight: 800
+    }
+
+    .tk-avatar.xanh {
+        background: #dbeafe;
+        color: #1d4ed8;
+        border-color: #bfdbfe
+    }
+
+    .tk-avatar.tim {
+        background: #e0e7ff;
+        color: #4338ca;
+        border-color: #c7d2fe
+    }
+
+    .tk-avatar.do {
+        background: #ffe4e6;
+        color: #be123c;
+        border-color: #fecdd3
+    }
+
+.tk-cham {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 4px #d1fae5
+}
+
+    .tk-cham.do {
+        background: #f43f5e;
+        box-shadow: 0 0 0 4px #ffe4e6
+    }
+
+.tk-nhan {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600
+}
+
+    .tk-nhan.xam {
+        background: #e2e8f0;
+        color: #334155
+    }
+
+    .tk-nhan.tim {
+        background: #e0e7ff;
+        color: #4338ca
+    }
+
+    .tk-nhan.xanhla {
+        background: #d1fae5;
+        color: #047857
+    }
+
+    .tk-nhan.do {
+        background: #ffe4e6;
+        color: #be123c
+    }
+
+.tk-phai {
+    min-width: 0
+}
+
+.tk-hoso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc
+}
+
+    .tk-hoso h2 {
+        margin: 0;
+        font-size: 20px
+    }
+
+    .tk-hoso p {
+        margin: 4px 0 8px;
+        color: #64748b
+    }
+
+.tk-thaotac {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.tk button.tk-nut {
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 600
+}
+
+    .tk button.tk-nut.khoa {
+        border-color: #fecdd3;
+        color: #e11d48
+    }
+
+    .tk button.tk-nut.mo {
+        border-color: #a7f3d0;
+        color: #047857
+    }
+
+    .tk button.tk-nut.xoa {
+        border-color: #e11d48;
+        background: #e11d48;
+        color: #fff
+    }
+
+    .tk button.tk-nut:disabled {
+        border-color: #e2e8f0;
+        background: #f1f5f9;
+        color: #94a3b8;
+        cursor: not-allowed
+    }
+
+.tk-ghichu {
+    color: #64748b;
+    font-size: 12px
+}
+
+.tk-than {
+    padding: 22px
+}
+
+    .tk-than h3 {
+        margin: 22px 0 10px;
         font-size: 14px
     }
 
-        .tab-hang .tab span {
-            font-weight: 700;
-            margin-left: 4px
+        .tk-than h3 small {
+            float: right;
+            font-size: 12px
         }
 
-        .tab-hang .tab.on {
-            background: #1f6f9f;
-            color: #fff;
-            border-color: #1f6f9f
+.tk-so {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px
+}
+
+    .tk-so > div, .tk-lienhe > div {
+        padding: 14px 16px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px
+    }
+
+    .tk-so > div {
+        background: #f8fafc
+    }
+
+    .tk-so span, .tk-lienhe span {
+        display: block;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 600
+    }
+
+    .tk-so b {
+        display: block;
+        margin-top: 4px;
+        font-size: 22px;
+        font-weight: 800
+    }
+
+        .tk-so b small {
+            display: inline;
+            font-size: 13px
         }
 
-.nut-duyet {
-    background: #1f6f9f;
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 6px;
-    text-decoration: none;
+        .tk-so b.xanh {
+            color: #1d4ed8
+        }
+
+        .tk-so b.do {
+            color: #e11d48
+        }
+
+.tk-lienhe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px
+}
+
+    .tk-lienhe b {
+        display: block;
+        margin-top: 3px;
+        overflow-wrap: anywhere
+    }
+
+.tk-bang {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px
+}
+
+.tk-rong {
+    padding: 36px 16px;
+    text-align: center;
+    color: #64748b
+}
+
+.tk .tk-rong button {
+    margin-top: 10px
+}
+
+@media(max-width:1100px) {
+    .tk-kpi {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .tk-hai {
+        grid-template-columns: 1fr
+    }
+
+    .tk-trai {
+        border-right: 0;
+        border-bottom: 1px solid #e2e8f0
+    }
+
+    .tk-ds {
+        max-height: 320px
+    }
+
+    .tk-tabs > span {
+        display: none
+    }
+}
+
+@media(max-width:600px) {
+    .tk-so, .tk-lienhe {
+        grid-template-columns: 1fr
+    }
+}
+
+/* ===== Trang Đơn đặt phòng (dùng chung khung .tk) ===== */
+.dh .tk-kpi {
+    grid-template-columns: repeat(5, minmax(0, 1fr))
+}
+
+.tk-the.vang i {
+    background: #fef3c7;
+    color: #b45309
+}
+
+.tk-the.vang b {
+    color: #b45309
+}
+
+.tk button.tk-the.vang.on {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px #f59e0b
+}
+
+.dh-kieu {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    color: #64748b
+}
+
+    .dh-kieu span {
+        margin-right: 6px
+    }
+
+.tk .dh-kieu button {
+    border: 0;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #475569;
+    font-weight: 600;
+    padding: 6px 11px
+}
+
+    .tk .dh-kieu button.on {
+        background: #1f6f9f;
+        color: #fff
+    }
+
+.dh-loc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
     font-size: 13px
 }
 
-    .nut-duyet.do {
-        background: #d9534f
+    .dh-loc input {
+        border-radius: 12px;
+        height: 38px
     }
 
-.thao-tac .nut {
-    margin-left: 4px
+.dh-tim {
+    flex: 1;
+    min-width: 200px;
+    max-width: 340px
+}
+
+.dh .dh-loc button {
+    margin-left: auto;
+    border-radius: 12px;
+    border-color: #e2e8f0;
+    color: #334155;
+    font-weight: 600
+}
+
+.dh th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase
+}
+
+.dh tbody tr.on {
+    background: #eff6ff
+}
+
+.dh th.dh-phai, .dh td.dh-phai {
+    text-align: right
+}
+
+.tk button.dh-nut {
+    padding: 6px 12px;
+    margin-left: 6px;
+    border-radius: 10px;
+    border-color: #e2e8f0;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600
+}
+
+    .tk button.dh-nut.pri {
+        background: #1f6f9f;
+        border-color: #1f6f9f;
+        color: #fff
+    }
+
+    .tk button.dh-nut.xanhla {
+        background: #00966c;
+        border-color: #00966c;
+        color: #fff
+    }
+
+    .tk button.dh-nut.nguyhiem {
+        background: #e11d48;
+        border-color: #e11d48;
+        color: #fff
+    }
+
+    .tk button.dh-nut.do {
+        background: #fff1f2;
+        border-color: #fecdd3;
+        color: #be123c
+    }
+
+    .tk button.dh-nut.xem {
+        background: #f0f9ff;
+        border-color: #bae6fd;
+        color: #1f6f9f
+    }
+
+.dh-nhan {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap
+}
+
+    .dh-nhan.vien {
+        border: 1px solid
+    }
+
+    .dh-nhan.xam {
+        background: #f1f5f9;
+        color: #475569
+    }
+
+    .dh-nhan.vang {
+        background: #fef3c7;
+        color: #92400e
+    }
+
+    .dh-nhan.xanh {
+        background: #e0f2fe;
+        color: #0369a1
+    }
+
+    .dh-nhan.xanhla {
+        background: #d1fae5;
+        color: #065f46
+    }
+
+    .dh-nhan.do {
+        background: #ffe4e6;
+        color: #be123c
+    }
+
+.dh-chan {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px
+}
+
+.tk .dh-trang button {
+    min-width: 32px;
+    margin-left: 4px;
+    padding: 5px 8px;
+    border-color: #e2e8f0
+}
+
+    .tk .dh-trang button.on {
+        background: #1f6f9f;
+        border-color: #1f6f9f;
+        color: #fff
+    }
+
+.dh-hop {
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: #fff;
+    color: var(--t);
+    overflow-y: auto
+}
+
+    .dh-hop.modal {
+        width: min(680px, 94vw);
+        max-height: 92vh
+    }
+
+    .dh-hop.drawer {
+        width: min(640px, 100vw);
+        height: 100%;
+        max-height: 100%;
+        margin: 0 0 0 auto;
+        border-radius: 0
+    }
+
+#dhNhung {
+    margin-bottom: 18px
+}
+
+    #dhNhung .dh-the {
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgba(15,23,42,.08)
+    }
+
+.dh-the {
+    padding: 28px
+}
+
+    .dh-the small {
+        display: block;
+        font-size: 12px;
+        color: #64748b
+    }
+
+.dh-dau {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0
+}
+
+    .dh-dau h3 {
+        margin: 4px 0 0;
+        font-size: 25px;
+        font-weight: 800
+    }
+
+.dh-dauphai {
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+.tk button.dh-dong {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-color: #e2e8f0;
+    color: #64748b
+}
+
+.dh-hai {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px
+}
+
+    .dh-hai > div {
+        padding: 18px;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        background: #f8fafc;
+        overflow-wrap: anywhere
+    }
+
+    .dh-hai b {
+        display: block;
+        margin: 6px 0;
+        font-size: 17px
+    }
+
+        .dh-hai b.dh-tien {
+            font-size: 23px;
+            color: #16659e
+        }
+
+    .dh-hai span:not(.dh-nhan) {
+        display: block;
+        margin-bottom: 6px;
+        color: #64748b
+    }
+
+.dh-lydo, .dh-ghichu {
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: #f1f5f9;
+    overflow-wrap: anywhere
+}
+
+.dh-lydo {
+    border: 1px solid #fecdd3;
+    background: #fff1f2;
+    color: #9f1239
+}
+
+.dh-cuoi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0
+}
+
+    .dh-cuoi > div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 4px;
+        margin-left: auto
+    }
+
+.dh .dh-cuoi button.dh-nut {
+    padding: 11px 17px;
+    border-radius: 16px;
+    font-size: 14px
+}
+
+@media(max-width:1100px) {
+    .dh .tk-kpi {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+}
+
+@media(max-width:600px) {
+    .dh .tk-kpi {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .dh-hai {
+        grid-template-columns: 1fr
+    }
+
+    .dh-the {
+        padding: 18px
+    }
+}
+
+/* ===== Đơn đặt phòng: chỉnh sát file thiết kế ===== */
+.area:has(.dh) {
+    background: radial-gradient(circle at top left, #eef6fc 0%, #f4f7fa 48%, #eef2f7 100%)
+}
+
+.dh-ic {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: -3px;
+    margin-right: 6px
+}
+
+.dh-congcu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto
+}
+
+    .dh-congcu .dh-kieu {
+        padding: 3px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f1f5f9
+    }
+
+        .dh-congcu .dh-kieu button {
+            padding: 4px 10px;
+            border: 0;
+            border-radius: 8px;
+            background: none;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+            .dh-congcu .dh-kieu button.on {
+                background: #fff;
+                color: #0f172a;
+                box-shadow: 0 1px 3px rgba(15,23,42,.15)
+            }
+
+.dh-lammoi {
+    padding: 6px 12px;
+    border-color: #e2e8f0;
+    border-radius: 12px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600
+}
+
+.dh .tk-kpi {
+    gap: 16px
+}
+
+.dh button.tk-the, .tk.dh button.tk-the {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "nhan icon" "so so";
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    background: rgba(255,255,255,.88)
+}
+
+.dh .tk-the > span {
+    display: contents
+}
+
+.dh .tk-the .tk-nhanthe {
+    grid-area: nhan;
+    margin: 0;
+    font-size: 12px
+}
+
+.dh .tk-the b {
+    grid-area: so;
+    font-size: 24px;
+    color: #0f172a
+}
+
+.dh .tk-the i {
+    grid-area: icon;
+    width: 32px;
+    height: 32px
+}
+
+    .dh .tk-the i .dh-ic {
+        margin: 0
+    }
+
+.dh .tk-tabs {
+    justify-content: flex-start;
+    padding-top: 10px
+}
+
+    .dh .tk-tabs b.vang {
+        background: #fef3c7;
+        color: #92400e
+    }
+
+    .dh .tk-tabs b.do {
+        background: #ffe4e6;
+        color: #be123c
+    }
+
+    .dh .tk-tabs b.xanh {
+        background: #e0f2fe;
+        color: #075985
+    }
+
+    .dh .tk-tabs b.xanhla {
+        background: #d1fae5;
+        color: #065f46
+    }
+
+.dh-otim {
+    position: relative;
+    flex: 1;
+    min-width: 210px;
+    max-width: 380px
+}
+
+    .dh-otim svg {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        width: 14px;
+        height: 14px;
+        fill: none;
+        stroke: #94a3b8;
+        stroke-width: 2
+    }
+
+.dh .dh-loc .dh-otim input {
+    width: 100%;
+    padding-left: 34px
+}
+
+.dh th {
+    padding: 12px 16px
+}
+
+.dh td {
+    padding: 14px 16px
+}
+
+.dh .dh-chan b {
+    color: #334155
+}
+
+.dh-nganh {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #fff;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600
+}
+
+    .dh-nganh button {
+        border: 0;
+        font-size: 14px
+    }
+
+.dh-hop.drawer {
+    background: #f7f9fc
+}
+
+    .dh-hop.drawer .dh-the {
+        margin: 24px;
+        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(15,23,42,.08)
+    }
+
+    .dh-hop.drawer .dh-dong {
+        display: none
+    }
+
+.dh-xong {
+    padding: 10px 16px;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    background: #ecfdf5;
+    color: #047857;
+    font-weight: 600
+}
+
+.dh-somenu {
+    float: right;
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: rgba(255,255,255,.22);
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center
+}
+
+    .dh-somenu.do {
+        background: #ffe4e6;
+        color: #be123c
+    }
+
+@media(max-width:600px) {
+    .dh-congcu {
+        display: none
+    }
+
+    .dh-hop.drawer .dh-the {
+        margin: 12px
+    }
 }

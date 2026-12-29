@@ -98,6 +98,13 @@ namespace Presentation.App_Start
             return new Application.Services.QuanTriHomestayService(
                 new Infrastructure.Repositories.QuanTriHomestayRepository(context));
         }
+        public static Application.Services.QuanTriTaiKhoanService
+            CreateQuanTriTaiKhoanService(out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+            return new Application.Services.QuanTriTaiKhoanService(
+                new Infrastructure.Repositories.QuanTriTaiKhoanRepository(context));
+        }
         public static Application.Services.ThongKeService
              CreateThongKeService(out Infrastructure.Data.DbContext context)
         {

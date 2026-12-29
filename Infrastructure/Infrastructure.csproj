@@ -60,6 +60,7 @@
     <Compile Include="Repositories\NguoiDungRepository.cs" />
     <Compile Include="Repositories\QuanTriDonRepository.cs" />
     <Compile Include="Repositories\QuanTriHomestayRepository.cs" />
+    <Compile Include="Repositories\QuanTriTaiKhoanRepository.cs" />
     <Compile Include="Repositories\ThanhToanRepository.cs" />
     <Compile Include="Repositories\ThongKeRepository.cs" />
   </ItemGroup>
