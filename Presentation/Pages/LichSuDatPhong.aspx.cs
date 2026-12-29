@@ -65,6 +65,24 @@ namespace Presentation.Pages
                     ? "Hủy đơn hàng"
                     : "Gửi yêu cầu hủy";
         }
+        protected bool HienNutCheckIn(object don)
+        {
+            return _datPhongService.HienNutCheckIn((DonDatPhong)don);
+        }
+        protected bool CoTheCheckIn(object don)
+        {
+            return _datPhongService.CoTheCheckIn((DonDatPhong)don);
+        }
+
+        // Đơn đã trả đủ tiền nghĩa là khách đã check-in (tự bấm hoặc Admin ghi nhận)
+        protected bool DaCheckIn(object item)
+        {
+            var don = (DonDatPhong)item;
+
+            return don.TrangThai == "Đã xác nhận"
+                && don.ThanhToan != null
+                && don.ThanhToan.TrangThai == "Đã thanh toán";
+        }
 
         protected bool CanDatCoc(object item)
         {
@@ -82,25 +100,31 @@ namespace Presentation.Pages
         }
 
         protected void RptLichSu_ItemCommand(
-            object source,
-            RepeaterCommandEventArgs e)
+     object source,
+     RepeaterCommandEventArgs e)
         {
             int maDon;
 
-            if (e.CommandName != "Huy"
+            if ((e.CommandName != "Huy" && e.CommandName != "CheckIn")
                 || !int.TryParse(Convert.ToString(e.CommandArgument), out maDon))
             {
                 return;
             }
 
-            var txtLyDo = (TextBox)e.Item.FindControl("txtLyDo");
+            int maNguoiDung = Convert.ToInt32(Session["MaNguoiDung"]);
+            string ketQua;
 
-            lblThongBao.Text = Server.HtmlEncode(
-                _datPhongService.HuyDon(
-                    Convert.ToInt32(Session["MaNguoiDung"]),
-                    maDon,
-                    txtLyDo.Text));
+            if (e.CommandName == "CheckIn")
+            {
+                ketQua = _datPhongService.CheckIn(maNguoiDung, maDon);
+            }
+            else
+            {
+                var txtLyDo = (TextBox)e.Item.FindControl("txtLyDo");
+                ketQua = _datPhongService.HuyDon(maNguoiDung, maDon, txtLyDo.Text);
+            }
 
+            lblThongBao.Text = Server.HtmlEncode(ketQua);
             lblThongBao.Visible = true;
 
             HienThiLichSu();

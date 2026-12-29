@@ -15,7 +15,10 @@ namespace Application.Interfaces.Services
     public interface IDatPhongService
     {
         KieuHuy XacDinhKieuHuy(DonDatPhong don);
+        bool HienNutCheckIn(DonDatPhong don);
+        bool CoTheCheckIn(DonDatPhong don);
 
+        string CheckIn(int maNguoiDung, int maDonDatPhong);
         string HuyDon(int maNguoiDung, int maDonDatPhong, string lyDo);
 
         string DatPhong(

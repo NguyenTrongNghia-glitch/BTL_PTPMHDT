@@ -85,11 +85,12 @@ namespace Application.Services
         }
         // Chỉ hủy được trước giờ nhận phòng ít nhất 12 tiếng.
         // Đơn chưa xác nhận và chưa gửi cọc thì khách tự hủy, còn lại gửi Admin duyệt
+        // Chỉ hủy được trước giờ nhận phòng ít nhất 12 tiếng
+        // và khi Admin chưa xác nhận. Chưa gửi cọc thì khách tự hủy, đã gửi cọc thì gửi Admin duyệt
         public KieuHuy XacDinhKieuHuy(DonDatPhong don)
         {
             if (don == null
-                || (don.TrangThai != MaTrangThai.DonChoXacNhan
-                    && don.TrangThai != MaTrangThai.DonDaXacNhan)
+                || don.TrangThai != MaTrangThai.DonChoXacNhan
                 || (don.ThanhToan != null
                     && don.ThanhToan.TrangThai == MaTrangThai.ThanhToanDaThanhToan)
                 || !QuyTacHuy.ConHanHuy(don.NgayNhanPhong, DateTime.Now)
@@ -103,7 +104,7 @@ namespace Application.Services
                 || (don.ThanhToan.PhuongThuc == "COD"
                     && !don.ThanhToan.NgayCoc.HasValue);
 
-            return don.TrangThai == MaTrangThai.DonChoXacNhan && chuaChuyenTien
+            return chuaChuyenTien
                 ? KieuHuy.HuyNgay
                 : KieuHuy.GuiYeuCau;
         }
@@ -128,7 +129,7 @@ namespace Application.Services
             KieuHuy kieu = XacDinhKieuHuy(don);
 
             if (kieu == KieuHuy.KhongDuocHuy)
-                return "Đơn này không thể hủy. Chỉ hủy được trước giờ nhận phòng ít nhất 12 tiếng.";
+                return "Đơn này không thể hủy. Chỉ hủy được khi Admin chưa xác nhận.";
 
             bool huyNgay = kieu == KieuHuy.HuyNgay;
 
@@ -148,6 +149,46 @@ namespace Application.Services
             return huyNgay
                 ? "Đã hủy đơn hàng thành công."
                 : "Đã gửi yêu cầu hủy. Vui lòng chờ Admin duyệt.";
+        }
+
+
+        // Nút check-in hiện với đơn đã xác nhận, đã cọc, chưa trả đủ và chưa tới ngày trả phòng
+        public bool HienNutCheckIn(DonDatPhong don)
+        {
+            return don != null
+                && don.TrangThai == MaTrangThai.DonDaXacNhan
+                && don.ThanhToan != null
+                && don.ThanhToan.NgayCoc.HasValue
+                && don.ThanhToan.TrangThai != MaTrangThai.ThanhToanDaThanhToan
+                && don.ThanhToan.TrangThai != MaTrangThai.ThanhToanDaHoanTien
+                && DateTime.Today < don.NgayTraPhong.Date
+                && !don.YeuCauHuys.Any(x => x.TrangThai == MaTrangThai.YeuCauChoDuyet);
+        }
+
+        // Chỉ bấm được từ ngày nhận phòng
+        public bool CoTheCheckIn(DonDatPhong don)
+        {
+            return HienNutCheckIn(don)
+                && DateTime.Today >= don.NgayNhanPhong.Date;
+        }
+        public string CheckIn(int maNguoiDung, int maDonDatPhong)
+        {
+            DonDatPhong don = _donDatPhongRepository.LayCuaNguoiDung(
+                maDonDatPhong,
+                maNguoiDung);
+
+            if (don == null)
+                return "Không tìm thấy đơn đặt phòng.";
+
+            if (!CoTheCheckIn(don))
+                return "Đơn này hiện không thể check-in.";
+
+            // Đánh dấu đã trả đủ: trang Doanh thu sẽ tự cộng phần còn lại theo ngày này
+            don.ThanhToan.TrangThai = MaTrangThai.ThanhToanDaThanhToan;
+            don.ThanhToan.NgayThanhToan = DateTime.Now;
+            _donDatPhongRepository.LuuThayDoi();
+
+            return "Check-in phòng thành công!";
         }
 
         public List<DonDatPhong> LayLichSuDatPhong(int maNguoiDung)

@@ -1,5 +1,4 @@
-﻿
-<%@ Page Title="Lịch sử đặt phòng"
+﻿<%@ Page Title="Lịch sử đặt phòng"
     Language="C#"
     MasterPageFile="~/MasterPage/Site.Master"
     AutoEventWireup="true"
@@ -121,6 +120,33 @@
             color: #fff;
         }
 
+        .history-checkin-button {
+            margin-top: 16px;
+            padding: 11px 26px;
+            border: 0;
+            border-radius: 8px;
+            background: #087eaf;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .history-checkin-button:hover {
+            background: #066a94;
+        }
+
+        .history-checkin-button:disabled,
+        .history-checkin-button[disabled] {
+            background: #b8c4cc;
+            cursor: not-allowed;
+        }
+
+        .history-checked-in {
+            margin-top: 14px;
+            color: #1e8e5a;
+            font-weight: 700;
+        }
+
         .history-pending {
             margin-top: 14px;
             color: #b7791f;
@@ -175,7 +201,7 @@
         </h1>
 
         <p class="history-description">
-            Theo dõi đơn đặt phòng của bạn. Chỉ được hủy trước giờ nhận phòng (14:00) ít nhất 12 tiếng.
+            Theo dõi đơn đặt phòng của bạn. Chỉ được hủy khi Admin chưa xác nhận và trước giờ nhận phòng (14:00) ít nhất 12 tiếng.
         </p>
 
         <asp:Label ID="lblThongBao"
@@ -255,6 +281,26 @@
                         Visible='<%# CanDatCoc(Container.DataItem) %>'>
                         <p><a href='<%# ResolveUrl("~/Pages/ThanhToan.aspx?id=" + Eval("MaDonDatPhong")) %>'>
                             Đặt cọc 30% bằng QR</a></p>
+                    </asp:PlaceHolder>
+
+                    <asp:PlaceHolder runat="server"
+                        Visible='<%# HienNutCheckIn(Container.DataItem) %>'>
+                        <div>
+                            <asp:Button runat="server"
+                                CommandName="CheckIn"
+                                CommandArgument='<%# Eval("MaDonDatPhong") %>'
+                                Text="Check-in"
+                                CssClass="history-checkin-button"
+                                Enabled='<%# CoTheCheckIn(Container.DataItem) %>'
+                                OnClientClick="return confirm('Xác nhận check-in phòng?');" />
+                        </div>
+                    </asp:PlaceHolder>
+
+                    <asp:PlaceHolder runat="server"
+                        Visible='<%# DaCheckIn(Container.DataItem) %>'>
+                        <div class="history-checked-in">
+                            ✓ Đã check-in
+                        </div>
                     </asp:PlaceHolder>
 
                     <asp:PlaceHolder runat="server"
