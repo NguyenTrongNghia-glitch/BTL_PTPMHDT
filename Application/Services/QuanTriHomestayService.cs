@@ -45,6 +45,8 @@ namespace Application.Services
             return null;
         }
 
+        public bool CoDonDat(int ma) { return _repo.CoDonDat(ma); }
+
         public string Xoa(int ma)
         {
             if (_repo.CoDonDat(ma))

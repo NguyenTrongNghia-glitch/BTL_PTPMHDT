@@ -92,6 +92,7 @@ namespace Presentation.Admin
             };
             string loi = Service.Luu(h, link, anh);
             if (loi != null) { lblLoi.Text = loi; return; }
+            Session["ThongBaoHomestay"] = "Đã lưu homestay.";
             Response.Redirect("Homestay.aspx");
         }
     }

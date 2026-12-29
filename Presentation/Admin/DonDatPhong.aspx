@@ -3,10 +3,6 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <h1>Đơn đặt phòng</h1>
 
-    <asp:Panel ID="pnlThongBao" runat="server" Visible="false" CssClass="box">
-        <asp:Literal ID="litThongBao" runat="server" />
-    </asp:Panel>
-
     <div class="row">
         <asp:TextBox ID="txtTim" runat="server" placeholder="Mã đơn, tên khách, homestay" />
         <asp:DropDownList ID="ddlTrangThai" runat="server">
@@ -41,7 +37,7 @@
                             <span class="tag <%# CssTrangThai(Eval("TrangThai")) %>"><%# MaHoa(Eval("TrangThai")) %></span>
                             <%# DauYeuCauHuy(Eval("CoYeuCauHuyChoDuyet")) %>
                         </td>
-                        <td><a class="nut nut-xem" href="?ma=<%# Eval("MaDonDatPhong") %>">
+                        <td><a class="nut nut-xem" href="<%# LienKet(Eval("MaDonDatPhong")) %>">
                                 <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
                                 Xem
                             </a></td>
@@ -57,26 +53,62 @@
 
     <asp:Literal ID="litPhanTrang" runat="server" />
 
-    <asp:Panel ID="pnlChiTiet" runat="server" Visible="false" CssClass="box">
-        <h3><asp:Literal ID="litTieuDe" runat="server" /></h3>
-        <p><asp:Label ID="lblCanhBao" runat="server" CssClass="tag c0" Visible="false" /></p>
-        <p><b>Khách hàng:</b> <asp:Label ID="lblKhach" runat="server" /></p>
-        <p><b>Email:</b> <asp:Label ID="lblEmail" runat="server" /></p>
-        <p><b>Số điện thoại:</b> <asp:Label ID="lblSoDienThoai" runat="server" /></p>
-        <p><b>Homestay:</b> <asp:Label ID="lblHomestay" runat="server" /></p>
-        <p><b>Nhận / trả phòng:</b> <asp:Label ID="lblNgay" runat="server" /></p>
-        <p><b>Tổng tiền:</b> <asp:Label ID="lblTongTien" runat="server" /></p>
-        <p><b>Thanh toán:</b> <asp:Label ID="lblThanhToan" runat="server" /></p>
-        <p><b>Trạng thái:</b> <asp:Label ID="lblTrangThai" runat="server" /></p>
-        <p><b>Ghi chú:</b> <asp:Label ID="lblGhiChu" runat="server" /></p>
-        <div class="row">
-            <asp:Button ID="btnXacNhan" runat="server" Text="Đã nhận cọc 30% và xác nhận đơn" CssClass="pri" OnClick="btnXacNhan_Click" />
-            <asp:Button ID="btnTuChoi" runat="server" Text="Từ chối" OnClick="btnTuChoi_Click" OnClientClick="return confirm('Từ chối đơn này?');" />
-            <asp:Button ID="btnHuy" runat="server" Text="Hủy đơn" OnClick="btnHuy_Click" OnClientClick="return confirm('Hủy đơn này?');" />
-            <asp:Button ID="btnGhiNhan" runat="server" Text="Khách check-in, thu phần còn lại" CssClass="pri" OnClick="btnGhiNhan_Click" OnClientClick="return confirm('Đã thu đủ tiền của khách?');" />
-            <asp:Button ID="btnKhongDen" runat="server" Text="Khách không đến" OnClick="btnKhongDen_Click" OnClientClick="return confirm('Đóng đơn vì khách không đến? Khách mất tiền cọc.');" />
-            <asp:Button ID="btnHoanThanh" runat="server" Text="Xác nhận hoàn thành" CssClass="pri" OnClick="btnHoanThanh_Click" OnClientClick="return confirm('Đánh dấu đơn hoàn thành?');" />
+    <asp:Panel ID="pnlChiTiet" runat="server" Visible="false">
+        <a class="dd-nen" href="<%: LienKet(null) %>" aria-label="Đóng chi tiết"></a>
+        <div class="dd-khung" role="dialog" aria-label="Chi tiết đơn đặt phòng">
+            <div class="dd-dau">
+                <div>
+                    <small>Đơn đặt phòng</small>
+                    <h3><asp:Literal ID="litTieuDe" runat="server" /></h3>
+                </div>
+                <a class="dd-dong" href="<%: LienKet(null) %>" title="Đóng">✕</a>
+            </div>
+            <asp:Label ID="lblTrangThai" runat="server" />
+
+            <asp:Panel ID="pnlThongBao" runat="server" Visible="false" CssClass="dd-bao">
+                <asp:Literal ID="litThongBao" runat="server" />
+            </asp:Panel>
+            <asp:Label ID="lblCanhBao" runat="server" CssClass="dd-canhbao" Visible="false" />
+
+            <div class="dd-o">
+                <small>Chỗ nghỉ</small>
+                <b><asp:Label ID="lblHomestay" runat="server" /></b>
+                <asp:Label ID="lblSoDem" runat="server" />
+                <asp:Label ID="lblNgay" runat="server" />
+            </div>
+            <div class="dd-o">
+                <small>Thanh toán</small>
+                <b class="dd-tien"><asp:Label ID="lblTongTien" runat="server" /></b>
+                <asp:Label ID="lblThanhToan" runat="server" />
+            </div>
+            <div class="dd-o">
+                <small>Liên hệ</small>
+                <b><asp:Label ID="lblKhach" runat="server" /></b>
+                <asp:Label ID="lblSoDienThoai" runat="server" />
+                <asp:Label ID="lblEmail" runat="server" />
+            </div>
+            <div class="dd-o">
+                <small>Ghi chú</small>
+                <asp:Label ID="lblGhiChu" runat="server" />
+            </div>
+
+            <div class="dd-cuoi">
+                <small>Ngày đặt: <asp:Literal ID="litNgayDat" runat="server" /></small>
+                <asp:Label ID="lblHuongDan" runat="server" CssClass="dd-huongdan" />
+                <div class="dd-nut">
+                    <asp:Button ID="btnTuChoi" runat="server" Text="Từ chối" CssClass="dd-do" OnClick="btnTuChoi_Click" OnClientClick="return confirm('Từ chối đơn này?');" />
+                    <asp:Button ID="btnHuy" runat="server" Text="Hủy đơn" CssClass="dd-do" OnClick="btnHuy_Click" OnClientClick="return confirm('Hủy đơn này?');" />
+                    <asp:Button ID="btnKhongDen" runat="server" Text="Khách không đến" CssClass="dd-do" OnClick="btnKhongDen_Click" OnClientClick="return confirm('Đóng đơn vì khách không đến? Khách mất tiền cọc.');" />
+                    <asp:Button ID="btnXacNhan" runat="server" Text="Đã nhận cọc 30% và xác nhận đơn" CssClass="pri" OnClick="btnXacNhan_Click" OnClientClick="return confirm('Đã nhận đủ tiền cọc của khách?');" />
+                    <asp:Button ID="btnGhiNhan" runat="server" Text="Khách check-in, thu phần còn lại" CssClass="pri" OnClick="btnGhiNhan_Click" OnClientClick="return confirm('Đã thu đủ tiền của khách?');" />
+                    <asp:Button ID="btnHoanThanh" runat="server" Text="Xác nhận hoàn thành" CssClass="pri" OnClick="btnHoanThanh_Click" OnClientClick="return confirm('Đánh dấu đơn hoàn thành?');" />
+                </div>
+            </div>
         </div>
-        <p><a href="<%= ResolveUrl("~/Admin/DonDatPhong.aspx") %>">Đóng</a></p>
+        <script>
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') location.href = document.querySelector('.dd-dong').href;
+            });
+        </script>
     </asp:Panel>
 </asp:Content>

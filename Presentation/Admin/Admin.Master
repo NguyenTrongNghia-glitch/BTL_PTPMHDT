@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Trang quản trị</title>
-    <link href="<%= ResolveUrl("~/Admin/admin.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Admin/admin.css") %>?v=<%= System.IO.File.GetLastWriteTime(Server.MapPath("~/Admin/admin.css")).Ticks %>" rel="stylesheet" />
 </head>
 <body>
 <form id="form1" runat="server">

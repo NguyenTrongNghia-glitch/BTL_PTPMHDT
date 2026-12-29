@@ -83,19 +83,23 @@ namespace Presentation.Admin
             if (don == null)
                 return;
 
-            litTieuDe.Text = "Đơn #" + don.MaDonDatPhong;
-            lblKhach.Text = don.TenKhach;
-            lblEmail.Text = don.Email;
-            lblSoDienThoai.Text = don.SoDienThoai;
-            lblHomestay.Text = don.TenHomestay;
-            lblNgay.Text = DinhNgay(don.NgayNhanPhong) + " - " + DinhNgay(don.NgayTraPhong)
-                + " (" + don.SoLuongKhach + " khách)";
+            litTieuDe.Text = "#" + don.MaDonDatPhong + ", " + MaHoa(don.TenKhach);
+            lblKhach.Text = MaHoa(don.TenKhach);
+            lblEmail.Text = MaHoa(don.Email);
+            lblSoDienThoai.Text = MaHoa(don.SoDienThoai);
+            lblHomestay.Text = MaHoa(don.TenHomestay);
+            lblSoDem.Text = (don.NgayTraPhong.Date - don.NgayNhanPhong.Date).Days
+                + " đêm, " + don.SoLuongKhach + " khách";
+            lblNgay.Text = "Nhận " + DinhNgay(don.NgayNhanPhong) + ", trả " + DinhNgay(don.NgayTraPhong);
+            litNgayDat.Text = DinhNgay(don.NgayDat);
+
             lblTongTien.Text = DinhTien(don.TongTien);
             lblThanhToan.Text = don.PhuongThuc == null
                 ? "Khách chưa chọn phương thức"
                 : don.PhuongThuc + " - " + don.TrangThaiThanhToan;
-            lblTrangThai.Text = don.TrangThai;
-            lblGhiChu.Text = string.IsNullOrEmpty(don.GhiChu) ? "Không có" : don.GhiChu;
+            lblTrangThai.Text = MaHoa(don.TrangThai);
+            lblTrangThai.CssClass = "tag " + CssTrangThai(don.TrangThai);
+            lblGhiChu.Text = string.IsNullOrEmpty(don.GhiChu) ? "Không có" : MaHoa(don.GhiChu);
 
             lblCanhBao.Visible = don.CoYeuCauHuyChoDuyet;
             lblCanhBao.Text = "Đơn này có yêu cầu hủy đang chờ duyệt. Xử lý ở mục Yêu cầu hủy.";
@@ -114,7 +118,8 @@ namespace Presentation.Admin
                 lblThanhToan.Text += " " + DinhTien(don.TienCoc.Value)
                     + ", còn lại " + DinhTien(don.TongTien - don.TienCoc.Value);
 
-            btnXacNhan.Visible = choXacNhan;
+            bool coCocQr = don.PhuongThuc == MaTrangThai.PhuongThucQr;
+            btnXacNhan.Visible = choXacNhan && coCocQr && !don.CoYeuCauHuyChoDuyet;
             btnTuChoi.Visible = choXacNhan;
             btnHuy.Visible = choXacNhan;
             btnHoanThanh.Visible = daXacNhan && don.DaThanhToan
@@ -123,6 +128,28 @@ namespace Presentation.Admin
             btnGhiNhan.Visible = (daXacNhan || daHoanThanh)
                 && !don.DaThanhToan
                 && denNgayNhan;
+
+            // Giải thích vì sao chưa có nút thao tác tiếp theo
+            string huongDan = "";
+            if (choXacNhan && !coCocQr)
+                huongDan = "Khách chưa gửi yêu cầu cọc QR nên chưa xác nhận được.";
+            else if (daXacNhan && !don.DaThanhToan && !denNgayNhan)
+                huongDan = "Nút check-in sẽ hiện từ ngày " + DinhNgay(don.NgayNhanPhong) + ".";
+            else if (daXacNhan && don.DaThanhToan && DateTime.Today < don.NgayTraPhong.Date)
+                huongDan = "Đã thu đủ tiền. Nút hoàn thành sẽ hiện từ ngày " + DinhNgay(don.NgayTraPhong) + ".";
+            else if (!choXacNhan && !daXacNhan && !(daHoanThanh && !don.DaThanhToan))
+                huongDan = "Đơn đã đóng, không còn thao tác.";
+            lblHuongDan.Text = huongDan;
+            lblHuongDan.Visible = huongDan.Length > 0;
+        }
+
+        // Giữ bộ lọc và số trang khi mở hoặc đóng khung chi tiết
+        protected string LienKet(object ma)
+        {
+            var thamSo = HttpUtility.ParseQueryString(Request.Url.Query);
+            thamSo.Remove("ma");
+            if (ma != null) thamSo["ma"] = ma.ToString();
+            return Request.Url.AbsolutePath + "?" + thamSo;
         }
 
         protected void btnLoc_Click(object sender, EventArgs e)
