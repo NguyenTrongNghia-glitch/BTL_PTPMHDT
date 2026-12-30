@@ -148,6 +148,17 @@ namespace Presentation.Pages
             }
         }
 
+        protected string TaoTienNghi()
+        {
+            var homestay = _service.GetById(MaHomestay);
+
+            if (homestay == null || homestay.TienNghis.Count == 0)
+                return "<li class=\"none\">Chưa có thông tin tiện nghi.</li>";
+
+            return string.Concat(homestay.TienNghis.Select(
+                ten => "<li>" + Server.HtmlEncode(ten) + "</li>"));
+        }
+
         protected string HienSao(object soSao)
         {
             int so = Math.Min(Math.Max(Convert.ToInt32(soSao), 0), 5);

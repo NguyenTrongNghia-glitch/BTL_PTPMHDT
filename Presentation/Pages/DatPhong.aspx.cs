@@ -28,6 +28,12 @@ namespace Presentation.Pages
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Tài khoản Admin không đặt phòng (chặn cả khi gõ thẳng đường dẫn)
+            if ((Session["VaiTro"] as string) == "Admin")
+            {
+                Response.Redirect(ResolveUrl("~/Default.aspx"), true);
+            }
+
             _homestayService = HomestayServiceFactory.Create(out _context);
 
             if (!IsPostBack)

@@ -16,7 +16,7 @@
             runat="server">HOMESTAY BOOKING</asp:ContentPlaceHolder>
     </title>
 
-    <link href="<%= ResolveUrl("~/Css/style.css?v=5") %>"
+    <link href="<%= ResolveUrl("~/Css/style.css?v=6") %>"
           rel="stylesheet" />
 
     <asp:ContentPlaceHolder ID="HeadContent"
@@ -51,9 +51,11 @@
                     Khám phá
                 </a>
 
+                <% if ((Session["VaiTro"] as string) != "Admin") { %>
                 <a href="<%= ResolveUrl("~/Pages/LichSuDatPhong.aspx") %>">
                     Lịch sử đơn hàng
                 </a>
+                <% } %>
 
                 <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>">
                     Ưu đãi

@@ -16,7 +16,7 @@
     ContentPlaceHolderID="HeadContent"
     runat="server">
 
-    <link href="<%= ResolveUrl("~/Css/home.css") %>"
+    <link href="<%= ResolveUrl("~/Css/home.css?v=4") %>"
           rel="stylesheet" />
 
 </asp:Content>
@@ -27,51 +27,9 @@
 
     <!-- HERO -->
     <section class="hero">
-        <div class="hero-overlay"></div>
-
-        <div class="hero-container">
-
-            <div class="hero-content">
-                <span class="hero-tag">
-                    ✦ TRẢI NGHIỆM NGHỈ DƯỠNG ĐẲNG CẤP
-                </span>
-
-                <h1>
-                    Tìm nơi nghỉ dưỡng
-                    <span>hoàn hảo</span>
-                    cho hành trình của bạn
-                </h1>
-
-                <p>
-                    Khám phá những Homestay tuyệt đẹp,
-                    tận hưởng không gian riêng và tạo
-                    nên những kỷ niệm đáng nhớ.
-                </p>
-
-                <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>"
-                   class="hero-button">
-                    Khám phá ngay
-                    <span>→</span>
-                </a>
-            </div>
-
-        </div>
-
-        <div class="hero-bottom">
-            <div>
-                <strong>500+</strong>
-                <span>Homestay chất lượng</span>
-            </div>
-
-            <div>
-                <strong>10K+</strong>
-                <span>Khách hàng hài lòng</span>
-            </div>
-
-            <div>
-                <strong>50+</strong>
-                <span>Điểm đến hấp dẫn</span>
-            </div>
+        <div class="hero-content">
+            <h1>Chọn một chỗ ở, rồi cứ thế lên đường</h1>
+            <p>Homestay, villa và căn hộ nghỉ dưỡng cho chuyến đi sắp tới của bạn.</p>
         </div>
     </section>
 
@@ -80,45 +38,35 @@
         <div class="search-box">
 
             <div class="search-item">
-                <span>⌖</span>
                 <div>
-                    <label>ĐIỂM ĐẾN</label>
+                    <label>Điểm đến</label>
                     <asp:TextBox ID="txtDiaDiem"
                         runat="server"
                         placeholder="Bạn muốn đi đâu?" />
                 </div>
             </div>
 
-            <div class="search-divider"></div>
-
             <div class="search-item">
-                <span>▣</span>
                 <div>
-                    <label>NHẬN PHÒNG</label>
+                    <label>Nhận phòng</label>
                     <asp:TextBox ID="txtNgayNhan"
                         runat="server"
                         TextMode="Date" />
                 </div>
             </div>
 
-            <div class="search-divider"></div>
-
             <div class="search-item">
-                <span>▣</span>
                 <div>
-                    <label>TRẢ PHÒNG</label>
+                    <label>Trả phòng</label>
                     <asp:TextBox ID="txtNgayTra"
                         runat="server"
                         TextMode="Date" />
                 </div>
             </div>
 
-            <div class="search-divider"></div>
-
             <div class="search-item">
-                <span>♙</span>
                 <div>
-                    <label>SỐ KHÁCH</label>
+                    <label>Số khách</label>
                     <asp:DropDownList ID="ddlSoKhach"
                         runat="server">
                         <asp:ListItem Value="1">1 khách</asp:ListItem>
@@ -140,61 +88,17 @@
         </div>
     </section>
 
-    <!-- CATEGORY -->
-    <section class="home-section">
-        <div class="section-heading">
-            <div>
-                <span class="section-subtitle">KHÁM PHÁ THEO PHONG CÁCH</span>
-                <h2>Điểm đến dành cho bạn</h2>
-                <p>Lựa chọn không gian nghỉ dưỡng phù hợp với chuyến đi.</p>
-            </div>
-        </div>
-
-        <div class="category-grid">
-
-            <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>"
-               class="category-card category-one">
-                <div>
-                    <span>01</span>
-                    <h3>Homestay</h3>
-                    <p>Ấm cúng và gần gũi</p>
-                </div>
-            </a>
-
-            <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>"
-               class="category-card category-two">
-                <div>
-                    <span>02</span>
-                    <h3>Villa</h3>
-                    <p>Không gian riêng tư</p>
-                </div>
-            </a>
-
-            <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>"
-               class="category-card category-three">
-                <div>
-                    <span>03</span>
-                    <h3>Căn hộ nghỉ dưỡng</h3>
-                    <p>Tiện nghi và hiện đại</p>
-                </div>
-            </a>
-
-        </div>
-    </section>
-
     <!-- FEATURED HOMESTAYS -->
     <section class="home-section featured-section">
 
         <div class="section-heading heading-row">
             <div>
-                <span class="section-subtitle">LỰA CHỌN NỔI BẬT</span>
-                <h2>Homestay được yêu thích</h2>
-                <p>Khám phá những không gian nghỉ dưỡng nổi bật.</p>
-            </div>
+                                <h2>Chỗ ở đang mở đặt phòng</h2>
+                            </div>
 
             <a href="<%= ResolveUrl("~/Pages/DanhSach.aspx") %>"
                class="view-all">
-                Xem tất cả →
+                Xem tất cả
             </a>
         </div>
 
@@ -215,8 +119,6 @@
                         ) %>'
                              alt="Homestay"
                              onerror="this.src='https://placehold.co/600x400?text=Homestay'" />
-
-                        <span class="image-label">NỔI BẬT</span>
                     </div>
 
                     <div class="homestay-info">
@@ -243,7 +145,7 @@
                                 "~/Pages/ChiTiet.aspx?id="
                                 + Eval("MaHomestay")
                             ) %>'>
-                                Chi tiết →
+                                Xem chi tiết
                             </a>
                         </div>
 
@@ -273,41 +175,27 @@
     </section>
 
     <!-- BENEFITS -->
-    <section class="benefit-section">
-        <div class="benefit-content">
-
-            <span class="section-subtitle">VÌ SAO CHỌN CHÚNG TÔI?</span>
-
-            <h2>Đặt phòng dễ dàng,<br />nghỉ dưỡng trọn vẹn</h2>
-
-            <div class="benefit-grid">
-
-                <div>
-                    <span>✦</span>
-                    <h3>Không gian chất lượng</h3>
-                    <p>Thông tin Homestay rõ ràng và hình ảnh trực quan.</p>
-                </div>
-
-                <div>
-                    <span>✓</span>
-                    <h3>Đặt phòng thuận tiện</h3>
-                    <p>Quy trình đặt phòng đơn giản, nhanh chóng.</p>
-                </div>
-
-                <div>
-                    <span>♡</span>
-                    <h3>Hỗ trợ khách hàng</h3>
-                    <p>Đồng hành cùng bạn trong suốt hành trình.</p>
-                </div>
-
-                <div>
-                    <span>⌂</span>
-                    <h3>Đa dạng lựa chọn</h3>
-                    <p>Nhiều loại hình lưu trú cho mọi nhu cầu.</p>
-                </div>
-
+    <section class="home-section benefit-grid">
+        <div class="benefit-card">
+            <span class="benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <div>
+                <h3>Xem trước khi chọn</h3>
+                <p>Hình ảnh, giá, sức chứa và tiện nghi nằm ngay trong trang chi tiết.</p>
             </div>
-
+        </div>
+        <div class="benefit-card">
+            <span class="benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+            <div>
+                <h3>Thanh toán linh hoạt</h3>
+                <p>Chọn trả bằng mã QR hoặc thanh toán COD.</p>
+            </div>
+        </div>
+        <div class="benefit-card">
+            <span class="benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+            <div>
+                <h3>Đánh giá từ khách đã ở</h3>
+                <p>Đọc nhận xét của người đã lưu trú trước khi đặt.</p>
+            </div>
         </div>
     </section>
 

@@ -7,8 +7,9 @@ namespace Application.Interfaces.Repositories
     {
         List<Homestay> LayTatCa();
         List<LoaiHomestay> LayLoai();
+        List<TienNghi> LayTienNghi();
         Homestay Lay(int ma);
-        void Luu(Homestay h, string link, byte[] duLieu, string loaiNoiDung);
+        void Luu(Homestay h, string link, byte[] duLieu, string loaiNoiDung, List<int> tienNghi);
         bool CoDonDat(int ma);
         void Xoa(int ma);
     }

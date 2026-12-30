@@ -69,6 +69,15 @@ namespace Presentation
         protected global::System.Web.UI.WebControls.Repeater rptHomestay;
 
         /// <summary>
+        /// litPhanTrang control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litPhanTrang;
+
+        /// <summary>
         /// pnlKhongCoHomestay control.
         /// </summary>
         /// <remarks>
@@ -76,7 +85,5 @@ namespace Presentation
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlKhongCoHomestay;
-
-        protected global::System.Web.UI.WebControls.Literal litPhanTrang;
     }
 }

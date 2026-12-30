@@ -224,6 +224,26 @@
                 height: 300px;
             }
         }
+
+        .amenities {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 14px;
+            list-style: none;
+            padding: 0;
+            color: #526779;
+        }
+
+        .amenities li::before {
+            content: "✓";
+            color: #087eaf;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .amenities li.none::before {
+            content: none;
+        }
     </style>
 </asp:Content>
 
@@ -284,12 +304,21 @@
                         <strong><asp:Label ID="lblPhongTam" runat="server" /></strong>
                     </div>
 
+                    <% if ((Session["VaiTro"] as string) != "Admin") { %>
                     <a href='<%= ResolveUrl("~/Pages/DatPhong.aspx?id=") %><%= Request.QueryString["id"] %>'
                        class="btn-booking">
                         Đặt phòng ngay
                     </a>
+                    <% } %>
 
                 </div>
+            </div>
+
+            <div class="description">
+                <h3>Tiện nghi</h3>
+                <ul class="amenities">
+                    <%= TaoTienNghi() %>
+                </ul>
             </div>
 
             <div class="description">

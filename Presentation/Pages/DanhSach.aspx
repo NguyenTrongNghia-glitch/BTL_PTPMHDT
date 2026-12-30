@@ -239,6 +239,30 @@
                 gap: 8px;
             }
         }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .category-tab {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid #cfe3f1;
+            color: #176b9f;
+            transition: background-color .2s, color .2s;
+        }
+
+        .category-tab:hover {
+            background: #eef7fd;
+        }
+
+        .category-tab.active {
+            background: #2589c7;
+            color: #fff;
+        }
     </style>
 </asp:Content>
 
@@ -314,6 +338,11 @@
 
             </div>
         </div>
+
+        <!-- NHÓM THEO DANH MỤC -->
+        <nav class="category-tabs">
+            <%= TaoTabDanhMuc() %>
+        </nav>
 
         <!-- KẾT QUẢ -->
         <div class="result-heading">

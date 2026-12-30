@@ -311,6 +311,7 @@ a {
             padding: 0 9px
         }
 }
+
 .receipt-dialog {
     position: fixed;
     inset: 0;
@@ -353,4 +354,16 @@ a {
         #phieu button {
             display: none;
         }
+}
+
+/* Chuyển trang mượt (trình duyệt chưa hỗ trợ sẽ bỏ qua) */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: .25s;
+    }
 }

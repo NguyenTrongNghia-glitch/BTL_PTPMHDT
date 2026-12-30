@@ -19,18 +19,31 @@ namespace Infrastructure.Repositories
 
         public List<LoaiHomestay> LayLoai() { return _db.LoaiHomestays.ToList(); }
 
+        public List<TienNghi> LayTienNghi()
+        {
+            return _db.TienNghis.AsNoTracking().OrderBy(x => x.TenTienNghi).ToList();
+        }
+
         public Homestay Lay(int ma)
         {
-            return _db.Homestays.Include(x => x.HinhAnhs).AsNoTracking()
+            return _db.Homestays.Include(x => x.HinhAnhs).Include(x => x.HomestayTienNghis).AsNoTracking()
                 .FirstOrDefault(x => x.MaHomestay == ma);
         }
 
-        public void Luu(Homestay h, string link, byte[] duLieu, string loaiNoiDung)
+        public void Luu(Homestay h, string link, byte[] duLieu, string loaiNoiDung, List<int> tienNghi)
         {
             using (var tran = _db.Database.BeginTransaction())
             {
                 if (h.MaHomestay == 0) _db.Homestays.Add(h);
                 else _db.Entry(_db.Homestays.Find(h.MaHomestay)).CurrentValues.SetValues(h);
+                _db.SaveChanges();
+
+                // Thay toàn bộ tiện nghi bằng danh sách vừa chọn
+                _db.Homestay_TienNghis.RemoveRange(
+                    _db.Homestay_TienNghis.Where(x => x.MaHomestay == h.MaHomestay).ToList());
+                _db.SaveChanges();
+                _db.Homestay_TienNghis.AddRange(tienNghi.Select(
+                    ma => new Homestay_TienNghi { MaHomestay = h.MaHomestay, MaTienNghi = ma }));
                 _db.SaveChanges();
 
                 if (link != null || duLieu != null)

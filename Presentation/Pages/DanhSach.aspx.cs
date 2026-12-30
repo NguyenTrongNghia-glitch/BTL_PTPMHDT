@@ -49,6 +49,43 @@ namespace Presentation.Pages
             );
         }
 
+        // Các nút danh mục, giữ nguyên điều kiện tìm kiếm khác
+        protected string TaoTabDanhMuc()
+        {
+            var html = new System.Text.StringBuilder();
+            string dangChon = Request.QueryString["maLoai"] ?? "";
+
+            ThemTab(html, "", "Tất cả", dangChon);
+
+            foreach (var loai in _service.GetLoaiHomestays())
+            {
+                ThemTab(html, loai.MaLoai.ToString(), loai.TenLoai, dangChon);
+            }
+
+            return html.ToString();
+        }
+
+        private void ThemTab(
+            System.Text.StringBuilder html,
+            string ma,
+            string ten,
+            string dangChon)
+        {
+            var thamSo = System.Web.HttpUtility.ParseQueryString(Request.QueryString.ToString());
+
+            thamSo.Remove("page");
+            thamSo.Remove("trang");
+            thamSo["maLoai"] = ma;
+
+            string url = ResolveUrl("~/Pages/DanhSach.aspx") + "?" + thamSo;
+
+            html.AppendFormat(
+                "<a class=\"category-tab{0}\" href=\"{1}\">{2}</a>",
+                ma == dangChon ? " active" : "",
+                Server.HtmlEncode(url),
+                Server.HtmlEncode(ten));
+        }
+
         private void NapDuLieuTimKiem()
         {
             txtTuKhoa.Text = Request.QueryString["tuKhoa"] ?? "";
@@ -94,6 +131,13 @@ namespace Presentation.Pages
                     giaTu,
                     giaDen
                 );
+
+            // Lọc theo số khách chọn ở trang chủ
+            int soKhach;
+            if (int.TryParse(Request.QueryString["soKhach"], out soKhach))
+            {
+                danhSach = danhSach.FindAll(x => x.SoLuongKhach >= soKhach);
+            }
 
             var trang = PhanTrang<HomestayListDto>.Tao(
                 danhSach,
@@ -173,7 +217,8 @@ namespace Presentation.Pages
                 + "?tuKhoa=" + tuKhoa
                 + "&giaTu=" + giaTu
                 + "&giaDen=" + giaDen
-                + "&maLoai=" + maLoai;
+                + "&maLoai=" + maLoai
+                + "&soKhach=" + Server.UrlEncode(Request.QueryString["soKhach"] ?? "");
 
             Response.Redirect(ResolveUrl(url));
         }

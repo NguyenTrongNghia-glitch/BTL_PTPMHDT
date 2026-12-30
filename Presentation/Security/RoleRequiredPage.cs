@@ -10,6 +10,10 @@ namespace Presentation.Security
 
         protected override void OnInit(EventArgs e)
         {
+            // Chống giả mạo yêu cầu (CSRF): ViewState gắn với phiên đăng nhập
+            if (Session["MaNguoiDung"] != null)
+                ViewStateUserKey = Session.SessionID;
+
             base.OnInit(e);
 
             // Chưa đăng nhập
@@ -17,33 +21,32 @@ namespace Presentation.Security
             {
                 Session["ReturnUrl"] = Request.RawUrl;
 
+                // true: dừng ngay, không cho Page_Load và sự kiện nút bấm chạy tiếp
                 Response.Redirect(
                     ResolveUrl("~/Pages/TaiKhoan/DangNhap.aspx"),
-                    false
-                );
-
-                Context.ApplicationInstance.CompleteRequest();
-                return;
+                    true);
             }
 
-            // Kiểm tra quyền
-            string vaiTro = Convert.ToString(Session["VaiTro"]);
-
-            if (!string.Equals(
-                vaiTro,
+            // RequiredRole = null nghĩa là chỉ cần đăng nhập
+            if (RequiredRole != null && !string.Equals(
+                Convert.ToString(Session["VaiTro"]),
                 RequiredRole,
                 StringComparison.OrdinalIgnoreCase))
             {
                 Session["ThongBaoQuyen"] =
                     "Bạn không có quyền truy cập chức năng này.";
 
-                Response.Redirect(
-                    ResolveUrl("~/Default.aspx"),
-                    false
-                );
-
-                Context.ApplicationInstance.CompleteRequest();
+                Response.Redirect(ResolveUrl("~/Default.aspx"), true);
             }
+        }
+    }
+
+    // Admin và khách hàng đều được truy cập, miễn là đã đăng nhập
+    public class LoginRequiredPage : RoleRequiredPage
+    {
+        protected override string RequiredRole
+        {
+            get { return null; }
         }
     }
 

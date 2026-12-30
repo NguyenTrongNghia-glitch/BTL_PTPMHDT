@@ -5,7 +5,7 @@ using Presentation.App_Start;
 
 namespace Presentation.Pages.TaiKhoan
 {
-    public partial class ThongTinCaNhan : Presentation.Security.UserRequiredPage
+    public partial class ThongTinCaNhan : Presentation.Security.LoginRequiredPage
     {
         private Infrastructure.Data.DbContext _context;
         private ITaiKhoanService _taiKhoanService;

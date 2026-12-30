@@ -12,10 +12,11 @@ namespace Application.Services
 
         public List<Homestay> LayTatCa() { return _repo.LayTatCa(); }
         public List<LoaiHomestay> LayLoai() { return _repo.LayLoai(); }
+        public List<TienNghi> LayTienNghi() { return _repo.LayTienNghi(); }
         public Homestay Lay(int ma) { return _repo.Lay(ma); }
 
         // Trả về null nếu thành công, ngược lại là thông báo lỗi
-        public string Luu(Homestay h, string link, byte[] anh)
+        public string Luu(Homestay h, string link, byte[] anh, List<int> tienNghi)
         {
             if (string.IsNullOrWhiteSpace(h.TenHomestay) || string.IsNullOrWhiteSpace(h.DiaChi))
                 return "Vui lòng nhập tên và địa chỉ.";
@@ -41,7 +42,7 @@ namespace Application.Services
             }
             if (h.MaHomestay == 0 && link == null && anh == null) return "Vui lòng chọn ảnh.";
 
-            _repo.Luu(h, link, anh, loaiNoiDung);
+            _repo.Luu(h, link, anh, loaiNoiDung, tienNghi);
             return null;
         }
 

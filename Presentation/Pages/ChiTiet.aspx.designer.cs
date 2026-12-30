@@ -105,6 +105,87 @@ namespace Presentation.Pages
         protected global::System.Web.UI.WebControls.Literal litMoTa;
 
         /// <summary>
+        /// lblTongDanhGia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTongDanhGia;
+
+        /// <summary>
+        /// lblThongBaoDanhGia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblThongBaoDanhGia;
+
+        /// <summary>
+        /// pnlGuiDanhGia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlGuiDanhGia;
+
+        /// <summary>
+        /// rblSoSao control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RadioButtonList rblSoSao;
+
+        /// <summary>
+        /// txtBinhLuan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtBinhLuan;
+
+        /// <summary>
+        /// btnGuiDanhGia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnGuiDanhGia;
+
+        /// <summary>
+        /// pnlChuaDuocDanhGia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlChuaDuocDanhGia;
+
+        /// <summary>
+        /// rptDanhGia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptDanhGia;
+
+        /// <summary>
+        /// litPhanTrang control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litPhanTrang;
+
+        /// <summary>
         /// lblThongBao control.
         /// </summary>
         /// <remarks>
@@ -112,23 +193,5 @@ namespace Presentation.Pages
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblThongBao;
-
-        protected global::System.Web.UI.WebControls.Label lblTongDanhGia;
-
-        protected global::System.Web.UI.WebControls.Label lblThongBaoDanhGia;
-
-        protected global::System.Web.UI.WebControls.Panel pnlGuiDanhGia;
-
-        protected global::System.Web.UI.WebControls.RadioButtonList rblSoSao;
-
-        protected global::System.Web.UI.WebControls.TextBox txtBinhLuan;
-
-        protected global::System.Web.UI.WebControls.Button btnGuiDanhGia;
-
-        protected global::System.Web.UI.WebControls.Panel pnlChuaDuocDanhGia;
-
-        protected global::System.Web.UI.WebControls.Repeater rptDanhGia;
-
-        protected global::System.Web.UI.WebControls.Literal litPhanTrang;
     }
 }

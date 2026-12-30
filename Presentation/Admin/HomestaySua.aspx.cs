@@ -34,6 +34,8 @@ namespace Presentation.Admin
             if (IsPostBack) return;
             ddlLoai.DataSource = Service.LayLoai();
             ddlLoai.DataBind();
+            cblTienNghi.DataSource = Service.LayTienNghi();
+            cblTienNghi.DataBind();
             if (Ma == 0) return;
 
             HS h = Service.Lay(Ma);
@@ -48,6 +50,9 @@ namespace Presentation.Admin
             txtTam.Text = h.SoPhongTam.ToString();
             txtMoTa.Text = h.MoTa;
             chkHoatDong.Checked = h.TrangThai;
+
+            foreach (ListItem muc in cblTienNghi.Items)
+                muc.Selected = h.HomestayTienNghis.Any(x => x.MaTienNghi.ToString() == muc.Value);
 
             var a = h.HinhAnhs.OrderByDescending(x => x.AnhDaiDien).FirstOrDefault();
             if (a != null) { imgCu.ImageUrl = a.DuongDanAnh; imgCu.Visible = true; }
@@ -90,7 +95,11 @@ namespace Presentation.Admin
                 SoPhongTam = tam,
                 TrangThai = chkHoatDong.Checked
             };
-            string loi = Service.Luu(h, link, anh);
+            var tienNghi = cblTienNghi.Items.Cast<ListItem>()
+                .Where(x => x.Selected)
+                .Select(x => int.Parse(x.Value))
+                .ToList();
+            string loi = Service.Luu(h, link, anh, tienNghi);
             if (loi != null) { lblLoi.Text = loi; return; }
             Session["ThongBaoHomestay"] = "Đã lưu homestay.";
             Response.Redirect("Homestay.aspx");

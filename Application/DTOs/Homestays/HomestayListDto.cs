@@ -26,5 +26,7 @@ namespace Application.DTOs.Homestays
         public string AnhDaiDien { get; set; }
 
         public bool TrangThai { get; set; }
+
+        public System.Collections.Generic.List<string> TienNghis { get; set; }
     }
 }

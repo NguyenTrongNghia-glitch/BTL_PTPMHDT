@@ -106,7 +106,16 @@ namespace Application.Services
                 return null;
             }
 
-            return ChuyenDoiDto(homestay);
+            var dto = ChuyenDoiDto(homestay);
+
+            // Chỉ trang chi tiết mới cần tiện nghi
+            dto.TienNghis = homestay.HomestayTienNghis
+                .Where(x => x.TienNghi != null)
+                .Select(x => x.TienNghi.TenTienNghi)
+                .OrderBy(x => x)
+                .ToList();
+
+            return dto;
         }
 
 

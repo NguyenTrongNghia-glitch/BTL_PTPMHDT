@@ -6,6 +6,8 @@
         .luoi { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px }
         .o { display: block; margin-bottom: 12px; font-weight: 600; font-size: 13px }
         .o input, .o select, .o textarea { display: block; width: 100%; margin-top: 5px; font-weight: 400 }
+        .tien-nghi { width: 100% }
+        .tien-nghi label { margin-left: 6px }
         .anh { display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 12px }
         #oLink input, #oFile input { width: 100% }
         @media(max-width:1100px) { .hai-cot { grid-template-columns: 1fr } }
@@ -45,6 +47,12 @@
                 </div>
             </div>
             <div class="box">
+                <h3>Tiện nghi</h3>
+                <asp:CheckBoxList ID="cblTienNghi" runat="server" CssClass="tien-nghi"
+                    DataValueField="MaTienNghi" DataTextField="TenTienNghi"
+                    RepeatColumns="2" />
+            </div>
+            <div class="box">
                 <h3>Mô tả homestay</h3>
                 <label class="o">Mô tả (tối đa 2000 ký tự)<asp:TextBox ID="txtMoTa" runat="server" TextMode="MultiLine" Rows="5" maxlength="2000" /></label>
             </div>
@@ -74,27 +82,27 @@
     </div>
 
     <script>
-        var anhTam = '';
-        function hienThu(nguon) {
-            var thu = document.getElementById('xemTruoc');
-            var cu = document.querySelector('img.anh:not(#xemTruoc)');
-            if (nguon) thu.src = nguon;
-            thu.style.display = nguon ? '' : 'none';
-            if (cu) cu.style.display = nguon ? 'none' : '';
-        }
-        function doiNguon() {
-            var chon = document.querySelector('input[name$="rblNguon"]:checked').value;
-            document.getElementById('oLink').style.display = chon === 'link' ? '' : 'none';
-            document.getElementById('oFile').style.display = chon === 'file' ? '' : 'none';
-            var link = document.querySelector('#oLink input').value.trim();
-            hienThu(chon === 'file' ? anhTam : chon === 'link' && /^https?:\/\//i.test(link) ? link : '');
-        }
-        function chonFile(o) {
-            var f = o.files[0];
-            if (f && f.size > 2 * 1024 * 1024) { alert('Ảnh tối đa 2 MB'); o.value = ''; f = null; }
-            anhTam = f ? URL.createObjectURL(f) : '';
-            doiNguon();
-        }
-        doiNguon();
-    </script>
+var anhTam = '';
+function hienThu(nguon) {
+    var thu = document.getElementById('xemTruoc');
+    var cu = document.querySelector('img.anh:not(#xemTruoc)');
+    if (nguon) thu.src = nguon;
+    thu.style.display = nguon ? '' : 'none';
+    if (cu) cu.style.display = nguon ? 'none' : '';
+}
+function doiNguon() {
+    var chon = document.querySelector('input[name$="rblNguon"]:checked').value;
+    document.getElementById('oLink').style.display = chon === 'link' ? '' : 'none';
+    document.getElementById('oFile').style.display = chon === 'file' ? '' : 'none';
+    var link = document.querySelector('#oLink input').value.trim();
+    hienThu(chon === 'file' ? anhTam : chon === 'link' && /^https?:\/\//i.test(link) ? link : '');
+}
+function chonFile(o) {
+    var f = o.files[0];
+    if (f && f.size > 2 * 1024 * 1024) { alert('Ảnh tối đa 2 MB'); o.value = ''; f = null; }
+    anhTam = f ? URL.createObjectURL(f) : '';
+    doiNguon();
+}
+doiNguon();
+</script>
 </asp:Content>

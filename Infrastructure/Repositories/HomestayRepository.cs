@@ -31,7 +31,7 @@ namespace Infrastructure.Repositories
             return _context.Homestays
                 .Include(x => x.LoaiHomestay)
                 .Include(x => x.HinhAnhs)
-                .Include(x => x.HomestayTienNghis)
+                .Include(x => x.HomestayTienNghis.Select(t => t.TienNghi))
                 .FirstOrDefault(x =>
                     x.MaHomestay == maHomestay);
         }

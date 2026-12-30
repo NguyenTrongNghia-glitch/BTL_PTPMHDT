@@ -201,7 +201,7 @@
         </h1>
 
         <p class="history-description">
-            Theo dõi đơn đặt phòng của bạn. Chỉ được hủy khi Admin chưa xác nhận và trước giờ nhận phòng (14:00) ít nhất 12 tiếng.
+            Theo dõi đơn đặt phòng của bạn. Chỉ được hủy khi Admin chưa xác nhận
         </p>
 
         <asp:Label ID="lblThongBao"
