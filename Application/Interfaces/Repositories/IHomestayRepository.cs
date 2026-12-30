@@ -9,5 +9,7 @@ namespace Application.Interfaces.Repositories
         List<Homestay> GetAll();
 
         Homestay GetById(int maHomestay);
+
+        List<LoaiHomestay> GetLoaiHomestays();
     }
 }

@@ -1,4 +1,5 @@
-﻿<%@ Page Title="Danh sách Homestay"
+﻿
+<%@ Page Title="Danh sách Homestay"
     Language="C#"
     MasterPageFile="~/MasterPage/Site.Master"
     AutoEventWireup="true"
@@ -44,7 +45,7 @@
 
         .search-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr 1fr auto;
+            grid-template-columns: 2fr 1.5fr 1fr 1fr auto;
             gap: 14px;
             align-items: end;
         }
@@ -64,6 +65,7 @@
             padding: 0 12px;
             outline: none;
             box-sizing: border-box;
+            background: #fff;
         }
 
         .search-input:focus {
@@ -131,16 +133,20 @@
         }
 
         .homestay-category {
+            display: inline-block;
+            background: #eaf6fb;
             color: #0784b5;
             font-size: 13px;
             font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 20px;
         }
 
         .homestay-name {
             color: #183b55;
             font-size: 19px;
             font-weight: 700;
-            margin: 9px 0;
+            margin: 12px 0 9px;
         }
 
         .homestay-address {
@@ -152,6 +158,7 @@
 
         .homestay-details {
             display: flex;
+            flex-wrap: wrap;
             gap: 15px;
             color: #637789;
             font-size: 13px;
@@ -164,6 +171,7 @@
             justify-content: space-between;
             align-items: center;
             padding-top: 15px;
+            gap: 10px;
         }
 
         .homestay-price {
@@ -186,6 +194,7 @@
             text-decoration: none;
             font-size: 13px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .btn-detail:hover {
@@ -195,20 +204,22 @@
         }
 
         .empty-result {
+            display: block;
             padding: 45px 20px;
             text-align: center;
             color: #718096;
             background: #f7fafc;
             border-radius: 14px;
+            margin-bottom: 20px;
         }
 
-        @media (max-width: 900px) {
-            .homestay-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
+        @media (max-width: 1000px) {
             .search-grid {
                 grid-template-columns: 1fr 1fr;
+            }
+
+            .homestay-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -220,6 +231,12 @@
 
             .list-heading h1 {
                 font-size: 25px;
+            }
+
+            .result-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
             }
         }
     </style>
@@ -234,37 +251,61 @@
             <p>Tìm không gian nghỉ dưỡng phù hợp cho chuyến đi của bạn.</p>
         </div>
 
+        <!-- BỘ LỌC HOMESTAY -->
         <div class="search-panel">
+
             <div class="search-grid">
 
+                <!-- Tìm theo tên hoặc khu vực -->
                 <div class="search-field">
-                    <label>Tên Homestay hoặc khu vực</label>
-                    <asp:TextBox ID="txtTuKhoa"
+                    <label>Tìm kiếm homestay</label>
+
+                    <asp:TextBox
+                        ID="txtTuKhoa"
                         runat="server"
                         CssClass="search-input"
-                        placeholder="Bạn muốn đi đâu?" />
+                        placeholder="Nhập tên hoặc khu vực..." />
                 </div>
 
+                <!-- Lọc danh mục -->
+                <div class="search-field">
+                    <label>Danh mục homestay</label>
+
+                    <asp:DropDownList
+                        ID="ddlDanhMuc"
+                        runat="server"
+                        CssClass="search-input">
+                    </asp:DropDownList>
+                </div>
+
+                <!-- Giá từ -->
                 <div class="search-field">
                     <label>Giá từ (VNĐ/đêm)</label>
-                    <asp:TextBox ID="txtGiaTu"
+
+                    <asp:TextBox
+                        ID="txtGiaTu"
                         runat="server"
                         CssClass="search-input"
                         TextMode="Number"
-                        placeholder="Ví dụ: 500000" />
+                        placeholder="500000" />
                 </div>
 
+                <!-- Giá đến -->
                 <div class="search-field">
                     <label>Giá đến (VNĐ/đêm)</label>
-                    <asp:TextBox ID="txtGiaDen"
+
+                    <asp:TextBox
+                        ID="txtGiaDen"
                         runat="server"
                         CssClass="search-input"
                         TextMode="Number"
-                        placeholder="Ví dụ: 2000000" />
+                        placeholder="2000000" />
                 </div>
 
+                <!-- Nút tìm kiếm -->
                 <div>
-                    <asp:Button ID="btnTimKiem"
+                    <asp:Button
+                        ID="btnTimKiem"
                         runat="server"
                         Text="Tìm kiếm"
                         CssClass="btn-search"
@@ -274,68 +315,115 @@
             </div>
         </div>
 
+        <!-- KẾT QUẢ -->
         <div class="result-heading">
+
             <h2>Danh sách Homestay</h2>
-            <asp:Label ID="lblSoLuong" runat="server" />
+
+            <asp:Label
+                ID="lblSoLuong"
+                runat="server" />
+
         </div>
 
-        <asp:Label ID="lblThongBao"
+        <!-- KHÔNG CÓ KẾT QUẢ -->
+        <asp:Label
+            ID="lblThongBao"
             runat="server"
             CssClass="empty-result"
             Visible="false" />
 
+        <!-- DANH SÁCH HOMESTAY -->
         <div class="homestay-grid">
 
-            <asp:Repeater ID="rptHomestay" runat="server">
+            <asp:Repeater
+                ID="rptHomestay"
+                runat="server">
+
                 <ItemTemplate>
 
                     <div class="homestay-card">
 
-                        <img class="homestay-image"
+                        <img
+                            class="homestay-image"
                             src='<%# ResolveUrl(LayAnh(Eval("AnhDaiDien"))) %>'
                             alt="Ảnh Homestay" />
 
                         <div class="homestay-info">
 
+                            <!-- TÊN DANH MỤC -->
                             <div class="homestay-category">
                                 <%#: Eval("TenLoai") %>
                             </div>
 
+                            <!-- TÊN HOMESTAY -->
                             <div class="homestay-name">
                                 <%#: Eval("TenHomestay") %>
                             </div>
 
+                            <!-- ĐỊA CHỈ -->
                             <div class="homestay-address">
                                 <%#: Eval("DiaChi") %>
                             </div>
 
+                            <!-- THÔNG TIN -->
                             <div class="homestay-details">
-                                <span>👥 <%#: Eval("SoLuongKhach") %> khách</span>
-                                <span>🛏 <%#: Eval("SoPhongNgu") %> phòng ngủ</span>
-                                <span>🚿 <%#: Eval("SoPhongTam") %> phòng tắm</span>
+
+                                <span>
+                                    👥 <%#: Eval("SoLuongKhach") %> khách
+                                </span>
+
+                                <span>
+                                    🛏 <%#: Eval("SoPhongNgu") %> phòng ngủ
+                                </span>
+
+                                <span>
+                                    🚿 <%#: Eval("SoPhongTam") %> phòng tắm
+                                </span>
+
                             </div>
 
+                            <!-- GIÁ VÀ CHI TIẾT -->
                             <div class="homestay-bottom">
 
                                 <div class="homestay-price">
-                                    <%# string.Format("{0:N0}", Eval("GiaMoiDem")) %> đ
+
+                                    <%# string.Format(
+                                        "{0:N0}",
+                                        Eval("GiaMoiDem")
+                                    ) %> đ
+
                                     <small>/ đêm</small>
+
                                 </div>
 
-                                <a class="btn-detail"
-                                   href='<%# ResolveUrl("~/Pages/ChiTiet.aspx?id=" + Eval("MaHomestay")) %>'>
+                                <a
+                                    class="btn-detail"
+                                    href='<%# ResolveUrl(
+                                        "~/Pages/ChiTiet.aspx?id="
+                                        + Eval("MaHomestay")
+                                    ) %>'>
+
                                     Xem chi tiết
+
                                 </a>
+
                             </div>
+
                         </div>
+
                     </div>
 
                 </ItemTemplate>
+
             </asp:Repeater>
 
         </div>
 
-        <asp:Literal ID="litPhanTrang" runat="server" />
+        <!-- PHÂN TRANG -->
+        <asp:Literal
+            ID="litPhanTrang"
+            runat="server" />
 
     </div>
 

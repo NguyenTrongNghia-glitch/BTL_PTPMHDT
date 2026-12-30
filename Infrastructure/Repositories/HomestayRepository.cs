@@ -4,7 +4,6 @@ using System.Data.Entity;
 using System.Linq;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
-using Infrastructure.Data;
 
 namespace Infrastructure.Repositories
 {
@@ -18,7 +17,6 @@ namespace Infrastructure.Repositories
             _context = context;
         }
 
-        // Lấy toàn bộ Homestay
         public List<Homestay> GetAll()
         {
             return _context.Homestays
@@ -28,7 +26,6 @@ namespace Infrastructure.Repositories
                 .ToList();
         }
 
-        // Lấy Homestay theo mã
         public Homestay GetById(int maHomestay)
         {
             return _context.Homestays
@@ -37,6 +34,14 @@ namespace Infrastructure.Repositories
                 .Include(x => x.HomestayTienNghis)
                 .FirstOrDefault(x =>
                     x.MaHomestay == maHomestay);
+        }
+
+        public List<LoaiHomestay> GetLoaiHomestays()
+        {
+            return _context.LoaiHomestays
+                .AsNoTracking()
+                .OrderBy(x => x.MaLoai)
+                .ToList();
         }
     }
 }

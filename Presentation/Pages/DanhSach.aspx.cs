@@ -1,8 +1,9 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Web;
 using System.Web.UI;
+using System.Web.UI.WebControls;
 using Application.DTOs;
 using Application.DTOs.Homestays;
 using Application.Interfaces.Services;
@@ -21,9 +22,31 @@ namespace Presentation.Pages
 
             if (!IsPostBack)
             {
+                NapDanhMuc();
                 NapDuLieuTimKiem();
                 HienThiHomestay();
             }
+        }
+
+        private void NapDanhMuc()
+        {
+            var danhMuc = _service.GetLoaiHomestays();
+
+            ddlDanhMuc.Items.Clear();
+
+            ddlDanhMuc.Items.Add(
+                new ListItem("Tất cả danh mục", "")
+            );
+
+            ddlDanhMuc.DataSource = danhMuc;
+            ddlDanhMuc.DataTextField = "TenLoai";
+            ddlDanhMuc.DataValueField = "MaLoai";
+            ddlDanhMuc.DataBind();
+
+            ddlDanhMuc.Items.Insert(
+                0,
+                new ListItem("Tất cả danh mục", "")
+            );
         }
 
         private void NapDuLieuTimKiem()
@@ -31,22 +54,52 @@ namespace Presentation.Pages
             txtTuKhoa.Text = Request.QueryString["tuKhoa"] ?? "";
             txtGiaTu.Text = Request.QueryString["giaTu"] ?? "";
             txtGiaDen.Text = Request.QueryString["giaDen"] ?? "";
+
+            string maLoai = Request.QueryString["maLoai"];
+
+            if (!string.IsNullOrEmpty(maLoai)
+                && ddlDanhMuc.Items.FindByValue(maLoai) != null)
+            {
+                ddlDanhMuc.SelectedValue = maLoai;
+            }
         }
 
         private void HienThiHomestay()
         {
             string tuKhoa = Request.QueryString["tuKhoa"];
 
-            decimal? giaTu = ChuyenGia(Request.QueryString["giaTu"]);
-            decimal? giaDen = ChuyenGia(Request.QueryString["giaDen"]);
+            decimal? giaTu = ChuyenGia(
+                Request.QueryString["giaTu"]
+            );
+
+            decimal? giaDen = ChuyenGia(
+                Request.QueryString["giaDen"]
+            );
+
+            int maLoaiTam;
+            int? maLoai = null;
+
+            if (int.TryParse(
+                Request.QueryString["maLoai"],
+                out maLoaiTam)
+                && maLoaiTam > 0)
+            {
+                maLoai = maLoaiTam;
+            }
 
             List<HomestayListDto> danhSach =
-                _service.Search(tuKhoa, null, giaTu, giaDen);
+                _service.Search(
+                    tuKhoa,
+                    maLoai,
+                    giaTu,
+                    giaDen
+                );
 
             var trang = PhanTrang<HomestayListDto>.Tao(
                 danhSach,
                 PhanTrangHelper.LayTrang(Request),
-                9);
+                9
+            );
 
             rptHomestay.DataSource = trang.DuLieu;
             rptHomestay.DataBind();
@@ -54,16 +107,19 @@ namespace Presentation.Pages
             litPhanTrang.Text = PhanTrangHelper.TaoHtml(
                 Request,
                 trang.TrangHienTai,
-                trang.TongSoTrang);
+                trang.TongSoTrang
+            );
 
-            lblSoLuong.Text = "Tìm thấy " + danhSach.Count + " Homestay";
+            lblSoLuong.Text =
+                "Tìm thấy " + danhSach.Count + " Homestay";
 
             lblThongBao.Visible = danhSach.Count == 0;
 
             if (danhSach.Count == 0)
             {
                 lblThongBao.Text =
-                    "Không tìm thấy Homestay phù hợp. Bạn hãy thử thay đổi điều kiện tìm kiếm.";
+                    "Không tìm thấy Homestay phù hợp. " +
+                    "Bạn hãy thử thay đổi điều kiện tìm kiếm.";
             }
         }
 
@@ -97,16 +153,29 @@ namespace Presentation.Pages
 
         protected void BtnTimKiem_Click(object sender, EventArgs e)
         {
-            string tuKhoa = Server.UrlEncode(txtTuKhoa.Text.Trim());
-            string giaTu = Server.UrlEncode(txtGiaTu.Text.Trim());
-            string giaDen = Server.UrlEncode(txtGiaDen.Text.Trim());
+            string tuKhoa = Server.UrlEncode(
+                txtTuKhoa.Text.Trim()
+            );
+
+            string giaTu = Server.UrlEncode(
+                txtGiaTu.Text.Trim()
+            );
+
+            string giaDen = Server.UrlEncode(
+                txtGiaDen.Text.Trim()
+            );
+
+            string maLoai = Server.UrlEncode(
+                ddlDanhMuc.SelectedValue
+            );
 
             string url = "~/Pages/DanhSach.aspx"
                 + "?tuKhoa=" + tuKhoa
                 + "&giaTu=" + giaTu
-                + "&giaDen=" + giaDen;
+                + "&giaDen=" + giaDen
+                + "&maLoai=" + maLoai;
 
-            Response.Redirect(url);
+            Response.Redirect(ResolveUrl(url));
         }
 
         protected override void OnUnload(EventArgs e)

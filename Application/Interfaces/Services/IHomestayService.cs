@@ -1,6 +1,7 @@
 ﻿
 using System.Collections.Generic;
 using Application.DTOs.Homestays;
+using Domain.Entities;
 
 namespace Application.Interfaces.Services
 {
@@ -16,5 +17,7 @@ namespace Application.Interfaces.Services
         );
 
         HomestayListDto GetById(int maHomestay);
+
+        List<LoaiHomestay> GetLoaiHomestays();
     }
 }

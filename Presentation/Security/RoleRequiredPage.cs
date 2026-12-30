@@ -12,19 +12,21 @@ namespace Presentation.Security
         {
             base.OnInit(e);
 
-            // Kiểm tra đăng nhập
+            // Chưa đăng nhập
             if (Session["MaNguoiDung"] == null)
             {
                 Session["ReturnUrl"] = Request.RawUrl;
 
                 Response.Redirect(
                     ResolveUrl("~/Pages/TaiKhoan/DangNhap.aspx"),
-                    true);
+                    false
+                );
 
+                Context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
-            // Kiểm tra vai trò
+            // Kiểm tra quyền
             string vaiTro = Convert.ToString(Session["VaiTro"]);
 
             if (!string.Equals(
@@ -37,12 +39,15 @@ namespace Presentation.Security
 
                 Response.Redirect(
                     ResolveUrl("~/Default.aspx"),
-                    true);
+                    false
+                );
 
+                Context.ApplicationInstance.CompleteRequest();
             }
         }
     }
 
+    // Chỉ Admin được truy cập
     public class AdminRequiredPage : RoleRequiredPage
     {
         protected override string RequiredRole
@@ -51,6 +56,7 @@ namespace Presentation.Security
         }
     }
 
+    // Chỉ khách hàng được truy cập
     public class UserRequiredPage : RoleRequiredPage
     {
         protected override string RequiredRole

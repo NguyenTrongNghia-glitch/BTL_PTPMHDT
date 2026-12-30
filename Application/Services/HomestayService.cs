@@ -109,6 +109,12 @@ namespace Application.Services
             return ChuyenDoiDto(homestay);
         }
 
+
+        public List<LoaiHomestay> GetLoaiHomestays()
+        {
+            return _homestayRepository.GetLoaiHomestays();
+        }
+
         // Chuyển Entity thành DTO
         private HomestayListDto ChuyenDoiDto(Homestay entity)
         {
