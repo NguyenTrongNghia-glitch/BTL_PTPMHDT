@@ -105,6 +105,13 @@ namespace Presentation.App_Start
             return new Application.Services.QuanTriTaiKhoanService(
                 new Infrastructure.Repositories.QuanTriTaiKhoanRepository(context));
         }
+        public static Application.Services.MaGiamGiaService
+            CreateMaGiamGiaService(out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+            return new Application.Services.MaGiamGiaService(
+                new Infrastructure.Repositories.MaGiamGiaRepository(context));
+        }
         public static Application.Services.ThongKeService
              CreateThongKeService(out Infrastructure.Data.DbContext context)
         {

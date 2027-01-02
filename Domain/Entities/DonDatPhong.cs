@@ -39,6 +39,14 @@ namespace Domain.Entities
         [StringLength(1000)]
         public string GhiChu { get; set; }
 
+        // Mã giảm giá đã dùng. TongTien là số tiền SAU khi giảm
+        public int? MaGiam { get; set; }
+
+        public decimal SoTienGiam { get; set; }
+
+        [ForeignKey("MaGiam")]
+        public virtual MaGiamGia MaGiamGia { get; set; }
+
         [ForeignKey("MaNguoiDung")]
         public virtual NguoiDung NguoiDung { get; set; }
 

@@ -57,6 +57,7 @@
     <Compile Include="Repositories\DanhGiaRepository.cs" />
     <Compile Include="Repositories\DonDatPhongRepository.cs" />
     <Compile Include="Repositories\HomestayRepository.cs" />
+    <Compile Include="Repositories\MaGiamGiaRepository.cs" />
     <Compile Include="Repositories\NguoiDungRepository.cs" />
     <Compile Include="Repositories\QuanTriDonRepository.cs" />
     <Compile Include="Repositories\QuanTriHomestayRepository.cs" />

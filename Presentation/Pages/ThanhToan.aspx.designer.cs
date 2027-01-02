@@ -78,6 +78,42 @@ namespace Presentation.Pages
         protected global::System.Web.UI.WebControls.Label lblTrangThai;
 
         /// <summary>
+        /// phGiamGia control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.PlaceHolder phGiamGia;
+
+        /// <summary>
+        /// lblTienGoc control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTienGoc;
+
+        /// <summary>
+        /// lblMaCode control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMaCode;
+
+        /// <summary>
+        /// lblTienGiam control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTienGiam;
+
+        /// <summary>
         /// lblTongTien control.
         /// </summary>
         /// <remarks>

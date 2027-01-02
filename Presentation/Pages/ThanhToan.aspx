@@ -286,6 +286,17 @@
                     </strong>
                 </div>
 
+                <asp:PlaceHolder ID="phGiamGia" runat="server" Visible="false">
+                    <div class="payment-row">
+                        <span>Tiền phòng</span>
+                        <strong><asp:Label ID="lblTienGoc" runat="server" /></strong>
+                    </div>
+                    <div class="payment-row">
+                        <span>Mã giảm giá <asp:Label ID="lblMaCode" runat="server" /></span>
+                        <strong style="color: #047857"><asp:Label ID="lblTienGiam" runat="server" /></strong>
+                    </div>
+                </asp:PlaceHolder>
+
                 <div class="payment-total">
                     Tổng thanh toán:
                     <asp:Label ID="lblTongTien" runat="server" />

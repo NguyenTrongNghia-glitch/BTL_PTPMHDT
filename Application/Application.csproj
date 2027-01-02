@@ -44,6 +44,7 @@
     <Compile Include="Class1.cs" />
     <Compile Include="Constants\MaTrangThai.cs" />
     <Compile Include="DTOs\Admin\DonAdminDto.cs" />
+    <Compile Include="DTOs\Admin\HoaDonDto.cs" />
     <Compile Include="DTOs\Admin\TaiKhoanAdminDto.cs" />
     <Compile Include="DTOs\Admin\YeuCauHuyAdminDto.cs" />
     <Compile Include="DTOs\Homestays\HomestayListDto.cs" />
@@ -51,6 +52,7 @@
     <Compile Include="Interfaces\Repositories\IDanhGiaRepository.cs" />
     <Compile Include="Interfaces\Repositories\IDonDatPhongRepository.cs" />
     <Compile Include="Interfaces\Repositories\IHomestayRepository.cs" />
+    <Compile Include="Interfaces\Repositories\IMaGiamGiaRepository.cs" />
     <Compile Include="Interfaces\Repositories\INguoiDungRepository.cs" />
     <Compile Include="Interfaces\Repositories\IQuanTriDonRepository.cs" />
     <Compile Include="Interfaces\Repositories\IQuanTriHomestayRepository.cs" />
@@ -68,7 +70,9 @@
     <Compile Include="Services\DanhGiaService.cs" />
     <Compile Include="Services\DatPhongService.cs" />
     <Compile Include="Services\DoanhThuService.cs" />
+    <Compile Include="Services\HoaDonService.cs" />
     <Compile Include="Services\HomestayService.cs" />
+    <Compile Include="Services\MaGiamGiaService.cs" />
     <Compile Include="Services\PasswordHelper.cs" />
     <Compile Include="Services\QuanTriDonService.cs" />
     <Compile Include="Services\QuanTriHomestayService.cs" />

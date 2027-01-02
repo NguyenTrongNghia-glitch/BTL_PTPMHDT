@@ -26,6 +26,7 @@ namespace Infrastructure.Data
         public DbSet<ThanhToan> ThanhToans { get; set; }
         public DbSet<YeuCauHuy> YeuCauHuys { get; set; }
         public DbSet<DanhGia> DanhGias { get; set; }
+        public DbSet<MaGiamGia> MaGiamGias { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
@@ -42,6 +43,8 @@ namespace Infrastructure.Data
             modelBuilder.Entity<ThanhToan>().ToTable("ThanhToan");
             modelBuilder.Entity<YeuCauHuy>().ToTable("YeuCauHuy");
             modelBuilder.Entity<DanhGia>().ToTable("DanhGia");
+
+            modelBuilder.Entity<MaGiamGia>().ToTable("MaGiamGia");
 
             modelBuilder.Entity<Homestay_TienNghi>()
                 .HasKey(x => new { x.MaHomestay, x.MaTienNghi });

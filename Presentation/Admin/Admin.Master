@@ -19,6 +19,10 @@
             <a href="<%= ResolveUrl("~/Admin/Homestay.aspx") %>" class="<%= MucDangChon("Homestay") %>">Homestay</a>
             <a href="<%= ResolveUrl("~/Admin/TaiKhoan.aspx") %>" class="<%= MucDangChon("TaiKhoan") %>">Tài khoản</a>
             <a href="<%= ResolveUrl("~/Admin/DoanhThu.aspx") %>" class="<%= MucDangChon("DoanhThu") %>">Doanh thu</a>
+            <a href="<%= ResolveUrl("~/Admin/LichPhong.aspx") %>" class="<%= MucDangChon("LichPhong") %>">Lịch phòng</a>
+            <a href="<%= ResolveUrl("~/Admin/MaGiamGia.aspx") %>" class="<%= MucDangChon("MaGiamGia") %>">Mã giảm giá</a>
+            <a href="<%= ResolveUrl("~/Admin/ChatAI.aspx") %>" class="<%= MucDangChon("ChatAI") %>">Chat AI</a>
+            <a href="<%= ResolveUrl("~/Admin/HoaDon.aspx") %>" class="<%= MucDangChon("HoaDon") %>">Hóa đơn</a>
             <div class="foot">
                 <a href="<%= ResolveUrl("~/Default.aspx") %>">← Về trang khách</a>
                 <a class="red" href="<%= ResolveUrl("~/Pages/TaiKhoan/DangXuat.aspx") %>">Đăng xuất</a>

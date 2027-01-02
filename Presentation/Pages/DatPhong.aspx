@@ -127,6 +127,25 @@
             margin-bottom: 15px;
         }
 
+        .booking-card + .booking-card .summary-total { margin-bottom: 0; }
+        .m4-code { display: flex; gap: 8px; margin-top: 16px; }
+        .m4-code input { flex: 1; min-width: 0; text-transform: uppercase; }
+        .m4-code input[type=submit] { padding: 0 18px; border: 0; border-radius: 9px; background: #1b6ea8; color: #fff; font-weight: 700; cursor: pointer; }
+        .m4-result { display: block; margin-top: 10px; padding: 12px; border-radius: 12px; font-size: 14px; }
+        .m4-result.ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+        .m4-result.error { background: #fff1f2; border: 1px solid #fecdd3; color: #be123c; }
+        .m4-note { display: block; margin-top: 6px; color: #64748b; font-size: 12px; }
+        .m4-lich { margin-top: 25px; }
+        .m4-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .m4-head h3 { margin: 0; }
+        .m4-head button { width: 36px; height: 36px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; cursor: pointer; }
+        .m4-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+        .m4-grid b { color: #94a3b8; font-size: 11px; }
+        .m4-grid button { height: 40px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; color: #334155; font-weight: 600; cursor: pointer; }
+        .m4-grid button:hover { border-color: #1b6ea8; color: #1b6ea8; }
+        .m4-grid button.sel { background: #1b6ea8; border-color: #1b6ea8; color: #fff; }
+        .m4-grid button:disabled { background: #f1f5f9; border-color: #f1f5f9; color: #cbd5e1; text-decoration: line-through; cursor: not-allowed; }
+
         @media(max-width: 750px) {
             .booking-layout {
                 grid-template-columns: 1fr;
@@ -239,6 +258,12 @@
 
                 </div>
 
+                <asp:Panel runat="server" DefaultButton="btnApMa" CssClass="m4-code">
+                    <asp:TextBox ID="txtMaGiam" runat="server" MaxLength="30" CssClass="booking-input" placeholder="Nhập mã giảm giá" />
+                    <asp:Button ID="btnApMa" runat="server" Text="Áp dụng" OnClick="TinhTien" />
+                </asp:Panel>
+                <asp:Label ID="lblMaGiam" runat="server" Visible="false" />
+
                 <asp:Button ID="btnXacNhan"
                     runat="server"
                     Text="Xác nhận đặt phòng"
@@ -249,6 +274,20 @@
 
         </div>
 
+        <div id="m4Lich" class="booking-card m4-lich"
+            data-in="<%= txtNgayNhan.ClientID %>"
+            data-out="<%= txtNgayTra.ClientID %>">
+            <div class="m4-head">
+                <button type="button" id="m4Prev" aria-label="Tháng trước">&lsaquo;</button>
+                <h3 id="m4Month"></h3>
+                <button type="button" id="m4Next" aria-label="Tháng sau">&rsaquo;</button>
+            </div>
+            <div id="m4Grid" class="m4-grid"></div>
+            <small class="m4-note">Lịch minh họa bằng dữ liệu mẫu. Phòng còn trống hay không được kiểm tra khi bạn bấm xác nhận.</small>
+        </div>
+
     </div>
+
+    <script src="<%= ResolveUrl("~/Scripts/m4-datphong.js") %>"></script>
 
 </asp:Content>

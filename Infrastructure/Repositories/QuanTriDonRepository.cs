@@ -24,6 +24,7 @@ namespace Infrastructure.Repositories
                 .Include(x => x.NguoiDung)
                 .Include(x => x.Homestay)
                 .Include(x => x.ThanhToan)
+                .Include(x => x.MaGiamGia)
                 .Include(x => x.YeuCauHuys)
                 .AsNoTracking()
                 .ToList();
@@ -36,6 +37,7 @@ namespace Infrastructure.Repositories
                 .Include(x => x.NguoiDung)
                 .Include(x => x.Homestay)
                 .Include(x => x.ThanhToan)
+                .Include(x => x.MaGiamGia)
                 .Include(x => x.YeuCauHuys)
                 .FirstOrDefault(x => x.MaDonDatPhong == maDon);
         }

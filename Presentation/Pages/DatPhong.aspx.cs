@@ -95,6 +95,7 @@ namespace Presentation.Pages
             {
                 lblSoDem.Text = "0";
                 lblTongTien.Text = "0 đ";
+                lblMaGiam.Visible = false;
                 return;
             }
 
@@ -107,6 +108,31 @@ namespace Presentation.Pages
             lblTongTien.Text = tongTien.ToString(
                 "N0",
                 CultureInfo.GetCultureInfo("vi-VN")) + " đ";
+
+            HienMaGiam(tongTien);
+        }
+
+        // Chỉ xem trước; lúc xác nhận service sẽ kiểm tra lại
+        private void HienMaGiam(decimal tongTien)
+        {
+            string code = txtMaGiam.Text.Trim();
+            lblMaGiam.Visible = code.Length > 0;
+            if (code.Length == 0) return;
+
+            int maNguoiDung;
+            int.TryParse(Convert.ToString(Session["MaNguoiDung"]), out maNguoiDung);
+
+            var service = new MaGiamGiaService(
+                new Infrastructure.Repositories.MaGiamGiaRepository(_context));
+
+            decimal giam;
+            string loi = service.XemTruoc(code, maNguoiDung, tongTien, out giam);
+            var vi = CultureInfo.GetCultureInfo("vi-VN");
+
+            lblMaGiam.CssClass = loi == null ? "m4-result ok" : "m4-result error";
+            lblMaGiam.Text = Server.HtmlEncode(loi
+                ?? "Giảm " + giam.ToString("N0", vi) + " đ. Còn phải trả "
+                    + (tongTien - giam).ToString("N0", vi) + " đ.");
         }
 
         protected void BtnXacNhan_Click(object sender, EventArgs e)
@@ -150,7 +176,8 @@ namespace Presentation.Pages
                 ngayNhan,
                 ngayTra,
                 soKhach,
-                txtGhiChu.Text.Trim());
+                txtGhiChu.Text.Trim(),
+                txtMaGiam.Text);
 
             lblThongBao.Text = ketQua;
 

@@ -50,6 +50,7 @@
     <Compile Include="Entities\Homestay.cs" />
     <Compile Include="Entities\Homestay_TienNghi.cs" />
     <Compile Include="Entities\LoaiHomestay.cs" />
+    <Compile Include="Entities\MaGiamGia.cs" />
     <Compile Include="Entities\NguoiDung.cs" />
     <Compile Include="Entities\ThanhToan.cs" />
     <Compile Include="Entities\TienNghi.cs" />

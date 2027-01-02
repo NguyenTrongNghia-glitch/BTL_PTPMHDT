@@ -4,6 +4,7 @@ using System.Data;
 using System.Data.Entity;
 using System.Linq;
 using Application.Interfaces.Repositories;
+using Application.Services;
 using Domain.Entities;
 
 namespace Infrastructure.Repositories
@@ -54,6 +55,46 @@ namespace Infrastructure.Repositories
                 _context.SaveChanges();
                 transaction.Commit();
                 return true;
+            }
+        }
+
+        // Serializable: hai người không thể cùng lấy lượt cuối của một mã
+        public string ThemCoMaGiam(DonDatPhong don, string maCode)
+        {
+            try
+            {
+                using (var transaction =
+                    _context.Database.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    if (KiemTraPhongDaDuocDat(don.MaHomestay, don.NgayNhanPhong, don.NgayTraPhong))
+                        return "Homestay đã có người đặt trong khoảng thời gian này.";
+
+                    MaGiamGia ma = _context.MaGiamGias.FirstOrDefault(x => x.MaCode == maCode);
+
+                    List<DonDatPhong> donDungMa = ma == null
+                        ? new List<DonDatPhong>()
+                        : _context.DonDatPhongs.Where(x => x.MaGiam == ma.MaGiam).AsNoTracking().ToList();
+
+                    string loi = QuyTacMaGiam.KiemTra(
+                        ma, donDungMa, don.MaNguoiDung, don.TongTien, DateTime.Today);
+
+                    if (loi != null)
+                        return loi;
+
+                    don.MaGiam = ma.MaGiam;
+                    don.SoTienGiam = QuyTacMaGiam.TinhGiam(ma, don.TongTien);
+                    don.TongTien -= don.SoTienGiam;
+
+                    _context.DonDatPhongs.Add(don);
+                    _context.SaveChanges();
+                    transaction.Commit();
+                    return null;
+                }
+            }
+            catch (Exception)
+            {
+                // Thường là do hai yêu cầu đặt cùng lúc (deadlock)
+                return "Chưa đặt được phòng, vui lòng thử lại.";
             }
         }
 
