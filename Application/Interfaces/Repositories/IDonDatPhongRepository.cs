@@ -14,6 +14,10 @@ namespace Application.Interfaces.Repositories
         // Kiểm tra và thêm đơn trong cùng một transaction để giảm nguy cơ đặt trùng.
         bool ThemNeuConTrongLich(DonDatPhong donDatPhong);
 
+        // Kiểm tra lịch + mã giảm giá và thêm đơn trong một transaction.
+        // Trả về null nếu thành công, ngược lại là lý do
+        string ThemCoMaGiam(DonDatPhong donDatPhong, string maCode);
+
         void Them(DonDatPhong donDatPhong);
 
         List<DonDatPhong> LayTheoNguoiDung(int maNguoiDung);

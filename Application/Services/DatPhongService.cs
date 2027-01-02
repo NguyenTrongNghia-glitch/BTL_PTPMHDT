@@ -27,7 +27,8 @@ namespace Application.Services
             DateTime ngayNhan,
             DateTime ngayTra,
             int soKhach,
-            string ghiChu)
+            string ghiChu,
+            string maCode = null)
         {
             if (maNguoiDung <= 0)
                 return "Vui lòng đăng nhập trước khi đặt phòng.";
@@ -79,7 +80,19 @@ namespace Application.Services
                 GhiChu = ghiChu
             };
 
-            _donDatPhongRepository.Them(donDatPhong);
+            maCode = QuyTacMaGiam.ChuanHoa(maCode);
+
+            if (maCode.Length == 0)
+            {
+                _donDatPhongRepository.Them(donDatPhong);
+            }
+            else
+            {
+                string loi = _donDatPhongRepository.ThemCoMaGiam(donDatPhong, maCode);
+
+                if (loi != null)
+                    return loi;
+            }
 
             return "Đặt phòng thành công!";
         }

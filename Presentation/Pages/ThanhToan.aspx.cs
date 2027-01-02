@@ -98,6 +98,16 @@ namespace Presentation.Pages
                 CultureInfo.GetCultureInfo("vi-VN")) + " đ";
 
             var vi = CultureInfo.GetCultureInfo("vi-VN");
+
+            // Đơn có dùng mã thì hiện tiền gốc và số tiền được giảm
+            phGiamGia.Visible = don.SoTienGiam > 0;
+            if (don.SoTienGiam > 0)
+            {
+                lblTienGoc.Text = (don.TongTien + don.SoTienGiam).ToString("N0", vi) + " đ";
+                lblMaCode.Text = don.MaGiamGia == null ? "" : Server.HtmlEncode(don.MaGiamGia.MaCode);
+                lblTienGiam.Text = "- " + don.SoTienGiam.ToString("N0", vi) + " đ";
+            }
+
             decimal tienCoc = QuyTacDatCoc.TinhTienCoc(don.TongTien);
             lblTienQR.Text = tienCoc.ToString("N0", vi) + " đ";
             lblConLai.Text = (don.TongTien - tienCoc).ToString("N0", vi) + " đ";

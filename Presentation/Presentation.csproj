@@ -117,11 +117,17 @@
   <ItemGroup>
     <Content Include="About.aspx" />
     <Content Include="Admin\admin.css" />
+    <Content Include="Admin\ChatAI.aspx" />
     <Content Include="Admin\Dashboard.aspx" />
     <Content Include="Admin\DoanhThu.aspx" />
     <Content Include="Admin\DonDatPhong.aspx" />
+    <Content Include="Admin\HoaDon.aspx" />
     <Content Include="Admin\Homestay.aspx" />
     <Content Include="Admin\HomestaySua.aspx" />
+    <Content Include="Admin\LichPhong.aspx" />
+    <Content Include="Admin\m4.css" />
+    <Content Include="Admin\m4.js" />
+    <Content Include="Admin\MaGiamGia.aspx" />
     <Content Include="Admin\TaiKhoan.aspx" />
     <Content Include="Admin\YeuCauHuy.aspx" />
     <Content Include="Images\Homestay\accommodation-23.jpg" />
@@ -216,6 +222,7 @@
     <Content Include="Scripts\jquery-3.7.0.min.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <Content Include="Scripts\m4-datphong.js" />
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="Scripts\WebForms\DetailsView.js" />
     <Content Include="Scripts\WebForms\Focus.js" />
@@ -251,6 +258,13 @@
     <Compile Include="Admin\Admin.Master.designer.cs">
       <DependentUpon>Admin.Master</DependentUpon>
     </Compile>
+    <Compile Include="Admin\ChatAI.aspx.cs">
+      <DependentUpon>ChatAI.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ChatAI.aspx.designer.cs">
+      <DependentUpon>ChatAI.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Admin\Dashboard.aspx.cs">
       <DependentUpon>Dashboard.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -272,6 +286,13 @@
     <Compile Include="Admin\DonDatPhong.aspx.designer.cs">
       <DependentUpon>DonDatPhong.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Admin\HoaDon.aspx.cs">
+      <DependentUpon>HoaDon.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\HoaDon.aspx.designer.cs">
+      <DependentUpon>HoaDon.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Admin\Homestay.aspx.cs">
       <DependentUpon>Homestay.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -285,6 +306,20 @@
     </Compile>
     <Compile Include="Admin\HomestaySua.aspx.designer.cs">
       <DependentUpon>HomestaySua.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\LichPhong.aspx.cs">
+      <DependentUpon>LichPhong.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\LichPhong.aspx.designer.cs">
+      <DependentUpon>LichPhong.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\MaGiamGia.aspx.cs">
+      <DependentUpon>MaGiamGia.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\MaGiamGia.aspx.designer.cs">
+      <DependentUpon>MaGiamGia.aspx</DependentUpon>
     </Compile>
     <Compile Include="Admin\TaiKhoan.aspx.cs">
       <DependentUpon>TaiKhoan.aspx</DependentUpon>

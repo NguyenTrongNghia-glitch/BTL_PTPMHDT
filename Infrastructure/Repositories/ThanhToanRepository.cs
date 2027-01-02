@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Data.Entity;
+using System.Linq;
 using Application.Interfaces.Repositories;
 using Domain.Entities;
 using Infrastructure.Data;
@@ -25,7 +26,7 @@ namespace Infrastructure.Repositories
             int maDonDatPhong,
             int maNguoiDung)
         {
-            return _context.DonDatPhongs.FirstOrDefault(x =>
+            return _context.DonDatPhongs.Include(x => x.MaGiamGia).FirstOrDefault(x =>
                 x.MaDonDatPhong == maDonDatPhong &&
                 x.MaNguoiDung == maNguoiDung);
         }

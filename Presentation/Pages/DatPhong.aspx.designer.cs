@@ -112,5 +112,8 @@ namespace Presentation.Pages
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnXacNhan;
+        protected global::System.Web.UI.WebControls.TextBox txtMaGiam;
+        protected global::System.Web.UI.WebControls.Button btnApMa;
+        protected global::System.Web.UI.WebControls.Label lblMaGiam;
     }
 }

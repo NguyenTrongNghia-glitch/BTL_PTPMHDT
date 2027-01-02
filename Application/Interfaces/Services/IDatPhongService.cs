@@ -27,7 +27,8 @@ namespace Application.Interfaces.Services
             DateTime ngayNhan,
             DateTime ngayTra,
             int soKhach,
-            string ghiChu);
+            string ghiChu,
+            string maCode = null);
 
         List<DonDatPhong> LayLichSuDatPhong(int maNguoiDung);
     }
