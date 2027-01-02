@@ -61,7 +61,7 @@ namespace Application.Services
                     ngayTra.Date);
 
             if (daDuocDat)
-                return "Homestay đã có người đặt trong khoảng thời gian này.";
+                return "Homestay đã có người đặt hoặc tạm khóa trong khoảng thời gian này.";
 
             int soDem = (ngayTra.Date - ngayNhan.Date).Days;
 

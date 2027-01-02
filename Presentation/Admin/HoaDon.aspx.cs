@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using System.Web;
 using System.Web.UI.WebControls;
+using Application.DTOs;
 using Application.DTOs.Admin;
 using Application.Interfaces.Services;
 using Application.Services;
@@ -14,8 +16,39 @@ namespace Presentation.Admin
 {
     public partial class HoaDon : AdminRequiredPage
     {
+        private const int SoMoiTrang = 10;
         private static readonly CultureInfo Vi = CultureInfo.GetCultureInfo("vi-VN");
         private Infrastructure.Data.DbContext _db;
+
+        // Bộ lọc nằm trên địa chỉ để chuyển trang không bị mất
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (IsPostBack) return;
+
+            txtTim.Text = Request.QueryString["q"] ?? "";
+            txtTu.Text = Request.QueryString["tu"] ?? "";
+            txtDen.Text = Request.QueryString["den"] ?? "";
+            Chon(ddlPhuongThuc, Request.QueryString["pt"]);
+            Chon(ddlTrangThai, Request.QueryString["tt"]);
+        }
+
+        protected void BtnLoc_Click(object sender, EventArgs e)
+        {
+            var thamSo = HttpUtility.ParseQueryString("");
+            if (txtTim.Text.Trim().Length > 0) thamSo["q"] = txtTim.Text.Trim();
+            if (txtTu.Text.Length > 0) thamSo["tu"] = txtTu.Text;
+            if (txtDen.Text.Length > 0) thamSo["den"] = txtDen.Text;
+            if (ddlPhuongThuc.SelectedValue.Length > 0) thamSo["pt"] = ddlPhuongThuc.SelectedValue;
+            if (ddlTrangThai.SelectedValue.Length > 0) thamSo["tt"] = ddlTrangThai.SelectedValue;
+
+            // Không kèm "trang" nên kết quả lọc bắt đầu từ trang 1
+            Response.Redirect(ResolveUrl("~/Admin/HoaDon.aspx") + "?" + thamSo);
+        }
+
+        private static void Chon(DropDownList ddl, string giaTri)
+        {
+            if (giaTri != null && ddl.Items.FindByValue(giaTri) != null) ddl.SelectedValue = giaTri;
+        }
 
         private List<HoaDonDto> TatCa()
         {
@@ -42,11 +75,13 @@ namespace Presentation.Admin
             litCho.Text = tatCa.Count(x => x.TrangThai == HoaDonService.ChoXacNhan).ToString();
             litHoan.Text = tatCa.Count(x => x.TrangThai == HoaDonService.DaHoanTien).ToString();
 
-            HoaDonDto chon = ds.FirstOrDefault(x => x.MaDon.ToString() == hfMa.Value) ?? ds.FirstOrDefault();
+            var trang = PhanTrang<HoaDonDto>.Tao(ds, PhanTrangHelper.LayTrang(Request), SoMoiTrang);
+            HoaDonDto chon = ds.FirstOrDefault(x => x.MaDon.ToString() == hfMa.Value) ?? trang.DuLieu.FirstOrDefault();
             hfMa.Value = chon == null ? "" : chon.MaDon.ToString();
 
-            rptHoaDon.DataSource = ds;
+            rptHoaDon.DataSource = trang.DuLieu;
             rptHoaDon.DataBind();
+            litPhanTrang.Text = PhanTrangHelper.TaoHtml(Request, trang.TrangHienTai, trang.TongSoTrang);
             pnlTrong.Visible = ds.Count == 0;
             HienChiTiet(chon);
             base.OnPreRender(e);

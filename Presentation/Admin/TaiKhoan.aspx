@@ -22,6 +22,7 @@
                 <div class="tk-trai">
                     <div class="tk-tieude"><span>Danh sách tài khoản</span><b id="tkDem">0</b></div>
                     <div id="tkDs" class="tk-ds"></div>
+                    <nav id="tkTrang" class="pager-bar" aria-label="Phân trang"></nav>
                 </div>
                 <div id="tkChiTiet" class="tk-phai"></div>
             </div>
@@ -44,9 +45,9 @@
     <script>
         (function () {
             var ds = JSON.parse('<%= System.Web.HttpUtility.JavaScriptStringEncode(Json) %>');
-        var thongBao = '<%= System.Web.HttpUtility.JavaScriptStringEncode(ThongBao) %>';
-        var $ = function (id) { return document.getElementById(id); };
-        var hfMa = $('<%= hfMa.ClientID %>'), hfTab = $('<%= hfTab.ClientID %>'), hfTim = $('<%= hfTim.ClientID %>');
+            var thongBao = '<%= System.Web.HttpUtility.JavaScriptStringEncode(ThongBao) %>';
+            var $ = function (id) { return document.getElementById(id); };
+            var hfMa = $('<%= hfMa.ClientID %>'), hfTab = $('<%= hfTab.ClientID %>'), hfTim = $('<%= hfTim.ClientID %>');
         var nut = { khoa: $('<%= btnKhoa.ClientID %>'), mo: $('<%= btnMoKhoa.ClientID %>'), xoa: $('<%= btnXoa.ClientID %>') };
 
             var TABS = [
@@ -62,6 +63,7 @@
                 { k: 'suspended', ten: 'Tạm ngưng', mau: 'do', icon: '!' },
                 { k: 'Admin', ten: 'Quản trị viên (Admin)', mau: 'xanh', icon: '★' }
             ];
+            var MOI_TRANG = 10, trang = 0;   // 0 = mở trang chứa tài khoản đang chọn
             var MAU_DON = { 'Chờ xác nhận': 'c0', 'Đã xác nhận': '', 'Đã hoàn thành': 'c2', 'Đã hủy': 'c3', 'Đã từ chối': 'c3' };
 
             // Mọi dữ liệu do người dùng nhập phải qua esc() trước khi đưa vào innerHTML
@@ -93,8 +95,25 @@
 
             function ve() {
                 var dangTab = tab().k, loc = danhSachLoc();
-                var chon = loc.filter(function (a) { return String(a.MaNguoiDung) === hfMa.value; })[0] || loc[0];
+                var tongTrang = Math.max(1, Math.ceil(loc.length / MOI_TRANG));
+                var viTri = loc.map(function (a) { return String(a.MaNguoiDung); }).indexOf(hfMa.value);
+                if (!trang) trang = viTri < 0 ? 1 : Math.floor(viTri / MOI_TRANG) + 1;
+                trang = Math.min(trang, tongTrang);
+                var trongTrang = loc.slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG);
+                var chon = trongTrang.filter(function (a) { return String(a.MaNguoiDung) === hfMa.value; })[0] || trongTrang[0];
                 if (chon) hfMa.value = chon.MaNguoiDung;
+
+                var nutTrang = '';
+                function lienKet(so, chu) {
+                    return '<a href="#" data-trang="' + so + '"' + (so === trang && chu === so ? ' class="active"' : '') + '>' + chu + '</a>';
+                }
+                if (tongTrang > 1) {
+                    if (trang > 1) nutTrang += lienKet(trang - 1, '‹ Trước');
+                    for (var i = 1; i <= tongTrang; i++) nutTrang += lienKet(i, i);
+                    if (trang < tongTrang) nutTrang += lienKet(trang + 1, 'Sau ›');
+                }
+                $('tkTrang').innerHTML = nutTrang;
+                $('tkTrang').hidden = !nutTrang;
 
                 $('tkKpi').innerHTML = KPI.map(function (c) {
                     return '<button type="button" data-tab="' + c.k + '" class="tk-the ' + c.mau + (dangTab === c.k ? ' on' : '') + '">'
@@ -110,7 +129,7 @@
                 $('tkTom').textContent = 'Hiển thị ' + loc.length + ' / ' + ds.length + ' tài khoản';
                 $('tkDem').textContent = loc.length;
 
-                $('tkDs').innerHTML = loc.length ? loc.map(function (a) {
+                $('tkDs').innerHTML = trongTrang.length ? trongTrang.map(function (a) {
                     return '<button type="button" data-ma="' + a.MaNguoiDung + '" class="tk-muc' + (a === chon ? ' on' : '') + '">'
                         + '<span class="tk-avatar ' + mauAvatar(a) + '">' + esc(chuCai(a.HoTen)) + '</span>'
                         + '<span class="tk-giua"><span class="tk-ten">' + esc(a.HoTen) + '</span>'
@@ -174,19 +193,20 @@
             }
 
             document.querySelector('.tk').addEventListener('click', function (e) {
-                var b = e.target.closest('button[data-tab], button[data-ma], button[data-hoi], button[data-xoaloc]');
+                var b = e.target.closest('button[data-tab], button[data-ma], button[data-hoi], button[data-xoaloc], a[data-trang]');
                 if (!b) return;
+                if (b.dataset.trang) { e.preventDefault(); trang = Number(b.dataset.trang); hfMa.value = ''; ve(); $('tkDs').scrollTop = 0; return; }
                 if (b.dataset.hoi) return hoi(b.dataset.hoi);
-                if (b.dataset.tab) hfTab.value = b.dataset.tab;
+                if (b.dataset.tab) { hfTab.value = b.dataset.tab; trang = 1; }
                 if (b.dataset.ma) hfMa.value = b.dataset.ma;
-                if (b.dataset.xoaloc) { hfTab.value = 'all'; $('tkTim').value = hfTim.value = ''; }
+                if (b.dataset.xoaloc) { hfTab.value = 'all'; $('tkTim').value = hfTim.value = ''; trang = 1; }
                 var cuon = $('tkDs').scrollTop;
                 ve();
                 $('tkDs').scrollTop = cuon;
             });
 
             $('tkTim').value = hfTim.value;
-            $('tkTim').addEventListener('input', function () { hfTim.value = this.value; ve(); });
+            $('tkTim').addEventListener('input', function () { hfTim.value = this.value; trang = 1; ve(); });
             // Nhấn Enter trong ô tìm không được gửi form
             $('tkTim').addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
 

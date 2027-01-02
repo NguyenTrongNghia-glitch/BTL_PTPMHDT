@@ -3,6 +3,15 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <link href="<%= ResolveUrl("~/Admin/m4.css") %>?v=<%= System.IO.File.GetLastWriteTime(Server.MapPath("~/Admin/m4.css")).Ticks %>" rel="stylesheet" />
 
+    <style>
+        /* Bảng cỡ lớn: muốn to/nhỏ hơn thì sửa font-size và padding bên dưới */
+        .m4 table.bang-lon, .m4 table.bang-lon th, .m4 table.bang-lon td,
+        .m4 table.bang-lon td a, .m4 table.bang-lon td div, .m4 table.bang-lon td span { font-size: 16px !important; }
+        .m4 table.bang-lon th, .m4 table.bang-lon td { padding: 20px 10px !important; }
+        .m4 table.bang-lon td a.cong-tac { zoom: 1.25; }
+        .pager-bar a { min-width: 46px; height: 46px; font-size: 17px; }
+    </style>
+
     <div class="m4">
         <asp:Panel ID="pnlThongBao" runat="server" Visible="false" CssClass="admin-card p-3.5 mb-4 text-xs font-semibold no-print">
             <asp:Literal ID="litThongBao" runat="server" Mode="Encode" />
@@ -28,14 +37,14 @@
                 <asp:ListItem Value="">Mọi trạng thái</asp:ListItem><asp:ListItem>Chờ xác nhận</asp:ListItem><asp:ListItem>Đã đặt cọc</asp:ListItem>
                 <asp:ListItem>Đã thanh toán</asp:ListItem><asp:ListItem>Đã hoàn tiền</asp:ListItem><asp:ListItem>Giữ cọc</asp:ListItem><asp:ListItem>Đã hủy</asp:ListItem>
             </asp:DropDownList>
-            <asp:Button ID="btnLoc" runat="server" Text="Lọc" CssClass="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark" />
+            <asp:Button ID="btnLoc" runat="server" Text="Lọc" OnClick="BtnLoc_Click" CssClass="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark" />
             <asp:Button ID="btnCsv" runat="server" Text="Xuất CSV" OnClick="BtnCsv_Click" CssClass="px-4 py-2 rounded-xl bg-brand text-white text-xs font-bold hover:bg-brand-dark" />
         </asp:Panel>
 
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
             <div class="xl:col-span-7 admin-card overflow-hidden no-print">
                 <div class="overflow-x-auto">
-                    <table class="w-full  text-left text-xs">
+                    <table class="bang-lon w-full  text-left text-xs">
                         <thead class="bg-slate-50 text-slate-500 font-bold border-b border-line">
                             <tr><th class="px-2 py-3">Mã HĐ</th><th class="px-2 py-3">Khách</th><th class="px-2 py-3">Homestay</th>
                                 <th class="px-2 py-3 text-right">Số tiền</th><th class="px-2 py-3 text-center">PT</th><th class="px-2 py-3 text-center">Trạng thái</th></tr>
@@ -57,6 +66,7 @@
                     </table>
                 </div>
                 <asp:Panel ID="pnlTrong" runat="server" Visible="false" CssClass="p-5 text-xs text-slate-500">Không có hóa đơn phù hợp.</asp:Panel>
+                <asp:Literal ID="litPhanTrang" runat="server" EnableViewState="false" />
             </div>
 
             <asp:Panel ID="pnlChiTiet" runat="server" CssClass="xl:col-span-5 admin-card p-5 print-area space-y-4">

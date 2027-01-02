@@ -7,6 +7,13 @@ namespace Presentation.App_Start
 {
     public static class HomestayServiceFactory
     {
+        public static LichPhongService CreateLichPhongService(
+            out Infrastructure.Data.DbContext context)
+        {
+            context = new Infrastructure.Data.DbContext();
+            return new LichPhongService(new LichPhongRepository(context));
+        }
+
         public static IDanhGiaService CreateDanhGiaService(
             Infrastructure.Data.DbContext context)
         {

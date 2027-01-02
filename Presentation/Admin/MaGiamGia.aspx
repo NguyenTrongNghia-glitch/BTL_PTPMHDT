@@ -3,6 +3,15 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <link href="<%= ResolveUrl("~/Admin/m4.css") %>?v=<%= System.IO.File.GetLastWriteTime(Server.MapPath("~/Admin/m4.css")).Ticks %>" rel="stylesheet" />
 
+    <style>
+        /* Bảng cỡ lớn: muốn to/nhỏ hơn thì sửa font-size và padding bên dưới */
+        .m4 table.bang-lon, .m4 table.bang-lon th, .m4 table.bang-lon td,
+        .m4 table.bang-lon td a, .m4 table.bang-lon td div, .m4 table.bang-lon td span { font-size: 16px !important; }
+        .m4 table.bang-lon th, .m4 table.bang-lon td { padding: 20px 10px !important; }
+        .m4 table.bang-lon td a.cong-tac { zoom: 1.25; }
+        .pager-bar a { min-width: 46px; height: 46px; font-size: 17px; }
+    </style>
+
     <div class="m4">
         <asp:Panel ID="pnlThongBao" runat="server" Visible="false" CssClass="admin-card p-3.5 mb-4 text-xs font-semibold no-print">
             <asp:Literal ID="litThongBao" runat="server" Mode="Encode" />
@@ -11,7 +20,7 @@
         <asp:HiddenField ID="hfSua" runat="server" />
 
         <div class="mb-5">
-            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Danh sách thẻ Voucher nổi bật</div>
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">5 voucher mới nhất</div>
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 <asp:Repeater ID="rptThe" runat="server" OnItemCommand="Lenh">
                     <ItemTemplate>
@@ -45,7 +54,7 @@
             <div class="xl:col-span-2 admin-card overflow-hidden">
                 <div class="p-4 border-b border-line"><h3 class="font-bold text-slate-800 text-[15px]">Bảng quản lý mã giảm giá (Admin)</h3></div>
                 <div class="overflow-x-auto">
-                    <table class="w-full  text-left text-xs">
+                    <table class="bang-lon w-full  text-left text-xs">
                         <thead class="bg-slate-50 text-slate-500 font-bold border-b border-line">
                             <tr><th class="px-2 py-3">Mã</th><th class="px-2 py-3">Mức giảm</th><th class="px-2 py-3">Tối đa</th><th class="px-2 py-3">Tối thiểu</th>
                                 <th class="px-2 py-3">Hiệu lực</th><th class="px-2 py-3 text-center">Còn lại</th><th class="px-2 py-3 text-center">Bật/Tắt</th><th class="px-2 py-3"></th></tr>
@@ -74,6 +83,7 @@
                         </tbody>
                     </table>
                 </div>
+                <asp:Literal ID="litPhanTrang" runat="server" EnableViewState="false" />
             </div>
 
             <div class="space-y-4">

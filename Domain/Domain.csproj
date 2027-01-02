@@ -49,6 +49,7 @@
     <Compile Include="Entities\HinhAnhDuLieu.cs" />
     <Compile Include="Entities\Homestay.cs" />
     <Compile Include="Entities\Homestay_TienNghi.cs" />
+    <Compile Include="Entities\KhoaPhong.cs" />
     <Compile Include="Entities\LoaiHomestay.cs" />
     <Compile Include="Entities\MaGiamGia.cs" />
     <Compile Include="Entities\NguoiDung.cs" />
