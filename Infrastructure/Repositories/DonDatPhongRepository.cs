@@ -23,12 +23,17 @@ namespace Infrastructure.Repositories
             DateTime ngayNhan,
             DateTime ngayTra)
         {
+            // Ngày Admin khóa phòng cũng tính là đã bận
             return _context.DonDatPhongs.Any(x =>
                 x.MaHomestay == maHomestay
                 && x.NgayNhanPhong < ngayTra
                 && x.NgayTraPhong > ngayNhan
                 && x.TrangThai != "Đã hủy"
-                && x.TrangThai != "Đã từ chối");
+                && x.TrangThai != "Đã từ chối")
+                || _context.KhoaPhongs.Any(x =>
+                    x.MaHomestay == maHomestay
+                    && x.TuNgay < ngayTra
+                    && x.DenNgay > ngayNhan);
         }
 
         // Kiểm tra lại trong transaction Serializable trước khi ghi
@@ -38,12 +43,10 @@ namespace Infrastructure.Repositories
             using (var transaction =
                 _context.Database.BeginTransaction(IsolationLevel.Serializable))
             {
-                bool daDuocDat = _context.DonDatPhongs.Any(x =>
-                    x.MaHomestay == donDatPhong.MaHomestay
-                    && x.NgayNhanPhong < donDatPhong.NgayTraPhong
-                    && x.NgayTraPhong > donDatPhong.NgayNhanPhong
-                    && x.TrangThai != "Đã hủy"
-                    && x.TrangThai != "Đã từ chối");
+                bool daDuocDat = KiemTraPhongDaDuocDat(
+                    donDatPhong.MaHomestay,
+                    donDatPhong.NgayNhanPhong,
+                    donDatPhong.NgayTraPhong);
 
                 if (daDuocDat)
                 {
@@ -67,7 +70,7 @@ namespace Infrastructure.Repositories
                     _context.Database.BeginTransaction(IsolationLevel.Serializable))
                 {
                     if (KiemTraPhongDaDuocDat(don.MaHomestay, don.NgayNhanPhong, don.NgayTraPhong))
-                        return "Homestay đã có người đặt trong khoảng thời gian này.";
+                        return "Homestay đã có người đặt hoặc tạm khóa trong khoảng thời gian này.";
 
                     MaGiamGia ma = _context.MaGiamGias.FirstOrDefault(x => x.MaCode == maCode);
 

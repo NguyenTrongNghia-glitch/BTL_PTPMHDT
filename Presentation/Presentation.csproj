@@ -130,6 +130,7 @@
     <Content Include="Admin\MaGiamGia.aspx" />
     <Content Include="Admin\TaiKhoan.aspx" />
     <Content Include="Admin\YeuCauHuy.aspx" />
+    <Content Include="CSS\chat-hotro.css" />
     <Content Include="Images\Homestay\accommodation-23.jpg" />
     <Content Include="Images\Homestay\accommodation-24.jpg" />
     <Content Include="Images\Homestay\accommodation-25.jpg" />
@@ -217,7 +218,9 @@
     <Content Include="MasterPage\Site.Master" />
     <Content Include="Admin\Admin.Master" />
     <Content Include="Anh.ashx" />
+    <Content Include="ChatHoTro.ashx" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\chat-hotro.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
     <Content Include="Scripts\jquery-3.7.0.slim.js" />
@@ -346,9 +349,13 @@
     <Compile Include="About.aspx.designer.cs">
       <DependentUpon>About.aspx</DependentUpon>
     </Compile>
+    <Compile Include="App_Start\GeminiClient.cs" />
     <Compile Include="App_Start\HomestayServiceFactory.cs" />
     <Compile Include="App_Start\PhanTrangHelper.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="ChatHoTro.ashx.cs">
+      <DependentUpon>ChatHoTro.ashx</DependentUpon>
+    </Compile>
     <Compile Include="Pages\ChiTiet.aspx.cs">
       <DependentUpon>ChiTiet.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

@@ -202,6 +202,40 @@
 
     </footer>
 
+    <!-- BOX CHAT HỖ TRỢ -->
+    <div id="chatHoTro" data-url="<%= ResolveUrl("~/ChatHoTro.ashx") %>">
+        <div class="cht-khung" hidden>
+            <div class="cht-dau">
+                <span>Hỗ trợ khách hàng</span>
+                <button type="button" class="cht-dong" aria-label="Đóng">&times;</button>
+            </div>
+
+            <% if (Session["MaNguoiDung"] == null) { %>
+                <div class="cht-ds">
+                    <div class="cht-tin bot">Bạn cần đăng nhập để chat với trợ lý.</div>
+                    <a class="login-btn" href="<%= ResolveUrl("~/Pages/TaiKhoan/DangNhap.aspx") %>">Đăng nhập</a>
+                </div>
+            <% } else { %>
+                <div class="cht-ds" aria-live="polite">
+                    <div class="cht-tin bot">Chào bạn! Mình trả lời về phòng trống, giá phòng và mã giảm giá.</div>
+                </div>
+                <div class="cht-goiy">
+                    <button type="button" data-hoi="Hiện có mã giảm giá nào?">Mã giảm giá</button>
+                    <button type="button" data-hoi="Cách áp mã giảm giá khi đặt phòng?">Cách áp mã</button>
+                    <button type="button" data-hoi="Tôi muốn tìm phòng trống.">Tìm phòng trống</button>
+                </div>
+                <div class="cht-nhap">
+                    <input type="text" maxlength="300" placeholder="Nhập câu hỏi..." aria-label="Câu hỏi" autocomplete="off" />
+                    <button type="button" class="cht-gui">Gửi</button>
+                </div>
+                <div class="cht-chu">Trả lời tự động bằng AI, có thể sai. Đừng gửi thông tin cá nhân.</div>
+            <% } %>
+        </div>
+        <button type="button" class="cht-mo">Chat hỗ trợ</button>
+    </div>
+    <link href="<%= ResolveUrl("~/CSS/chat-hotro.css?v=1") %>" rel="stylesheet" />
+    <script src="<%= ResolveUrl("~/Scripts/chat-hotro.js?v=1") %>"></script>
+
 </form>
 </body>
 </html>

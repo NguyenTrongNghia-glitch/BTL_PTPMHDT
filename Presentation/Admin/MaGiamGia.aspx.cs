@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Globalization;
+using System.Linq;
 using System.Web.UI.WebControls;
+using Application.DTOs;
 using Application.Services;
 using Presentation.App_Start;
 using Presentation.Security;
@@ -10,6 +12,8 @@ namespace Presentation.Admin
 {
     public partial class MaGiamGia : AdminRequiredPage
     {
+        private const int SoThe = 5;
+        private const int SoMoiTrang = 10;
         private static readonly CultureInfo Vi = CultureInfo.GetCultureInfo("vi-VN");
         private Infrastructure.Data.DbContext _db;
         private MaGiamGiaService _service;
@@ -28,10 +32,14 @@ namespace Presentation.Admin
         protected override void OnPreRender(EventArgs e)
         {
             var ds = Service.LayDanhSach();
-            rptThe.DataSource = ds;
+            // Danh sách đã xếp mã mới nhất lên đầu
+            rptThe.DataSource = ds.Take(SoThe).ToList();
             rptThe.DataBind();
-            rptBang.DataSource = ds;
+
+            var trang = PhanTrang<MaGiamGiaDong>.Tao(ds, PhanTrangHelper.LayTrang(Request), SoMoiTrang);
+            rptBang.DataSource = trang.DuLieu;
             rptBang.DataBind();
+            litPhanTrang.Text = PhanTrangHelper.TaoHtml(Request, trang.TrangHienTai, trang.TongSoTrang);
             pnlTrong.Visible = ds.Count == 0;
 
             bool dangSua = hfSua.Value.Length > 0;
